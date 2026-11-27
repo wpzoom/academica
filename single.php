@@ -25,10 +25,10 @@ get_header(); ?>
 
 		<?php get_template_part( 'content', 'single' ); ?>
 
-		<div class="navigation clearfix">
-			<?php previous_post_link( '<span class="alignleft">%link</span>', '<span class="meta-nav">' . _x( '&larr;', 'Previous post link', 'academica' ) . '</span> %title' ); ?>
-			<?php next_post_link( '<span class="alignright">%link</span>', '%title <span class="meta-nav">' . _x( '&rarr;', 'Next post link', 'academica' ) . '</span>' ); ?>
-		</div><!-- end .navigation -->
+		<nav class="navigation post-navigation" aria-label="<?php esc_attr_e( 'Posts', 'academica' ); ?>">
+			<?php previous_post_link( '<span class="nav-previous">%link</span>', '<span class="meta-nav">' . _x( '&larr;', 'Previous post link', 'academica' ) . '</span> %title' ); ?>
+			<?php next_post_link( '<span class="nav-next">%link</span>', '%title <span class="meta-nav">' . _x( '&rarr;', 'Next post link', 'academica' ) . '</span>' ); ?>
+		</nav><!-- end .navigation -->
 
 		<?php comments_template(); ?>
 

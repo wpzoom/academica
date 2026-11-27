@@ -68,8 +68,9 @@ function academica_customizer_add_sections_and_options( $wp_customize ) {
     ) );
 
     $wp_customize->add_setting( 'header-background-color', array(
-        'default' => '#1b4f8f',
+        'default'           => '#1b4f8f',
         'sanitize_callback' => 'sanitize_hex_color',
+        'transport'         => 'postMessage',
     ) );
 
     $wp_customize->add_control( new WP_Customize_Color_Control(
@@ -83,10 +84,30 @@ function academica_customizer_add_sections_and_options( $wp_customize ) {
         )
     ) );
 
+    // Footer Background Color (empty = same as the header)
+    $wp_customize->add_setting( 'footer-background-color', array(
+        'default'           => '',
+        'sanitize_callback' => 'sanitize_hex_color',
+        'transport'         => 'postMessage',
+    ) );
+
+    $wp_customize->add_control( new WP_Customize_Color_Control(
+        $wp_customize,
+        'footer-background-color',
+        array(
+            'label'       => __( 'Footer Background Color', 'academica' ),
+            'description' => __( 'Leave empty to use the header background colour.', 'academica' ),
+            'priority'    => 0,
+            'section'     => 'colors',
+            'settings'    => 'footer-background-color',
+        )
+    ) );
+
     // Add Accent Color Setting
     $wp_customize->add_setting( 'academica-accent-color', array(
-        'default' => '#1b4f8f',
+        'default'           => '#1b4f8f',
         'sanitize_callback' => 'sanitize_hex_color',
+        'transport'         => 'postMessage',
     ) );
 
     $wp_customize->add_control( new WP_Customize_Color_Control(
@@ -103,9 +124,17 @@ function academica_customizer_add_sections_and_options( $wp_customize ) {
 
     // Add Body Text Color Setting
     $wp_customize->add_setting( 'academica-body-text-color', array(
-        'default' => '#333333',
+        'default'           => '#0b0c0c',
         'sanitize_callback' => 'sanitize_hex_color',
+        'transport'         => 'postMessage',
     ) );
+
+    // Live preview for core header settings (site title, tagline, header text colour/visibility).
+    foreach ( array( 'blogname', 'blogdescription', 'header_textcolor' ) as $academica_core_setting ) {
+        if ( $wp_customize->get_setting( $academica_core_setting ) ) {
+            $wp_customize->get_setting( $academica_core_setting )->transport = 'postMessage';
+        }
+    }
 
     $wp_customize->add_control( new WP_Customize_Color_Control(
         $wp_customize,
@@ -207,45 +236,16 @@ function academica_sanitize_blog_style( $value ) {
 function acedemica_customizer_display_css() {
     $styles = array();
 
-    if ( '#1b4f8f' != ( $header_background_color = get_theme_mod( 'header-background-color', '#1b4f8f' ) ) ) {
+    // Colours: every colour in the theme reads these CSS variables, so this is
+    // the only colour output (the Customizer live preview updates the same ones).
+    $color_vars = academica_color_variables();
+    if ( $color_vars ) {
         $styles[] = array(
-            'selectors' => '#header, .navbar-nav ul, #footer',
-            'declarations' => array(
-                'background-color' => $header_background_color
-            )
+            'selectors'    => ':root',
+            'declarations' => $color_vars,
         );
     }
 
-    // Header Text Color
-    $header_text_color = get_header_textcolor();
-    if ( ! empty( $header_text_color ) && 'blank' != $header_text_color && 'ffffff' != $header_text_color ) {
-        $styles[] = array(
-            'selectors' => '#site-title, #site-title a, #site-description',
-            'declarations' => array(
-                'color' => '#' . $header_text_color
-            )
-        );
-    }
-
-    // Hide header text if set to blank
-    if ( 'blank' == $header_text_color ) {
-        $styles[] = array(
-            'selectors' => '#site-title, #site-description',
-            'declarations' => array(
-                'display' => 'none'
-            )
-        );
-    }
-
-    // Body Text Color
-    if ( '#333333' != ( $body_text_color = get_theme_mod( 'academica-body-text-color', '#333333' ) ) ) {
-        $styles[] = array(
-            'selectors' => 'body, p',
-            'declarations' => array(
-                'color' => $body_text_color
-            )
-        );
-    }
 
     // Typography - Font Stack
     $font_stack = get_theme_mod( 'academica_font_stack', 'system-ui' );
@@ -261,28 +261,7 @@ function acedemica_customizer_display_css() {
         }
     }
 
-    if ( '#1b4f8f' != ( $accent_color = get_theme_mod( 'academica-accent-color', '#1b4f8f' ) ) ) {
-        $styles[] = array(
-            'selectors' => 'a, .read-more, .read-more-link, .has-primary-blue-color',
-            'declarations' => array(
-                'color' => $accent_color
-            )
-        );
 
-        $styles[] = array(
-            'selectors' => '.pagination .page-numbers:hover, .has-primary-blue-background-color, .skip-link, button, html input[type="button"], input[type="reset"], input[type="submit"]',
-            'declarations' => array(
-                'background-color' => $accent_color
-            )
-        );
-
-        $styles[] = array(
-            'selectors' => '.wp-block-pullquote',
-            'declarations' => array(
-                'border-left-color' => $accent_color
-            )
-        );
-    }
 
     if ( empty( $styles ) ) return;
     ?>
@@ -306,3 +285,105 @@ function acedemica_customizer_display_css() {
     <?php
 }
 add_action( 'wp_head', 'acedemica_customizer_display_css', 20 );
+
+/**
+ * Darken a hex colour by mixing it with black.
+ *
+ * @param string $hex    Hex colour.
+ * @param float  $amount 0-1.
+ * @return string
+ */
+function academica_darken_hex( $hex, $amount ) {
+	$hex = ltrim( $hex, '#' );
+	if ( 3 === strlen( $hex ) ) {
+		$hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
+	}
+	$out = '#';
+	foreach ( str_split( $hex, 2 ) as $part ) {
+		$out .= str_pad( dechex( (int) round( hexdec( $part ) * ( 1 - $amount ) ) ), 2, '0', STR_PAD_LEFT );
+	}
+	return $out;
+}
+
+/**
+ * Pass the Customizer colours to the block editor as CSS variables,
+ * so editor styles (css/editor-style.css, css/patterns.css) match the site.
+ *
+ * @param array $settings Block editor settings.
+ * @return array
+ */
+function academica_editor_color_variables( $settings ) {
+	$css = '';
+	foreach ( academica_color_variables( true ) as $name => $value ) {
+		$css .= $name . ':' . $value . ';';
+	}
+	$settings['styles'][] = array( 'css' => ':root{' . $css . '}' );
+	return $settings;
+}
+add_filter( 'block_editor_settings_all', 'academica_editor_color_variables' );
+
+/**
+ * Colour CSS variables from the Customizer settings.
+ *
+ * @param bool $all Return all variables, not only the ones that differ from the defaults.
+ * @return array Variable name => value.
+ */
+function academica_color_variables( $all = false ) {
+	$accent = sanitize_hex_color( get_theme_mod( 'academica-accent-color', '#1b4f8f' ) );
+	$header = sanitize_hex_color( get_theme_mod( 'header-background-color', '#1b4f8f' ) );
+	$footer = sanitize_hex_color( get_theme_mod( 'footer-background-color', '' ) );
+	$accent = $accent ? $accent : '#1b4f8f';
+	$header = $header ? $header : '#1b4f8f';
+
+	$vars = array();
+	if ( $all || '#1b4f8f' !== strtolower( $accent ) ) {
+		$vars['--ask-accent']      = $accent;
+		$vars['--ask-accent-dark'] = academica_darken_hex( $accent, 0.25 );
+	}
+	if ( $all || '#1b4f8f' !== strtolower( $header ) ) {
+		$vars['--ask-header'] = $header;
+	}
+	if ( $footer ) {
+		$vars['--ask-footer'] = $footer;
+	}
+
+	$text = sanitize_hex_color( get_theme_mod( 'academica-body-text-color', '#0b0c0c' ) );
+	if ( $text && ( $all || '#0b0c0c' !== strtolower( $text ) ) ) {
+		$vars['--ask-text'] = $text;
+	}
+
+	$header_text = get_header_textcolor();
+	if ( $header_text && 'blank' !== $header_text && 'ffffff' !== strtolower( $header_text ) ) {
+		$vars['--ask-header-text'] = '#' . ltrim( $header_text, '#' );
+	}
+	return $vars;
+}
+
+/**
+ * Live preview for the colour settings (no page reload).
+ */
+function academica_customize_preview_js() {
+	wp_enqueue_script(
+		'academica-customize-preview',
+		get_template_directory_uri() . '/js/customize-preview.js',
+		array( 'customize-preview' ),
+		wp_get_theme()->get( 'Version' ),
+		true
+	);
+}
+add_action( 'customize_preview_init', 'academica_customize_preview_js' );
+
+/**
+ * Body class when the site title and tagline are hidden (Customizer > Site Identity).
+ *
+ * @param array $classes Body classes.
+ * @return array
+ */
+function academica_header_text_body_class( $classes ) {
+	if ( 'blank' === get_header_textcolor() ) {
+		$classes[] = 'academica-hide-header-text';
+	}
+	return $classes;
+}
+add_filter( 'body_class', 'academica_header_text_body_class' );
+

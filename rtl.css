@@ -117,7 +117,6 @@ p.pages strong {
 }
 
 .academica-featured-posts-gallery ul,
-.widget_twitter ul,
 .widget_rss ul {
 	margin: 0;
 }
@@ -147,10 +146,6 @@ p.pages strong {
 
 /* =Footer
 -------------------------------------------------------------- */
-
-#footer-column {
-	float: left;
-}
 
 #footer p.copy a {
 	display: inline-block;

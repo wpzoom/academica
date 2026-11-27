@@ -162,36 +162,7 @@ if ( ! function_exists( 'academica_header_style' ) ) :
  * @since Academica 1.2.2-wpcom
  */
 function academica_header_style() {
-	$header_text_color = get_header_textcolor();
-
-	// If no custom options for text are set, let's bail.
-	if ( get_theme_support( 'custom-header', 'default-text-color' ) === $header_text_color ) {
-		return;
-	}
-
-	// If we get this far, we have custom styles. Let's do this.
-	?>
-	<style type="text/css">
-	<?php
-		// Has the text been hidden?
-		if ( 'blank' == $header_text_color ) :
-	?>
-		#site-title,
-		#site-description {
-			position: absolute;
-			clip: rect(1px, 1px, 1px, 1px);
-		}
-	<?php
-		// If the user has set a custom color for the text use that.
-		else :
-	?>
-		#site-title,
-		#site-title a,
-		#site-description {
-			color: #<?php echo esc_attr( $header_text_color ); ?>;
-		}
-	<?php endif; ?>
-	</style>
-	<?php
+	// Header text colour and visibility are handled by the CSS variables in
+	// inc/customizer/bootstrap.php and the "academica-hide-header-text" body class.
 }
 endif; // academica_header_style

@@ -21,10 +21,10 @@
 				<nav class="site-footer__col site-footer__links" aria-label="<?php esc_attr_e( 'Footer Menu', 'academica' ); ?>">
 					<h2 class="site-footer__heading"><?php esc_html_e( 'Quick links', 'academica' ); ?></h2>
 					<?php
-					if ( has_nav_menu( 'footer' ) ) {
+					if ( has_nav_menu( 'footer-links' ) ) {
 						wp_nav_menu(
 							array(
-								'theme_location' => 'footer',
+								'theme_location' => 'footer-links',
 								'container'      => false,
 								'menu_class'     => 'site-footer__list',
 								'depth'          => 1,
@@ -55,21 +55,22 @@
 
 			<div class="site-footer__bottom">
 				<div class="inner-wrap site-footer__bottom-inner">
-					<p class="copy">
+					<div class="site-footer__legal">
+						<p class="copy site-footer__copy"><?php echo academica_footer_copyright(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped with wp_kses_post(). ?></p>
 						<?php
-						echo wp_kses_post(
-							apply_filters(
-								'academica_footer_copyright',
-								sprintf(
-									/* translators: 1: current year, 2: site name. */
-									__( '&copy; %1$s %2$s. All rights reserved.', 'academica' ),
-									esc_html( wp_date( 'Y' ) ),
-									esc_html( get_bloginfo( 'name' ) )
-								)
+						wp_nav_menu(
+							array(
+								'theme_location'       => 'footer',
+								'container'            => 'nav',
+								'container_class'      => 'site-footer__menu',
+								'container_aria_label' => __( 'Legal and site information', 'academica' ),
+								'menu_class'           => 'site-footer__menu-list',
+								'depth'                => 1,
+								'fallback_cb'          => false,
 							)
 						);
 						?>
-					</p>
+					</div>
 					<p class="site-footer__credit"><?php academica_the_footer_text( 'two' ); ?></p>
 				</div>
 			</div><!-- .site-footer__bottom -->

@@ -1,0 +1,93 @@
+/**
+ * Palette selector (Customize > Colors), matching Inspiro's palette control.
+ */
+
+.academica-palette-control-wrapper {
+	margin-top: 12px;
+}
+
+.academica-palette-options {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 12px;
+	margin-top: 8px;
+}
+
+.academica-palette-option {
+	position: relative;
+	display: block;
+	width: 100%;
+	padding: 12px;
+	border: 2px solid #ddd;
+	border-radius: 8px;
+	background: #fff;
+	text-align: left;
+	cursor: pointer;
+}
+
+.academica-palette-option:hover {
+	border-color: #2271b1;
+}
+
+.academica-palette-option:focus {
+	outline: 2px solid #2271b1;
+	outline-offset: 2px;
+}
+
+.academica-palette-option.selected {
+	border-width: 3px;
+	border-color: #2271b1;
+	box-shadow: 0 0 0 1px #2271b1;
+}
+
+.academica-palette-option.selected::after {
+	content: "✓";
+	position: absolute;
+	top: 8px;
+	right: 8px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 20px;
+	height: 20px;
+	border-radius: 50%;
+	background: #2271b1;
+	color: #fff;
+	font-size: 12px;
+	font-weight: bold;
+}
+
+.academica-palette-label {
+	display: block;
+	margin: 0 22px 10px 0;
+	color: #1d2327;
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.academica-palette-colors {
+	display: flex;
+	flex-wrap: wrap;
+	padding-left: 15px;
+}
+
+.academica-palette-color {
+	width: 32px;
+	height: 32px;
+	margin-left: -15px;
+	border: 2px solid #fff;
+	border-radius: 50%;
+	box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1);
+}
+
+.academica-palette-custom-note {
+	margin: 10px 0 0;
+	font-style: italic;
+}
+
+@media (max-width: 782px) {
+	.academica-palette-options {
+		grid-template-columns: 1fr;
+	}
+}

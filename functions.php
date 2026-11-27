@@ -9,6 +9,9 @@ if ( ! isset( $content_width ) )
 /* Customizer */
 require get_template_directory() . '/inc/customizer/bootstrap.php';
 require get_template_directory() . '/inc/social-menu.php';
+require get_template_directory() . '/inc/customizer/color-schemes.php';
+require get_template_directory() . '/inc/customizer/footer.php';
+require get_template_directory() . '/inc/back-to-top.php';
 
 /**
  * Theme Setup
@@ -16,31 +19,49 @@ require get_template_directory() . '/inc/social-menu.php';
 function academica_setup() {
 
 	// This theme styles the visual editor to resemble the theme style.
-	add_editor_style( array( 'css/editor-style.css' ) );
+	add_editor_style( array( 'css/editor-style.css', 'css/patterns.css' ) );
 
 	// Block Editor Support
 	add_theme_support( 'editor-styles' );
+
+	// Block patterns: Academica ships its own (patterns/ folder), so hide the
+	// generic core and Pattern Directory patterns that don't match the design.
+	add_theme_support( 'academica-patterns' );
+	remove_theme_support( 'core-block-patterns' );
 	add_theme_support( 'wp-block-styles' );
 	add_theme_support( 'responsive-embeds' );
 	add_theme_support( 'align-wide' );
 
-	// Block Editor Color Palette
-	$accent_color = get_theme_mod( 'academica-accent-color', '#1b4f8f' );
+	// Block Editor Color Palette: follows the Customizer colours (and the chosen scheme).
+	// Existing slugs are kept so colours already used in content keep working.
+	$academica_accent = sanitize_hex_color( get_theme_mod( 'academica-accent-color', '#1b4f8f' ) );
+	$academica_header = sanitize_hex_color( get_theme_mod( 'header-background-color', '#1b4f8f' ) );
+	$academica_text   = sanitize_hex_color( get_theme_mod( 'academica-body-text-color', '#0b0c0c' ) );
 	add_theme_support( 'editor-color-palette', array(
 		array(
-			'name'  => __( 'Primary Blue', 'academica' ),
+			'name'  => __( 'Accent', 'academica' ),
 			'slug'  => 'primary-blue',
-			'color' => $accent_color,
+			'color' => $academica_accent ? $academica_accent : '#1b4f8f',
 		),
 		array(
-			'name'  => __( 'Dark Gray', 'academica' ),
+			'name'  => __( 'Header', 'academica' ),
+			'slug'  => 'header',
+			'color' => $academica_header ? $academica_header : '#1b4f8f',
+		),
+		array(
+			'name'  => __( 'Text', 'academica' ),
 			'slug'  => 'dark-gray',
-			'color' => '#333333',
+			'color' => $academica_text ? $academica_text : '#0b0c0c',
 		),
 		array(
-			'name'  => __( 'Light Gray', 'academica' ),
+			'name'  => __( 'Grey', 'academica' ),
 			'slug'  => 'light-gray',
-			'color' => '#595959',
+			'color' => '#505a5f',
+		),
+		array(
+			'name'  => __( 'Light grey panel', 'academica' ),
+			'slug'  => 'light-panel',
+			'color' => '#f3f2f1',
 		),
 		array(
 			'name'  => __( 'White', 'academica' ),
@@ -81,8 +102,9 @@ function academica_setup() {
 
 	register_nav_menus( array(
 		'primary' => __( 'Top Menu', 'academica' ),
-		'footer'  => __( 'Footer Menu', 'academica' ),
-		'social'  => __( 'Social Links Menu', 'academica' ),
+		'footer'       => __( 'Footer Menu (copyright bar)', 'academica' ),
+		'footer-links' => __( 'Footer Quick Links', 'academica' ),
+		'social'       => __( 'Social Links Menu', 'academica' ),
 	) );
 
     /*
@@ -118,6 +140,23 @@ function academica_setup() {
 }
 add_action( 'after_setup_theme', 'academica_setup' );
 
+// Don't load patterns from the WordPress.org Pattern Directory.
+add_filter( 'should_load_remote_block_patterns', '__return_false' );
+
+/**
+ * Pattern category for the theme's own patterns.
+ */
+function academica_register_pattern_category() {
+	register_block_pattern_category(
+		'academica',
+		array(
+			'label'       => __( 'Academica', 'academica' ),
+			'description' => __( 'Sections designed for the Academica theme.', 'academica' ),
+		)
+	);
+}
+add_action( 'init', 'academica_register_pattern_category', 9 );
+
 /**
  * Enqueues scripts and styles
  */
@@ -125,6 +164,8 @@ function academica_enqueue_scripts() {
 	$theme_version = wp_get_theme()->get( 'Version' );
 
 	wp_enqueue_style( 'academica-style', get_stylesheet_uri(), array(), $theme_version );
+
+	wp_enqueue_style( 'academica-patterns', get_template_directory_uri() . '/css/patterns.css', array( 'academica-style' ), $theme_version );
 
 
 	wp_enqueue_script( 'academica-navigation', get_template_directory_uri() . '/js/navigation.js', array(), $theme_version, true );
@@ -193,28 +234,6 @@ function academica_widgets_init() {
 }
 add_action( 'widgets_init', 'academica_widgets_init' );
 
-
-/**
- * Add some useful default widgets to the Academica sidebar
- */
-function academica_default_widgets( $theme ) {
-	if ( 'Academica' == $theme ) return;
-
-	$sidebars = get_option( 'sidebars_widgets' );
-
-	if ( empty( $sidebars['sidebar-1'] ) ) {
-		$pages = get_option( 'widget_pages', array( '_multiwidget' => 1 ) );
-		$pages[2] = array( 'title' => __( 'Start here', 'academica' ) );
-		update_option( 'widget_pages', $pages );
-		$sidebars['sidebar-1'] = array( 0 => 'pages-2' );
-	}
-
-	$sidebars['wp_inactive_widgets'] = array();
-	$sidebars['array_version'] = 3;
-
-	update_option( 'sidebars_widgets', $sidebars );
-}
-add_action( 'after_switch_theme', 'academica_default_widgets' );
 
 /*
  * Count number of widgets in a sidebar

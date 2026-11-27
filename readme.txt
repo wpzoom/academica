@@ -36,6 +36,12 @@ but WITHOUT ANY WARRANTY; without even the implied warranty of
 MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
 GNU General Public License for more details.
 
+== Resources ==
+
+Pattern image (assets/images/hero-campus.jpg)
+License: CC0 1.0 Universal, https://creativecommons.org/publicdomain/zero/1.0/
+Source: https://stocksnap.io/photo/harbad-university-1D180509DF
+
 == Changelog ==
 
 = 2.1.4 =

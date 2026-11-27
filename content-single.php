@@ -6,12 +6,38 @@
 
 <div id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
 
+	<?php if ( academica_is_article_view() ) : ?>
+
+		<?php $academica_categories = get_the_category(); ?>
+		<p class="article-meta">
+			<?php if ( ! empty( $academica_categories ) && 'uncategorized' !== $academica_categories[0]->slug ) : ?>
+				<a href="<?php echo esc_url( get_category_link( $academica_categories[0] ) ); ?>"><?php echo esc_html( $academica_categories[0]->name ); ?></a>
+				<span class="article-meta__sep" aria-hidden="true">|</span>
+			<?php endif; ?>
+			<time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php echo esc_html( get_the_date() ); ?></time>
+		</p>
+
+		<?php the_title( '<h1 class="title-header">', '</h1>' ); ?>
+
+		<?php if ( has_post_thumbnail() && ! post_password_required() ) : ?>
+			<figure class="article-image">
+				<?php the_post_thumbnail( 'large' ); ?>
+				<?php if ( get_the_post_thumbnail_caption() ) : ?>
+					<figcaption><?php the_post_thumbnail_caption(); ?></figcaption>
+				<?php endif; ?>
+			</figure>
+		<?php endif; ?>
+
+	<?php else : ?>
+
 	<?php the_title( '<h1 class="title-header">', '</h1>' ); ?>
 
 	<div class="entry-meta">
 		<?php
 		academica_entry_meta(); ?>
 	</div><!-- end .entry-meta -->
+
+	<?php endif; ?>
 
 	<div class="entry-content clearfix">
 		<?php

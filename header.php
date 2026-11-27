@@ -26,7 +26,7 @@
 
 	<?php $header_image = get_header_image(); ?>
 
-	<div id="header" class="clearfix" <?php if ( ! empty( $header_image ) ) : ?> style="background-image: url('<?php echo $header_image; ?>');" <?php endif; ?>>
+	<div id="header" class="clearfix" <?php if ( ! empty( $header_image ) ) : ?> style="background-image: url('<?php echo esc_url( $header_image ); ?>');" <?php endif; ?>>
 
 		<?php if ( ! empty( $header_image ) ) : ?><div class="header_overlay"><?php endif; ?>
 
@@ -74,41 +74,25 @@
 
 				<div class="inner-wrap">
 
-					<nav class="main-navbar" role="navigation" aria-label="<?php esc_attr_e( 'Primary Navigation', 'academica' ); ?>">
+					<?php if ( has_nav_menu( 'primary' ) ) : ?>
+						<button type="button" class="menu-toggle" aria-expanded="false" aria-controls="primary-menu">
+							<svg class="menu-toggle__icon" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M2 4.5h16M2 10h16M2 15.5h16" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+							<span class="menu-toggle__label"><?php esc_html_e( 'Menu', 'academica' ); ?></span>
+						</button>
 
-	                    <div class="navbar-header">
-	                        <?php if (has_nav_menu( 'primary' )) { ?>
-
-	                           <a class="navbar-toggle" href="#menu-main-slide" aria-label="<?php esc_attr_e( 'Toggle mobile menu', 'academica' ); ?>" aria-expanded="false" aria-controls="menu-main-slide">
-	                               <span class="screen-reader-text"><?php _e( 'Toggle mobile menu', 'academica' ); ?></span>
-	                               <span class="icon-bar" aria-hidden="true"></span>
-	                               <span class="icon-bar" aria-hidden="true"></span>
-	                               <span class="icon-bar" aria-hidden="true"></span>
-	                           </a>
-
-
-	                           <?php wp_nav_menu( array(
-	                               'container_id'   => 'menu-main-slide',
-	                               'theme_location' => 'primary'
-	                           ) );
-	                       }  ?>
-
-	                    </div>
-
-
-	                    <div id="navbar-main">
-
-	                        <?php if (has_nav_menu( 'primary' )) {
-	                            wp_nav_menu( array(
-	                                'menu_class'     => 'nav navbar-nav dropdown sf-menu',
-	                                'theme_location' => 'primary'
-	                            ) );
-	                        } ?>
-
-
-	                    </div><!-- #navbar-main -->
-
-	                </nav><!-- .navbar -->
+						<nav id="site-navigation" class="main-navbar" aria-label="<?php esc_attr_e( 'Primary Navigation', 'academica' ); ?>">
+							<?php
+							wp_nav_menu(
+								array(
+									'theme_location' => 'primary',
+									'container'      => false,
+									'menu_id'        => 'primary-menu',
+									'menu_class'     => 'nav navbar-nav primary-menu',
+								)
+							);
+							?>
+						</nav><!-- #site-navigation -->
+					<?php endif; ?>
 
 					<div id="search">
 						<?php get_search_form(); ?>

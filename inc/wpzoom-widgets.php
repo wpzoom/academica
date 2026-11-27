@@ -27,6 +27,7 @@
 
 		ob_start();
 		extract( $args, EXTR_SKIP );
+		$instance = wp_parse_args( (array) $instance, array( 'title' => '', 'category' => 0, 'amount' => 4, 'display' => 'list' ) );
 
 		$title      = apply_filters( 'widget_title', $instance['title'], $instance, $this->id_base );
 		$category   = absint( $instance['category'] );

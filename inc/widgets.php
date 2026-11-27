@@ -26,6 +26,7 @@ class Academica_Featured_Posts_Gallery extends WP_Widget {
 
 		ob_start();
 		extract( $args, EXTR_SKIP );
+		$instance = wp_parse_args( (array) $instance, array( 'title' => '', 'category' => 0, 'amount' => 4 ) );
 
 		$title      = apply_filters( 'widget_title', empty( $instance['title'] ) ? '' : $instance['title'], $instance, $this->id_base );
 		$category   = isset( $instance['category'] ) ? absint( $instance['category'] ) : '';

@@ -27,8 +27,7 @@ get_header(); ?>
 			academica_content_nav();
 		else : ?>
 
-		<p><?php _e( 'Sorry, but nothing matched your search terms. Please try again with some different keywords.', 'academica' ); ?></p>
-		<?php get_search_form(); ?>
+			<?php get_template_part( 'content', 'none' ); ?>
 
 		<?php endif; ?>
 

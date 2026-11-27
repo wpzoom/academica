@@ -68,7 +68,7 @@ function academica_customizer_add_sections_and_options( $wp_customize ) {
     ) );
 
     $wp_customize->add_setting( 'header-background-color', array(
-        'default' => '#0a5794',
+        'default' => '#1b4f8f',
         'sanitize_callback' => 'sanitize_hex_color',
     ) );
 
@@ -85,7 +85,7 @@ function academica_customizer_add_sections_and_options( $wp_customize ) {
 
     // Add Accent Color Setting
     $wp_customize->add_setting( 'academica-accent-color', array(
-        'default' => '#0A5794',
+        'default' => '#1b4f8f',
         'sanitize_callback' => 'sanitize_hex_color',
     ) );
 
@@ -172,8 +172,34 @@ function academica_customizer_add_sections_and_options( $wp_customize ) {
             'full'    => __( 'Show Full Content', 'academica' ),
         ),
     ) );
+
+    $wp_customize->add_setting( 'academica_blog_style', array(
+        'default'           => 'classic',
+        'sanitize_callback' => 'academica_sanitize_blog_style',
+    ) );
+
+    $wp_customize->add_control( 'academica_blog_style', array(
+        'type'        => 'radio',
+        'label'       => __( 'Blog Style', 'academica' ),
+        'description' => __( 'Modern shows the blog and category archives as a full-width grid of cards, and single posts as a centred article without sidebars.', 'academica' ),
+        'section'     => 'academica_blog_options',
+        'choices'     => array(
+            'classic' => __( 'Classic: list with sidebars', 'academica' ),
+            'modern'  => __( 'Modern: card grid and centred articles', 'academica' ),
+        ),
+    ) );
 }
 add_action( 'customize_register', 'academica_customizer_add_sections_and_options' );
+
+/**
+ * Sanitize the blog style choice.
+ *
+ * @param string $value Value.
+ * @return string
+ */
+function academica_sanitize_blog_style( $value ) {
+    return in_array( $value, array( 'classic', 'modern' ), true ) ? $value : 'classic';
+}
 
 /**
  * Print customizer css.
@@ -181,9 +207,9 @@ add_action( 'customize_register', 'academica_customizer_add_sections_and_options
 function acedemica_customizer_display_css() {
     $styles = array();
 
-    if ( '#0a5794' != ( $header_background_color = get_theme_mod( 'header-background-color', '#0a5794' ) ) ) {
+    if ( '#1b4f8f' != ( $header_background_color = get_theme_mod( 'header-background-color', '#1b4f8f' ) ) ) {
         $styles[] = array(
-            'selectors' => '#header, .navbar-nav ul',
+            'selectors' => '#header, .navbar-nav ul, #footer',
             'declarations' => array(
                 'background-color' => $header_background_color
             )
@@ -235,7 +261,7 @@ function acedemica_customizer_display_css() {
         }
     }
 
-    if ( '#0A5794' != ( $accent_color = get_theme_mod( 'academica-accent-color', '#0A5794' ) ) ) {
+    if ( '#1b4f8f' != ( $accent_color = get_theme_mod( 'academica-accent-color', '#1b4f8f' ) ) ) {
         $styles[] = array(
             'selectors' => 'a, .read-more, .read-more-link, .has-primary-blue-color',
             'declarations' => array(

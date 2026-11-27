@@ -15,7 +15,7 @@ get_header(); ?>
 		<?php get_template_part( 'breadcrumb' ); ?>
 	</div><!-- end .column-title -->
 
-	<?php if ( 'column-full' != $post_layout ) : ?>
+	<?php if ( 'column-full' != $post_layout && ! academica_is_article_view() ) : ?>
 	<aside class="column column-narrow" role="complementary" aria-label="<?php esc_attr_e( 'Left Sidebar', 'academica' ); ?>">
 		<?php dynamic_sidebar( 'sidebar-1' ); ?>
 	</aside><!-- end .column-narrow -->
@@ -34,7 +34,7 @@ get_header(); ?>
 
 	</div><!-- end .column-content -->
 
-	<?php if ( 'column-full' != $post_layout && 'column-right' != $post_layout ) : ?>
+	<?php if ( 'column-full' != $post_layout && 'column-right' != $post_layout && ! academica_is_article_view() ) : ?>
 	<aside class="column column-narrow column-last" role="complementary" aria-label="<?php esc_attr_e( 'Right Sidebar', 'academica' ); ?>">
 		<?php dynamic_sidebar( 'sidebar-2' ); ?>
 	</aside><!-- end .column-narrow -->

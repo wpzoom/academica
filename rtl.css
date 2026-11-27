@@ -30,25 +30,40 @@ blockquote {
 /* =Header
 -------------------------------------------------------------- */
 
-#main-nav ul li,
 #logo {
 	float: right;
 }
 
-#main-nav ul ul {
-	left: auto;
-	right: 0;
+#main-nav .primary-menu > li {
+	margin-right: 0;
+	margin-left: 22px;
 }
 
-#main-nav ul ul ul {
-	left: auto;
-	right: 140px;
+#header #main-nav .primary-menu > li > a {
+	margin-left: 0;
+	margin-right: -8px;
 }
 
-#search,
-#social {
-	clear: left;
-	float: left;
+#main-nav .primary-menu ul {
+	left: auto;
+	right: -6px;
+}
+
+#main-nav .primary-menu ul ul {
+	right: 100%;
+}
+
+@media screen and (max-width: 979px) {
+	#main-nav .primary-menu ul,
+	#main-nav .primary-menu ul ul {
+		right: auto;
+		padding-left: 0;
+		padding-right: 16px;
+	}
+
+	#header #main-nav .primary-menu > li > a {
+		margin-right: 0;
+	}
 }
 
 #crumbs a {
@@ -58,26 +73,7 @@ blockquote {
 /* =Content
 -------------------------------------------------------------- */
 
-.column {
-	float: right;
-	margin-left: 30px;
-	margin-right: auto;
-}
-
-.column-last,
-.column-double.column-right .column-content {
-	margin-left: 0;
-}
-
-.column-double.column-right .title-header,
-.page-template-template-sidebar-left-php .title-header {
-	padding: 0 230px 0 0;
-}
-
-.page-template-template-sidebar-right-php .title-header,
-.column-full .title-header {
-	padding-right: 0;
-}
+/* Columns use flexbox, which follows the page direction automatically. */
 
 .posts .post div.thumb {
 	float: right;

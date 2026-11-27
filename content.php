@@ -37,7 +37,9 @@
 			}
 		} else {
 			// Get excerpt without the automatic "Continue reading" link
+			remove_filter( 'get_the_excerpt', 'academica_custom_excerpt_more' );
 			$excerpt = get_the_excerpt();
+			add_filter( 'get_the_excerpt', 'academica_custom_excerpt_more' );
 			if ( $excerpt ) {
 				echo '<p>' . $excerpt . '</p>';
 			}

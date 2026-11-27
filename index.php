@@ -3,7 +3,50 @@
  * @package Academica
  */
 
-get_header(); ?>
+get_header();
+
+if ( academica_is_grid_view() ) :
+	?>
+
+<div id="content" class="clearfix">
+
+	<div class="column column-title">
+		<?php get_template_part( 'breadcrumb' ); ?>
+		<h1 class="title-header"><?php echo is_front_page() ? esc_html__( 'Latest news', 'academica' ) : esc_html( single_post_title( '', false ) ); ?></h1>
+	</div><!-- end .column-title -->
+
+	<div id="column-content" class="column column-content posts">
+		<?php
+		if ( have_posts() ) :
+			// Newest post with an image becomes the featured story on the first page.
+			if ( ! is_paged() ) {
+				the_post();
+				if ( has_post_thumbnail() && ! post_password_required() ) {
+					get_template_part( 'content', 'featured' );
+				} else {
+					rewind_posts();
+				}
+			}
+			echo '<div class="post-grid">';
+			while ( have_posts() ) :
+				the_post();
+				get_template_part( 'content', 'card' );
+			endwhile;
+			echo '</div>';
+			academica_content_nav();
+		else :
+			get_template_part( 'content', 'none' );
+		endif;
+		?>
+	</div><!-- end .column-content -->
+
+</div><!-- end #content -->
+
+	<?php
+	get_footer();
+	return;
+endif;
+?>
 
 <div id="content" class="clearfix">
 
@@ -24,8 +67,7 @@ get_header(); ?>
 			academica_content_nav();
 		else : ?>
 
-			<h2><?php _e( 'Apologies, but no results were found. Perhaps searching will help find a related post.', 'academica' ); ?></h2>
-			<?php get_search_form(); ?>
+			<?php get_template_part( 'content', 'none' ); ?>
 
 		<?php endif; ?>
 

@@ -100,7 +100,7 @@ function academica_admin_header_style() {
 		text-transform: uppercase;
 	}
 	#headimg h1 {
-		font-size: 24pt;
+		font-size: 32px;
 		line-height: 1.2;
 		margin: 0;
 	}
@@ -113,7 +113,7 @@ function academica_admin_header_style() {
 	}
 	#desc {
 		color: #0c5390;
-		font-size: 16pt;
+		font-size: 21px;
 		margin: 0;
 	}
 	#headimg img {

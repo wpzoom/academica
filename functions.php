@@ -8,6 +8,7 @@ if ( ! isset( $content_width ) )
 
 /* Customizer */
 require get_template_directory() . '/inc/customizer/bootstrap.php';
+require get_template_directory() . '/inc/social-menu.php';
 
 /**
  * Theme Setup
@@ -24,7 +25,7 @@ function academica_setup() {
 	add_theme_support( 'align-wide' );
 
 	// Block Editor Color Palette
-	$accent_color = get_theme_mod( 'academica-accent-color', '#0A5794' );
+	$accent_color = get_theme_mod( 'academica-accent-color', '#1b4f8f' );
 	add_theme_support( 'editor-color-palette', array(
 		array(
 			'name'  => __( 'Primary Blue', 'academica' ),
@@ -76,9 +77,12 @@ function academica_setup() {
 	add_theme_support( 'custom-background' );
 
 	// Custom Menus
+	add_image_size( 'academica-card', 720, 450, true );
+
 	register_nav_menus( array(
 		'primary' => __( 'Top Menu', 'academica' ),
 		'footer'  => __( 'Footer Menu', 'academica' ),
+		'social'  => __( 'Social Links Menu', 'academica' ),
 	) );
 
     /*
@@ -122,15 +126,16 @@ function academica_enqueue_scripts() {
 
 	wp_enqueue_style( 'academica-style', get_stylesheet_uri(), array(), $theme_version );
 
-	wp_enqueue_style( 'academica-style-mobile', get_template_directory_uri() . '/media-queries.css', array( 'academica-style' ), $theme_version );
 
-	wp_enqueue_style( 'dashicons' );
-
- 	wp_enqueue_script( 'mmenu', get_template_directory_uri() . '/js/jquery.mmenu.min.all.js', array( 'jquery' ), $theme_version, true );
-
- 	wp_enqueue_script( 'superfish', get_template_directory_uri() . '/js/superfish.min.js', array( 'jquery' ), $theme_version, true );
-
- 	wp_enqueue_script( 'academica-script', get_template_directory_uri() . '/js/functions.js', array( 'jquery' ), $theme_version, true );
+	wp_enqueue_script( 'academica-navigation', get_template_directory_uri() . '/js/navigation.js', array(), $theme_version, true );
+	wp_localize_script(
+		'academica-navigation',
+		'academicaNav',
+		array(
+			/* translators: %s: parent menu item label. */
+			'expand' => __( 'Show submenu for %s', 'academica' ),
+		)
+	);
 
 
 	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
@@ -139,6 +144,15 @@ function academica_enqueue_scripts() {
 }
 
 add_action( 'wp_enqueue_scripts', 'academica_enqueue_scripts' );
+
+/**
+ * Add a "js" class to <html> as early as possible, so the mobile menu only
+ * collapses when the navigation script can run.
+ */
+function academica_js_class() {
+	echo "<script>document.documentElement.classList.add('js');</script>\n";
+}
+add_action( 'wp_head', 'academica_js_class', 0 );
 
 /**
  * Initializes Widgetized Areas (Sidebars)
@@ -320,6 +334,55 @@ function academica_comment_form_before() {
 }
 add_action( 'comment_form_before', 'academica_comment_form_before' );
 
+
+/**
+ * Blog style: "classic" (list with sidebars) or "modern" (card grid + centred articles).
+ *
+ * @return string
+ */
+function academica_blog_style() {
+	$style = get_theme_mod( 'academica_blog_style', 'classic' );
+	return in_array( $style, array( 'classic', 'modern' ), true ) ? $style : 'classic';
+}
+
+/**
+ * Whether the current view shows posts as a full-width card grid.
+ *
+ * @return bool
+ */
+function academica_is_grid_view() {
+	if ( 'modern' !== academica_blog_style() || is_search() ) {
+		return false;
+	}
+	return is_home() || is_category() || is_tag() || is_author() || is_date();
+}
+
+/**
+ * Whether the current view is a single post shown as a centred article.
+ *
+ * @return bool
+ */
+function academica_is_article_view() {
+	return 'modern' === academica_blog_style() && is_singular( 'post' );
+}
+
+/**
+ * Extra body classes for the modern blog views.
+ *
+ * @param array $classes Body classes.
+ * @return array
+ */
+function academica_blog_style_body_class( $classes ) {
+	if ( academica_is_grid_view() ) {
+		$classes[] = 'academica-grid-view';
+	}
+	if ( academica_is_article_view() ) {
+		$classes[] = 'academica-article-view';
+	}
+	return $classes;
+}
+add_filter( 'body_class', 'academica_blog_style_body_class' );
+
 /**
  * Returns an array with classes, based on the number of active sidebars and the
  * page that is being viewed
@@ -329,6 +392,11 @@ add_action( 'comment_form_before', 'academica_comment_form_before' );
 function academica_sidebar_classes() {
 	$classes = array();
 	$sidebar_left = $sidebar_right = '';
+
+	// Modern blog style: full-width news grid and centred articles, no sidebars.
+	if ( academica_is_grid_view() || academica_is_article_view() ) {
+		return array( 'column-full' );
+	}
 
 	$sidebar_left = 'sidebar-1';
 	$sidebar_right = 'sidebar-2';
@@ -569,7 +637,11 @@ endif;
  */
 function academica_the_footer_text( $date_fmt = 'Y', $echo = true ) {
 
-	$text = sprintf( __( 'Powered by <a href="%s">WordPress</a> / Academica WordPress Theme by <a href="%s" rel="nofollow">WPZOOM</a>', 'academica' ), 'https://wordpress.org', 'https://www.wpzoom.com' );
+	$text = sprintf(
+		/* translators: %s: WPZOOM URL. */
+		__( 'Academica WordPress Theme by <a href="%s" rel="nofollow">WPZOOM</a>', 'academica' ),
+		'https://www.wpzoom.com'
+	);
 
 	$html = apply_filters( 'academica_the_footer_text', $text ) ;
 	$html = apply_filters( 'academica_the_footer_text', $html, $text );

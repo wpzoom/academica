@@ -19,8 +19,8 @@ get_header(); ?>
 				printf( __( 'Tag Archives: %s', 'academica' ), '<span>' . single_tag_title( '', false ) . '</span>' );
 
 			} elseif ( is_author() ) {
-				$authordata = get_userdata( $author );
-				printf( __( 'Author Archives: %s', 'academica' ), '<span class="vcard"><a class="url fn n" href="' . get_author_posts_url( $authordata->ID, $authordata->user_nicename ) . '" title="' . esc_attr( $authordata->display_name ) . '" rel="me">' . $authordata->display_name . '</a></span>' );
+				$authordata = get_queried_object();
+				printf( __( 'Author Archives: %s', 'academica' ), '<span class="vcard"><a class="url fn n" href="' . esc_url( get_author_posts_url( $authordata->ID, $authordata->user_nicename ) ) . '" title="' . esc_attr( $authordata->display_name ) . '" rel="me">' . esc_html( $authordata->display_name ) . '</a></span>' );
 
 			} elseif ( is_day() ) {
 				printf( __( 'Daily Archives: %s', 'academica' ), '<span>' . get_the_date() . '</span>' );
@@ -38,6 +38,32 @@ get_header(); ?>
 		?></h1>
 	</div>
 
+	<?php if ( academica_is_grid_view() ) : ?>
+
+	<div id="column-content" class="column column-content posts">
+		<?php
+		if ( have_posts() ) :
+			echo '<div class="post-grid">';
+			while ( have_posts() ) :
+				the_post();
+				get_template_part( 'content', 'card' );
+			endwhile;
+			echo '</div>';
+			academica_content_nav();
+		else :
+			get_template_part( 'content', 'none' );
+		endif;
+		?>
+	</div><!-- end .column-content -->
+
+</div><!-- end #content -->
+
+	<?php
+	get_footer();
+	return;
+	endif;
+	?>
+
 	<div class="column column-narrow">
 		<?php dynamic_sidebar( 'sidebar-1' ); ?>
 	</div><!-- end .column-narrow -->
@@ -53,8 +79,7 @@ get_header(); ?>
 			academica_content_nav();
 		else : ?>
 
-			<p><?php _e( 'It seems we can&rsquo;t find what you&rsquo;re looking for. Perhaps searching can help.', 'academica' ); ?></p>
-			<?php get_search_form(); ?>
+			<?php get_template_part( 'content', 'none' ); ?>
 
 		<?php endif; ?>
 

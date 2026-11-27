@@ -1,7 +1,7 @@
 # Academica Theme
 **Contributors:** [WPZOOM](https://profiles.wordpress.org/WPZOOM)  
 **Requires at least:** 6.0
-**Tested up to:** 6.8
+**Tested up to:** 7.2
 **Version:** 2.1.0
 **License:** GPLv2 or later  
 **License URI:** http://www.gnu.org/licenses/gpl-2.0.html  

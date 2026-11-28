@@ -4,7 +4,7 @@ Theme URI: https://www.wpzoom.com/themes/academica/
 Description: Academica is a lightweight, accessible, and privacy-friendly WordPress theme designed for schools, universities, and educational institutions. With a clean three-column layout and modern design, it’s perfect for presenting academic programs, events, and news. The theme is fully customizable, GDPR-compliant, and optimized for fast performance. It uses system fonts only (no Google Fonts) for better privacy and speed. Looking for more features? Upgrade to Academica PRO 3.0 to unlock advanced customization options, Elementor integration, additional layouts, and premium support - ideal for creating a professional education website - https://www.wpzoom.com/themes/academica-pro-3/
 Tags: two-columns, three-columns, custom-header, custom-menu, translation-ready, right-sidebar, custom-background, custom-colors, editor-style, featured-images, footer-widgets, full-width-template, sticky-post, threaded-comments, blog, rtl-language-support
 Version: 2.1.4
-Requires at least: 6.0
+Requires at least: 6.6
 Requires PHP: 7.4
 Tested up to: 7.2
 Author: WPZOOM
@@ -14,7 +14,8 @@ License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: academica
 Domain Path: /languages/
 
-Copyright © 2025 WPZOOM BV. All Rights Reserved.
+Academica WordPress Theme, Copyright (C) 2013-2026 WPZOOM BV.
+Academica is distributed under the terms of the GNU GPL v2 or later.
 
 */
 
@@ -85,37 +86,6 @@ video {
 }
 
 
-a:focus {
-    outline: 5px auto -webkit-focus-ring-color;
-	outline-offset: -2px;
-}
-
-/* Enhanced focus indicators for all interactive elements */
-button:focus,
-input[type="button"]:focus,
-input[type="reset"]:focus,
-input[type="submit"]:focus,
-input[type="text"]:focus,
-input[type="email"]:focus,
-input[type="url"]:focus,
-input[type="password"]:focus,
-input[type="search"]:focus,
-input[type="number"]:focus,
-input[type="tel"]:focus,
-input[type="range"]:focus,
-input[type="date"]:focus,
-input[type="month"]:focus,
-input[type="week"]:focus,
-input[type="time"]:focus,
-input[type="datetime"]:focus,
-input[type="datetime-local"]:focus,
-input[type="color"]:focus,
-textarea:focus,
-select:focus {
-	outline: 2px solid var(--ask-accent, #1b4f8f);
-	outline-offset: 2px;
-}
-
 abbr[title] {
 	border-bottom: 1px dotted;
 	cursor: help;
@@ -127,10 +97,9 @@ strong {
 }
 
 blockquote {
-	border-left: solid 2px #eee;
-	font-style: italic;
-	margin: 14px 20px;
+	margin: 20px 0;
 	padding-left: 20px;
+	border-left: 4px solid #b1b4b6;
 }
 
 s,
@@ -163,8 +132,8 @@ samp {
 }
 
 pre {
-	border-top: 1px solid #ddd;
-	background-color: #f1f1f1;
+	border-left: 4px solid #b1b4b6;
+	background-color: #f3f2f1;
 	padding: 15px;
 	white-space: pre;
 	white-space: pre-wrap;
@@ -205,7 +174,7 @@ dd {
 
 hr {
 	border: 0;
-	border-top: 1px solid #EEE;
+	border-top: 1px solid #b1b4b6;
 	clear: both;
 	display: block;
 	height: 1px;
@@ -285,14 +254,90 @@ input[type="search"]::-webkit-search-decoration {
 	-webkit-appearance: none;
 }
 
+/* =Form fields: one style for every form (comments, WPZOOM Forms, search, plugins)
+   Grey 2px border (#6f777b, 4.7:1 on white: meets the 3:1 needed for field borders).
+   On focus the border turns near-black, plus the dotted focus outline.
+-------------------------------------------------------------- */
+
+:root {
+	--ask-field-border: #6f777b;
+}
+
 input[type="text"],
 input[type="email"],
 input[type="url"],
-input[type="password"] {
-	border: solid 1px #DDD;
-	font-size: 16px;
-	padding: 10px;
+input[type="password"],
+input[type="search"],
+input[type="number"],
+input[type="tel"],
+input[type="date"],
+input[type="datetime-local"],
+input[type="month"],
+input[type="week"],
+input[type="time"],
+textarea,
+select,
+/* WPZOOM Forms adds its own light border; keep the theme's. */
+.entry-content .wp-block-wpzoom-forms-form input:not([type="submit"], [type="button"], [type="checkbox"], [type="radio"], [type="hidden"]),
+.entry-content .wp-block-wpzoom-forms-form textarea,
+.entry-content .wp-block-wpzoom-forms-form select {
+	box-sizing: border-box;
+	max-width: 100%;
+	min-height: 44px;
+	padding: 8px 12px;
+	border: 2px solid var(--ask-field-border);
+	border-radius: 0;
+	background-color: #fff;
+	color: var(--ask-text, #0b0c0c);
+	font-family: inherit;
+	font-size: 19px;
+	line-height: 1.4;
 	vertical-align: bottom;
+}
+
+input:not([type="submit"], [type="button"], [type="checkbox"], [type="radio"]):focus,
+textarea:focus,
+select:focus,
+.entry-content .wp-block-wpzoom-forms-form input:not([type="submit"], [type="button"], [type="checkbox"], [type="radio"]):focus,
+.entry-content .wp-block-wpzoom-forms-form textarea:focus,
+.entry-content .wp-block-wpzoom-forms-form select:focus {
+	border-color: var(--ask-text, #0b0c0c);
+}
+
+textarea {
+	min-height: 160px;
+	resize: vertical;
+}
+
+/* Space between one field and the next label */
+.entry-content .wp-block-wpzoom-forms-form input:not([type="submit"], [type="button"], [type="checkbox"], [type="radio"], [type="hidden"]),
+.entry-content .wp-block-wpzoom-forms-form textarea,
+.entry-content .wp-block-wpzoom-forms-form select {
+	margin-bottom: 24px;
+}
+
+/* Labels of form fields */
+#commentform label,
+.entry-content .wp-block-wpzoom-forms-form label,
+.entry-content .wp-block-search__label,
+.wp-block-search__label,
+.ask-staff-search label {
+	display: block;
+	margin: 0 0 6px;
+	color: var(--ask-text, #0b0c0c);
+	font-size: 19px;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+/* Checkbox and radio labels sit beside the box, in normal text. */
+#commentform .comment-form-cookies-consent label,
+.entry-content .wp-block-wpzoom-forms-form input[type="checkbox"] + label,
+.entry-content .wp-block-wpzoom-forms-form input[type="radio"] + label {
+	display: inline;
+	margin: 0 0 0 8px;
+	font-size: 16px;
+	font-weight: 400;
 }
 
 button,
@@ -302,25 +347,27 @@ input[type="submit"] {
 	background-color: var(--ask-accent, #1b4f8f);
 	border: none;
 	color: #fff;
-	font-size: 16px;
+	font-size: var(--ask-button-size);
+	font-weight: 600;
 	padding: 11px 15px;
+	cursor: pointer;
 }
 
 button:hover,
+input[type="button"]:hover,
+input[type="reset"]:hover,
 input[type="submit"]:hover {
-	background-color: #333;
+	background-color: var(--ask-accent-dark, #133a6b);
 }
 
 textarea {
 	overflow: auto;
 	vertical-align: top;
-	font-size: 16px;
-	padding: 10px;
 }
 
 
 table {
-	border-bottom: 1px solid #EEE;
+	border-bottom: 1px solid #b1b4b6;
 	border-collapse: collapse;
 	border-spacing: 0;
 	line-height: 1.6;
@@ -329,16 +376,15 @@ table {
 }
 
 caption {
-	font-size: 14px;
 	margin: 10px 0;
-	text-transform: uppercase;
+	color: #505a5f;
+	font-size: 16px;
+	text-align: left;
 }
 
 th {
-	border-bottom: 1px solid #EEE;
-	border-top: 1px solid #EEE;
+	border-bottom: 2px solid #0b0c0c;
 	padding: 5px 0;
-	text-transform: uppercase;
 }
 
 td {
@@ -357,14 +403,14 @@ td {
 }
 
 .screen-reader-text:focus {
-    background-color: #f1f1f1;
-    border-radius: 3px;
+    background-color: #fff;
+    border-radius: 0;
     box-shadow: 0 0 2px 2px rgba(0, 0, 0, 0.6);
     clip: auto !important;
-    color: #21759b;
+    color: #0b0c0c;
     display: block;
-    font-size: 14px;
-    font-size: 0.875rem;
+    font-size: 16px;
+    
     font-weight: bold;
     height: auto;
     left: 5px;
@@ -405,11 +451,6 @@ a:hover {
 	text-decoration-thickness: 3px;
 }
 
-a:focus {
-	outline: 2px solid var(--ask-accent, #1b4f8f);
-	outline-offset: 2px;
-}
-
 /* Links that don't need underlines (have other visual cues) */
 #main-nav a,
 .navbar-nav a,
@@ -445,7 +486,8 @@ h2 {
 	line-height: 1.25;
 	margin-bottom: 25px;
 }
-h3 {
+h3,
+h2.widget-title {
 	font-size: 22px;
 	line-height: 1.273;
 	margin-bottom: 20px;
@@ -692,9 +734,9 @@ img.aligncenter,
 	font-weight: 700;
 }
 
-#header .primary-menu a:focus {
-	outline: 3px solid #fff;
-	outline-offset: -3px;
+/* Menu links: keep the focus outline inside the bar */
+#header .primary-menu a:focus-visible {
+	outline-offset: -4px;
 }
 
 /* Submenu toggle (added by navigation.js) */
@@ -726,11 +768,6 @@ img.aligncenter,
 .submenu-toggle[aria-expanded="true"]::before {
 	margin-top: 4px;
 	transform: rotate(-135deg);
-}
-
-#header .submenu-toggle:focus-visible {
-	outline: 3px solid #fff;
-	outline-offset: 0;
 }
 
 /* Dropdowns */
@@ -814,7 +851,7 @@ img.aligncenter,
 	background: transparent;
 	color: #fff;
 	font-size: 17px;
-	font-weight: 700;
+	font-weight: 600;
 	cursor: pointer;
 }
 
@@ -831,11 +868,6 @@ img.aligncenter,
 	text-decoration: underline;
 	text-decoration-thickness: 3px;
 	text-underline-offset: .25em;
-}
-
-#header .menu-toggle:focus-visible {
-	outline: 3px solid #fff;
-	outline-offset: 0;
 }
 
 @media screen and (max-width: 979px) {
@@ -948,6 +980,7 @@ img.aligncenter,
 	width: 100%;
 	min-width: 0;
 	max-width: none;
+	min-height: 0; /* the global 44px field height doesn't apply in the header bar */
 	height: 40px;
 	margin: 0;
 	padding: 6px 10px;
@@ -980,21 +1013,10 @@ img.aligncenter,
 }
 
 /* Hover and keyboard focus: a different background colour (keyboard focus also
-   gets the white ring around the whole search box, below). */
+   gets the dotted focus outline). */
 #search button:hover,
 #search button:focus-visible {
 	background-color: var(--ask-accent-dark, #133a6b);
-}
-
-/* One focus ring around the whole search box */
-#search:focus-within {
-	outline: 3px solid #fff;
-	outline-offset: 3px;
-}
-
-#search input[type="search"]:focus,
-#search button:focus {
-	outline: none;
 }
 
 @media screen and (max-width: 979px) {
@@ -1054,6 +1076,7 @@ img.aligncenter,
 #content > .column-narrow {
 	flex: 0 0 clamp(200px, 22%, 250px);
 	width: auto;
+	min-width: 0; /* never grow past its width because of wide content (e.g. a search block) */
 	margin: 0;
 }
 
@@ -1068,6 +1091,15 @@ img.aligncenter,
 	min-width: 0;
 	margin: 0;
 	overflow-wrap: break-word;
+}
+
+/* Medium screens with both sidebars: the right sidebar moves below, so the text stays readable. */
+@media screen and (min-width: 769px) and (max-width: 1100px) {
+	#content:has(> .column-narrow:not(.column-last):not(:empty)) > .column-narrow.column-last {
+		flex: 1 1 100%;
+		margin-top: 40px;
+		margin-left: calc(clamp(200px, 22%, 250px) + 40px);
+	}
 }
 
 @media screen and (max-width: 768px) {
@@ -1116,28 +1148,64 @@ img.aligncenter,
 
 .search .title-header,
 .archive .title-header {
-    margin-bottom: 40px;
-    font-size: 22px;
+	margin-bottom: 30px;
 }
 
-/* Breadcrumb */
-#crumbs {
-	font-size: 14px;
+/* Breadcrumbs: Home › Section › Current page */
+.breadcrumbs {
 	margin: 0 0 30px;
-	padding: 0 0 5px;
-	border-bottom: 1px solid #eee;
+	font-size: 16px;
+	line-height: 1.4;
+}
+
+.breadcrumbs__list {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 0;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.breadcrumbs__item {
+	display: flex;
+	align-items: center;
+	margin: 0;
+	color: var(--ask-text, #0b0c0c);
+}
+
+.breadcrumbs__item + .breadcrumbs__item::before {
+	content: "";
+	width: 7px;
+	height: 7px;
+	margin: 0 12px 0 8px;
+	border-top: 1px solid #505a5f;
+	border-right: 1px solid #505a5f;
+	transform: rotate(45deg);
+}
+
+.breadcrumbs a,
+.breadcrumbs a:visited {
+	color: var(--ask-text, #0b0c0c) !important; /* plain text colour, also inside plugin templates */
+	text-decoration: underline;
+	text-underline-offset: .15em;
+}
+
+.breadcrumbs a:hover {
+	text-decoration-thickness: 3px;
 }
 
 
 .posts .post,
 .posts .page {
-	border-bottom: 1px solid #eee;
+	border-bottom: 1px solid #d8dadb;
 	margin-bottom: 35px;
 	padding-bottom: 35px;
 }
 
 .home.page .posts .page {
-	border-color: #EEE;
+	border-color: #d8dadb;
 	font-size: inherit;
 	margin-bottom: 20px;
 	padding-bottom: 0;
@@ -1193,16 +1261,23 @@ ul.is-layout-grid {
     text-decoration: none !important;
 }
 
-div.single h2,
-div.single h3,
-div.single h4,
-div.single h5,
-div.single h6 {
+/* Low specificity (:where) so the content heading spacing (.entry-content h2/h3) wins. */
+:where(div.single) h2,
+:where(div.single) h3,
+:where(div.single) h4,
+:where(div.single) h5,
+:where(div.single) h6 {
 	margin: 15px 0 15px;
 }
 
+.entry-content h4,
+.entry-content h5,
+.entry-content h6 {
+	margin: 25px 0 10px;
+}
+
 .column-content table {
-	font-size: 14px;
+	font-size: 16px;
 }
 
 div.single h3 {
@@ -1215,7 +1290,7 @@ div.single h5 {
 	font-size: 16px;
 }
 div.single h6 {
-	font-size: 14px;
+	font-size: 16px;
 }
 
 /* Galleries */
@@ -1272,12 +1347,12 @@ div.single h6 {
 
 .wp-caption-text,
 .gallery-caption {
-    color: #595959;
+    color: #505a5f;
     margin: 0;
     padding: 15px 0;
-    text-align: center;
+    text-align: left;
     display: block;
-    font-style: italic;
+    font-size: 16px;
     line-height: 1.4;
 }
 
@@ -1306,14 +1381,20 @@ div.single h6 {
 .entry-meta,
 .entry-caption,
 .wp-caption-text {
-	color: #595959;
+	color: #505a5f;
  	margin: 0 0 20px;
 }
 
 .entry-meta {
- 	border-bottom: 1px solid #eee;
+ 	border-bottom: 1px solid #d8dadb;
 	padding: 0 0 20px;
 	margin: 0 0 30px;
+}
+
+/* Tags under the post: no divider, the post navigation below draws one */
+.entry-meta.entry-meta--tags {
+	border-bottom: 0;
+	padding-bottom: 0;
 }
 
 .attachment .entry-attachment {
@@ -1340,115 +1421,195 @@ p.pages {
 #wrap a.highlight,
 #wrap h2.heading a,
 #wrap .entry-meta a {
-	color: #595959;
+	color: #505a5f;
 }
 
 #wrap a.highlight:hover,
 #wrap h2.heading a:hover,
 #wrap .entry-meta a:hover {
-	color: #333;
+	color: #0b0c0c;
 }
 
 
 /* =Comments
+   Each comment: avatar, name and date in a row; text and Reply aligned with the name.
 -------------------------------------------------------------- */
 
 .commentlist {
- 	list-style-type: none;
-	margin: 0;
-	padding: 1em 0;
-}
-.commentlist a {
-	text-decoration: none;
-}
-.commentlist a:hover {
-	text-decoration: underline;
-}
-.commentlist div.comment-body {
-	position: relative;
-}
-.commentlist div.reply {
-	position: absolute;
-	right: 0;
-	top: 0;
-}
-.commentlist > li,
-.commentlist .comment {
-	border-top: solid 1px #eee;
-	font-size: 14px;
-	list-style-type: none;
-	margin: 0 0 10px;
-	padding: 15px 0 5px;
+	margin: 0 0 40px;
+	padding: 0;
+	border-top: 1px solid #b1b4b6;
+	list-style: none;
 }
 
-.commentlist li.comment ul.children {
-	padding: 10px 0 0;
+.commentlist .comment,
+.commentlist .pingback,
+.commentlist .trackback {
+	margin: 0;
+	padding: 0;
+	list-style: none;
 }
-.commentlist li.comment ul.children li {
-	clear: left;
-	margin: 0 10px 10px 10px;
+
+.commentlist .comment-body {
+	padding: 24px 0;
+	border-bottom: 1px solid #d8dadb;
+	font-size: 19px;
+	line-height: 1.5;
 }
-.commentlist img.avatar {
- 	display: inline;
-	float: left;
-	margin: 0 15px 15px 0;
+
+/* Name, date and avatar */
+.commentlist .comment-meta {
+	position: relative;
+	min-height: 48px;
+	padding-left: 64px;
 }
-.commentlist cite {
-	font-size: 16px;
-	font-style: normal;
-	font-weight: bold;
-	margin-left: 0;
-}
-.commentlist cite.author {
-	color: #333;
-}
-.commentlist span.says {
+
+.commentlist .comment-meta::before,
+.commentlist .comment-meta::after {
 	display: none;
 }
-.commentlist .commentmetadata {
-	font-size: 14px;
-	line-height: 1.8;
-	margin-bottom: 5px;
-}
-.commentlist blockquote {
-	font-size: 14px;
+
+.commentlist img.avatar {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 48px;
+	height: 48px;
+	margin: 0;
+	border-radius: 0;
 }
 
-.commentlist li.bypostauthor {
-	background-color: #fff;
+.commentlist .comment-author {
+	font-size: 19px;
+	line-height: 1.3;
 }
+
+.commentlist .comment-author .fn {
+	color: var(--ask-text, #0b0c0c);
+	font-weight: 700;
+}
+
+.commentlist .comment-author .fn a {
+	padding: 0;
+	color: inherit;
+}
+
+.commentlist .says {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+}
+
+.commentlist .comment-metadata {
+	margin-top: 2px;
+	color: #505a5f;
+	font-size: 16px;
+}
+
+.commentlist .comment-metadata a {
+	padding: 0;
+	color: #505a5f;
+	text-decoration: none;
+}
+
+.commentlist .comment-metadata a:hover {
+	color: var(--ask-text, #0b0c0c);
+	text-decoration: underline;
+}
+
+.commentlist .comment-metadata .edit-link::before {
+	content: "\00b7";
+	margin: 0 8px;
+}
+
+/* "Your comment is awaiting moderation" */
+.commentlist .comment-awaiting-moderation {
+	display: block;
+	margin: 12px 0 0;
+	padding: 8px 12px;
+	border-left: 4px solid #505a5f;
+	background: #f3f2f1;
+	color: var(--ask-text, #0b0c0c);
+	font-size: 16px;
+	font-style: normal;
+}
+
+/* Comment text and Reply line up with the name */
+.commentlist .comment-content,
+.commentlist .reply {
+	margin-left: 64px;
+}
+
+.commentlist .comment-content {
+	margin-top: 14px;
+	overflow-wrap: break-word;
+}
+
+.commentlist .comment-content > :last-child {
+	margin-bottom: 0;
+}
+
+.commentlist .reply {
+	margin-top: 12px;
+}
+
+#wrap .commentlist .comment-reply-link {
+	display: inline-block;
+	min-height: 32px;
+	padding: 2px 0;
+	line-height: 28px;
+	white-space: nowrap;
+	font-size: 16px;
+	font-weight: 600;
+	text-decoration: underline;
+	text-underline-offset: .15em;
+}
+
+#wrap .commentlist .comment-reply-link::before {
+	content: "\21A9\00a0"; /* arrow + no-break space: one underline with the word */
+}
+
+/* Replies: indented, on a grey rail */
+.commentlist .children {
+	margin: 0 0 0 64px;
+	padding: 0 0 0 20px;
+	border-left: 3px solid #d8dadb;
+	list-style: none;
+}
+
+/* Post author's own comments: a light highlight */
+.commentlist .bypostauthor > .comment-body {
+	border-left: 4px solid var(--ask-accent, #1b4f8f);
+	padding-left: 16px;
+	margin-left: -20px;
+}
+
+.commentlist blockquote {
+	font-size: inherit;
+}
+
+@media screen and (max-width: 600px) {
+	.commentlist .comment-content,
+	.commentlist .reply {
+		margin-left: 0;
+	}
+
+	.commentlist .children {
+		margin-left: 12px;
+		padding-left: 14px;
+	}
+
+	.commentlist .bypostauthor > .comment-body {
+		margin-left: -14px;
+		padding-left: 10px;
+	}
+}
+
 #commentform {
 	clear: left;
  	margin-top: 15px;
-}
-#commentform code {
-	font-size: 14px;
-}
-
-#commentform p {
-	font-size: 14px;
-	margin-bottom: 12px;
-	overflow: hidden;
-}
-
-#comments .comment-body {
-    position: relative;
-}
-
-#commentform label {
-	font-size: 14px;
-	font-weight: 600;
-	line-height: 2.5;
-	text-transform: none;
-    display: block;
-}
-
-#commentform .comment-form-cookies-consent label {
-    display: inline;
-    margin-left: 10px;
-    font-weight: normal;
-    text-transform: none;
-    font-size: 14px;
 }
 
 .depth-4 #commentform label {
@@ -1456,18 +1617,7 @@ p.pages {
 }
 
 #commentform textarea {
-	margin-bottom: 10px;
 	width: 100%;
-}
-
-#commentform input[type="text"],
-#commentform input[type="email"],
-#commentform input[type="url"],
-#commentform textarea {
- 	border: 1px solid #ccc;
-	color: #333;
-	width: 100%;
-    box-sizing: border-box;
 }
 
 #commentform #submit {
@@ -1482,22 +1632,20 @@ p.pages {
 	font-size: 18px;
 }
 
-#wrap .comment-reply-link,
-#wrap #cancel-comment-reply-link {
- 	display: inline-block;
-	font-weight: normal;
+/* "Reply to Name" heading: "Cancel reply" goes on its own line below it. */
+#respond .comment-reply-title small {
+	display: block;
+	margin-top: 8px;
 	font-size: 16px;
-}
-
-#wrap .comment-reply-link {
-	display: inline;
+	font-weight: 600;
+	line-height: 1.4;
 }
 
 #wrap #cancel-comment-reply-link {
 	display: inline-block;
-	line-height: 1;
-	position: relative;
-	top: -4px;
+	padding: 2px 0;
+	text-decoration: underline;
+	text-underline-offset: .15em;
 }
 
 #wrap .navigation a:hover,
@@ -1532,7 +1680,7 @@ p.pages {
 }
 
 .navigation p {
-	font-size: 14px;
+	font-size: 16px;
 	text-align: center;
 }
 
@@ -1567,10 +1715,6 @@ p.pages {
 	text-decoration-thickness: 3px;
 }
 
-.site-footer a:focus {
-	outline-color: #fff;
-}
-
 /* Columns: brand (wider), quick links, then one column per footer widget */
 .site-footer__inner {
 	display: flex;
@@ -1579,18 +1723,19 @@ p.pages {
 	padding: 50px 0 45px;
 }
 
-.site-footer__brand {
-	flex: 2 1 280px;
-}
-
-.site-footer__col,
-.site-footer__widgets > .widget {
+.site-footer__col {
 	flex: 1 1 170px;
 	min-width: 0;
 }
 
-.site-footer__widgets {
-	display: contents;
+/* Column 1 is wider */
+.site-footer__col.site-footer__brand {
+	flex: 2 1 280px;
+}
+
+/* Several widgets in one column stack with space between them */
+.site-footer__col > .widget + .widget {
+	margin-top: 24px;
 }
 
 .site-footer__name {
@@ -1634,7 +1779,7 @@ p.pages {
 }
 
 .site-footer__list li,
-.site-footer .widget ul li {
+.site-footer .widget ul:not(.wp-block-social-links) li {
 	position: relative;
 	margin: 0 0 8px;
 	padding: 0 0 0 16px;
@@ -1643,7 +1788,7 @@ p.pages {
 }
 
 .site-footer__list li::before,
-.site-footer .widget ul li::before {
+.site-footer .widget ul:not(.wp-block-social-links) li::before {
 	content: "\203A";
 	position: absolute;
 	left: 0;
@@ -1657,7 +1802,7 @@ p.pages {
 
 
 
-.site-footer__widgets .widget {
+.site-footer__col .widget {
 	margin: 0;
 	color: #fff;
 	font-size: 16px;
@@ -1730,7 +1875,7 @@ p.pages {
 		gap: 30px;
 	}
 
-	.site-footer__brand {
+	.site-footer__col.site-footer__brand {
 		flex-basis: 100%;
 	}
 }
@@ -1795,11 +1940,6 @@ p.pages {
 	opacity: 0.75;
 }
 
-.site-footer .social-menu__list a:focus {
-	outline: 3px solid #fff;
-	outline-offset: 3px;
-}
-
 .social-menu__list svg {
 	width: 26px;
 	height: 26px;
@@ -1815,9 +1955,9 @@ p.pages {
 }
 
 .widget h3.heading {
-	font-size: 24px;
+	font-size: 22px;
 	line-height: 1.2;
-	border-bottom: 1px solid #eee;
+	border-bottom: 1px solid #d8dadb;
 	padding: 0 0 15px;
 	margin: 0 0 20px;
 }
@@ -1846,14 +1986,14 @@ p.pages {
 
 .widget_pages > ul ul,
 .widget ul.menu ul {
-	border-left: solid 1px #eee;
+	border-left: solid 1px #d8dadb;
 	margin: 20px 0 0 20px;
 	padding-left: 15px;
 }
 
 .widget_pages > ul li,
 .widget ul.menu li {
-	border-bottom: solid 1px #eee;
+	border-bottom: solid 1px #d8dadb;
 	font-size: 16px;
  	list-style-type: none;
 	margin-bottom: 10px;
@@ -1863,13 +2003,13 @@ p.pages {
 .widget_pages > ul ul li,
 .widget ul.menu ul li {
 	border: none;
-	font-size: 14px;
+	font-size: 16px;
 	font-weight: normal;
 }
 
 #content .widget_pages > ul li.current_page_item > a,
 #content .widget ul.menu li.current-menu-item > a {
-	color: #333;
+	color: var(--ask-text, #0b0c0c);
 	font-weight: bold;
 }
 
@@ -1934,8 +2074,8 @@ p.pages {
 
 .widget_rss cite,
 .widget_rss .rss-date {
-	color: #595959;
-	font-style: italic;
+	color: #505a5f;
+	font-style: normal;
 	font-weight: normal;
 }
 
@@ -2012,8 +2152,8 @@ p.pages {
 	border-radius: 0;
 	background: var(--ask-accent, #1b4f8f);
 	color: #fff;
-	font-size: 19px;
-	font-weight: 700;
+	font-size: var(--ask-button-size);
+	font-weight: 600;
 	line-height: 1.2;
 	text-decoration: none;
 }
@@ -2038,11 +2178,6 @@ p.pages {
 	color: #0b0c0c;
 }
 
-.academica-button:focus {
-	outline: 3px solid var(--ask-accent, #1b4f8f);
-	outline-offset: 3px;
-}
-
 /* Search form inside content (not the header) */
 #content .searchform {
 	display: flex;
@@ -2056,21 +2191,9 @@ p.pages {
 	min-width: 0;
 	max-width: none;
 	height: 44px;
-	margin: 0;
-	padding: 5px 10px;
-	border: 2px solid #0b0c0c;
 	border-right: 0;
-	border-radius: 0;
-	background: #fff;
-	color: #0b0c0c;
-	font-size: 19px;
 	-webkit-appearance: none;
 	appearance: none;
-}
-
-#content .searchform input[type="search"]:focus {
-	outline: 3px solid var(--ask-accent, #1b4f8f);
-	outline-offset: 3px;
 }
 
 #content .searchform button {
@@ -2080,13 +2203,8 @@ p.pages {
 	border: 0;
 	border-radius: 0;
 	color: #fff;
-	font-size: 19px;
-	font-weight: 700;
-}
-
-#content .searchform button:focus {
-	outline: 3px solid var(--ask-accent, #1b4f8f);
-	outline-offset: 3px;
+	font-size: var(--ask-button-size);
+	font-weight: 600;
 }
 
 @media screen and (max-width: 600px) {
@@ -2100,32 +2218,52 @@ p.pages {
 /* =Accessible focus states (keyboard)
 -------------------------------------------------------------- */
 
-a:focus,
+/*
+ * One focus style everywhere (keyboard only, via :focus-visible): a 2px dotted
+ * outline, 2px away from the element. Links use their own text colour, so the
+ * outline matches them on any background. Buttons and form fields use
+ * --ask-focus-ring: near-black on light areas, white on dark ones.
+ */
+:root {
+	--ask-focus-ring: #0b0c0c;
+	/* Button text: 19px on wide screens, down to 17px on phones. */
+	--ask-button-size: clamp(17px, 15.7px + 0.33vw, 19px);
+}
+
+/* Header: follows the header text colour, so it stays visible on any header background. */
+#header {
+	--ask-focus-ring: var(--ask-header-text, #fff);
+}
+
+.site-footer {
+	--ask-focus-ring: #fff;
+}
+
+:focus-visible {
+	outline: 2px dotted var(--ask-focus-ring);
+	outline-offset: 2px;
+}
+
 a:focus-visible {
-	outline: 3px solid var(--ask-accent, #1b4f8f);
-	outline-offset: 3px;
+	outline-color: currentColor;
 }
 
-/* Light ring on the dark header */
-#header a:focus {
-	outline-color: #fff;
+/* Header and footer links (including the logo, whose link colour is the accent):
+   always the ring colour, never the link colour. */
+#header a:focus-visible,
+.site-footer a:focus-visible {
+	outline-color: var(--ask-focus-ring);
 }
 
-button:focus,
-input[type="button"]:focus,
-input[type="reset"]:focus,
-input[type="submit"]:focus,
-input[type="text"]:focus,
-input[type="email"]:focus,
-input[type="url"]:focus,
-input[type="password"]:focus,
-input[type="search"]:focus,
-input[type="number"]:focus,
-input[type="tel"]:focus,
-textarea:focus,
-select:focus {
-	outline: 3px solid var(--ask-accent, #1b4f8f);
-	outline-offset: 3px;
+/* Links styled as buttons or with a coloured/image background (their text colour
+   is white or the button's), so use the ring colour. */
+a.wp-block-button__link:focus-visible,
+a.wp-element-button:focus-visible,
+a.academica-button:focus-visible,
+a.post-feature__link:focus-visible,
+a.social-sharing-icon:focus-visible,
+.social-icons a:focus-visible {
+	outline-color: var(--ask-focus-ring);
 }
 
 .skip-link:focus,
@@ -2148,7 +2286,7 @@ select:focus {
 	list-style-type: none;
 	margin-bottom: 20px;
 	padding-bottom: 20px;
-	border-bottom: 1px solid #eee;
+	border-bottom: 1px solid #d8dadb;
 }
 
 .widget_author_grid li,
@@ -2168,19 +2306,55 @@ select:focus {
 }
 
 
-/* Block Editor Support */
-.alignwide {
-	margin-left: auto;
-	margin-right: auto;
+/* =Wide and full alignment
+   Next to a sidebar, wide and full blocks fill the content column (they can't spill
+   over the sidebar). Without sidebars (full-width template, Modern article view):
+   wide grows to the site width (1170px) and full reaches the edges of the screen.
+-------------------------------------------------------------- */
+
+.entry-content > .alignwide,
+.entry-content > .alignfull {
 	clear: both;
-	max-width: 1200px;
+	width: auto;
+	max-width: none;
+	margin-right: 0;
+	margin-left: 0;
 }
 
-.alignfull {
-	margin-left: calc(50% - 50vw);
+#content:not(:has(> .column-narrow *)) .entry-content > .alignwide {
+	width: min(1170px, 100vw - 40px);
+	margin-right: calc(50% - min(585px, 50vw - 20px));
+	margin-left: calc(50% - min(585px, 50vw - 20px));
+}
+
+#content:not(:has(> .column-narrow *)) .entry-content > .alignfull {
+	width: auto;
 	margin-right: calc(50% - 50vw);
-	max-width: none;
-	clear: both;
+	margin-left: calc(50% - 50vw);
+}
+
+/* 100vw includes the scrollbar: don't let full-width blocks cause sideways scrolling.
+   On the body (which spans the window), not #wrap, which is a narrower centred container. */
+body {
+	overflow-x: clip;
+}
+
+/* Footer at the bottom of the window on short pages: the page is a column at least
+   as tall as the window (minus the admin bar), and the main area grows to fill it. */
+body {
+	display: flex;
+	flex-direction: column;
+	min-height: calc(100vh - var(--wp-admin--admin-bar--height, 0px));
+	min-height: calc(100dvh - var(--wp-admin--admin-bar--height, 0px));
+}
+
+body > #wrap {
+	flex: 1 0 auto;
+}
+
+body > #header,
+body > #footer {
+	flex-shrink: 0;
 }
 
 .wp-block-pullquote {
@@ -2230,33 +2404,48 @@ select:focus {
 	background-color: #f3f2f1;
 }
 
-/* Continue Reading Link */
-.read-more {
-	color: var(--ask-accent, #1b4f8f);
-	font-weight: 600;
-	text-decoration: underline;
-	display: inline-block;
-	margin-top: 10px;
-	padding: 8px 0;
+/* Continue Reading: an outline button (fills with the accent colour on hover) */
+a.read-more,
+a.more-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
 	min-height: 44px;
+	margin-top: 10px;
+	padding: 8px 18px;
 	box-sizing: border-box;
-}
-
-.read-more:hover {
-	color: var(--ask-accent-dark, #133a6b);
-}
-
-/* Read more link from the_content() */
-.read-more-link {
+	border: 2px solid var(--ask-accent, #1b4f8f);
+	border-radius: 0;
+	background: transparent;
 	color: var(--ask-accent, #1b4f8f);
+	font-size: var(--ask-button-size, 19px);
 	font-weight: 600;
-	text-decoration: underline;
+	line-height: 1.2;
+	text-decoration: none;
 }
 
-.read-more-link:hover {
-	color: var(--ask-accent-dark, #133a6b);
+a.read-more:hover,
+a.more-link:hover {
+	background: var(--ask-accent, #1b4f8f);
+	color: #fff;
+	text-decoration: none;
 }
 
+a.read-more:active,
+a.more-link:active {
+	transform: translateY(1px);
+}
+
+a.read-more:focus-visible,
+a.more-link:focus-visible {
+	outline-color: var(--ask-focus-ring, #0b0c0c);
+}
+
+.read-more-link {
+	color: inherit;
+	font-weight: inherit;
+	text-decoration: none;
+}
 
 /* =Accessibility Enhancements
 -------------------------------------------------------------- */
@@ -2284,11 +2473,6 @@ select:focus {
 	padding-bottom: 12px;
 }
 
-/* Comment links - improve touch targets */
-.commentlist a {
-	display: inline-block;
-	padding: 4px 0;
-}
 
 /* Pagination links - improve touch targets */
 .navigation a,
@@ -2366,8 +2550,15 @@ body .wp-lightbox-overlay {
 .post-grid {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
-	gap: 50px 30px;
+	gap: 40px 30px;
 	margin: 10px 0 40px;
+}
+
+/* A thin divider under each card separates the rows of the grid. */
+.posts .post-grid > .post-card,
+.post-grid > .post-card.post-card {
+	padding-bottom: 40px;
+	border-bottom: 1px solid #d8dadb;
 }
 
 .posts .post-card,
@@ -2441,7 +2632,7 @@ body .wp-lightbox-overlay {
 }
 
 .academica-grid-view .column-title .title-header {
-	margin-bottom: 10px;
+	margin-bottom: 30px;
 }
 
 @media screen and (max-width: 979px) {
@@ -2460,8 +2651,8 @@ body .wp-lightbox-overlay {
 /* =Modern blog: centred article
 -------------------------------------------------------------- */
 
-body.academica-article-view #content .column-content.single,
-.academica-article-view .column-content.single {
+body.academica-article-view:not(.academica-article-sidebars) #content .column-content.single,
+.academica-article-view:not(.academica-article-sidebars) .column-content.single {
 	display: block;
 	float: none;
 	width: auto;
@@ -2493,7 +2684,14 @@ body.academica-article-view #content .column-content.single,
 }
 
 .article-image {
-	margin: 0 0 30px;
+	margin: 10px 0 30px;
+}
+
+/* The lead image is a little wider than the text column (up to 1000px, centred). */
+.academica-article-view:not(.academica-article-sidebars) .article-image {
+	width: min(1000px, 100vw - 40px);
+	margin-right: calc(50% - min(500px, 50vw - 20px));
+	margin-left: calc(50% - min(500px, 50vw - 20px));
 }
 
 .article-image img {
@@ -2501,6 +2699,19 @@ body.academica-article-view #content .column-content.single,
 	width: 100%;
 	height: auto;
 	border-radius: 0;
+}
+
+/* Lead image of a Modern article: a wide banner whatever the shape of the upload
+   (21:9 on wide screens, 16:9 on tablets and phones). */
+.academica-article-view .article-image img {
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+}
+
+@media screen and (min-width: 769px) {
+	.academica-article-view .article-image img {
+		aspect-ratio: 21 / 9;
+	}
 }
 
 .article-image figcaption {
@@ -2591,11 +2802,6 @@ body.academica-article-view #content .column-content.single,
 	text-underline-offset: .12em;
 }
 
-.post-feature__link:focus {
-	outline: 3px solid var(--ask-accent, #1b4f8f);
-	outline-offset: 3px;
-}
-
 @media screen and (max-width: 600px) {
 	.post-feature__link {
 		aspect-ratio: 4 / 3;
@@ -2610,7 +2816,8 @@ body.academica-article-view #content .column-content.single,
 -------------------------------------------------------------- */
 
 #content .column-narrow .widget_pages,
-#content .column-narrow .widget_nav_menu {
+#content .column-narrow .widget_nav_menu,
+#content .column-narrow .academica-page-nav {
 	margin: 0 0 40px;
 	padding: 20px 20px 22px;
 	background: #f3f2f1;
@@ -2619,7 +2826,9 @@ body.academica-article-view #content .column-content.single,
 #content .column-narrow .widget_pages h3.heading,
 #content .column-narrow .widget_nav_menu h3.heading,
 #content .column-narrow .widget_pages .widget-title,
-#content .column-narrow .widget_nav_menu .widget-title {
+#content .column-narrow .widget_nav_menu .widget-title,
+#content .column-narrow .academica-page-nav h3.heading,
+#content .column-narrow .academica-page-nav .widget-title {
 	margin: 0 0 12px;
 	padding: 0;
 	border: 0;
@@ -2631,7 +2840,8 @@ body.academica-article-view #content .column-content.single,
 
 /* The list sits on a thin grey rail; the current page lights up its part. */
 #content .column-narrow .widget_pages ul,
-#content .column-narrow .widget_nav_menu ul {
+#content .column-narrow .widget_nav_menu ul,
+#content .column-narrow .academica-page-nav ul {
 	margin: 0;
 	padding: 0;
 	border: 0;
@@ -2640,12 +2850,14 @@ body.academica-article-view #content .column-content.single,
 }
 
 #content .column-narrow .widget_pages ul ul,
-#content .column-narrow .widget_nav_menu ul ul {
+#content .column-narrow .widget_nav_menu ul ul,
+#content .column-narrow .academica-page-nav ul ul {
 	border-left: 0;
 }
 
 #content .column-narrow .widget_pages li,
-#content .column-narrow .widget_nav_menu li {
+#content .column-narrow .widget_nav_menu li,
+#content .column-narrow .academica-page-nav li {
 	margin: 0;
 	padding: 0;
 	border: 0;
@@ -2656,12 +2868,15 @@ body.academica-article-view #content .column-content.single,
 #content .column-narrow .widget_pages li + li,
 #content .column-narrow .widget_nav_menu li + li,
 #content .column-narrow .widget_pages ul ul li,
-#content .column-narrow .widget_nav_menu ul ul li {
+#content .column-narrow .widget_nav_menu ul ul li,
+#content .column-narrow .academica-page-nav li + li,
+#content .column-narrow .academica-page-nav ul ul li {
 	border-top: 1px solid #dcdad7;
 }
 
 #content .column-narrow .widget_pages li a,
-#content .column-narrow .widget_nav_menu li a {
+#content .column-narrow .widget_nav_menu li a,
+#content .column-narrow .academica-page-nav li a {
 	display: block;
 	margin-left: -2px;
 	padding: 10px 0 10px 16px;
@@ -2672,7 +2887,8 @@ body.academica-article-view #content .column-content.single,
 }
 
 #content .column-narrow .widget_pages li a:hover,
-#content .column-narrow .widget_nav_menu li a:hover {
+#content .column-narrow .widget_nav_menu li a:hover,
+#content .column-narrow .academica-page-nav li a:hover {
 	border-left-color: #6f777b;
 	color: var(--ask-accent, #1b4f8f);
 	text-decoration: underline;
@@ -2680,22 +2896,24 @@ body.academica-article-view #content .column-content.single,
 	text-underline-offset: .15em;
 }
 
-#content .column-narrow .widget_pages li a:focus,
-#content .column-narrow .widget_nav_menu li a:focus {
-	outline: 3px solid var(--ask-accent, #1b4f8f);
-	outline-offset: 0;
+#content .column-narrow .widget_pages li a:focus-visible,
+#content .column-narrow .widget_nav_menu li a:focus-visible,
+#content .column-narrow .academica-page-nav li a:focus-visible {
+	outline-offset: -2px;
 }
 
 /* Sub-pages: indented, slightly smaller */
 #content .column-narrow .widget_pages li li a,
-#content .column-narrow .widget_nav_menu li li a {
+#content .column-narrow .widget_nav_menu li li a,
+#content .column-narrow .academica-page-nav li li a {
 	padding-left: 32px;
 	font-size: 16px;
 }
 
 /* Current page: accent segment on the rail, accent bold text */
 #content .column-narrow .widget_pages li.current_page_item > a,
-#content .column-narrow .widget_nav_menu li.current-menu-item > a {
+#content .column-narrow .widget_nav_menu li.current-menu-item > a,
+#content .column-narrow .academica-page-nav li.current-menu-item > a {
 	padding-left: 16px;
 	border-left: 2px solid var(--ask-accent, #1b4f8f);
 	background: none;
@@ -2705,7 +2923,8 @@ body.academica-article-view #content .column-content.single,
 }
 
 #content .column-narrow .widget_pages li li.current_page_item > a,
-#content .column-narrow .widget_nav_menu li li.current-menu-item > a {
+#content .column-narrow .widget_nav_menu li li.current-menu-item > a,
+#content .column-narrow .academica-page-nav li li.current-menu-item > a {
 	padding-left: 32px;
 }
 
@@ -2722,15 +2941,111 @@ input[type="radio"] {
 	cursor: pointer;
 }
 
-.comment-form-cookies-consent {
+.comment-form-cookies-consent,
+#commentform .comment-form-cookies-consent {
 	display: flex;
 	align-items: flex-start;
-	gap: 8px;
+	gap: 12px;
 }
 
 .comment-form-cookies-consent input[type="checkbox"] {
 	flex: 0 0 auto;
-	margin: 2px 0 0;
+	margin: 0;
+}
+
+#commentform .comment-form-cookies-consent label {
+	margin: 0;
+	padding-top: 1px;
+	cursor: pointer;
+}
+
+/* =Checkboxes and radio buttons
+   24px box with the same 2px grey border as text fields; dark tick or dot when chosen.
+-------------------------------------------------------------- */
+
+#commentform input[type="checkbox"],
+.entry-content input[type="checkbox"],
+.entry-content input[type="radio"],
+.widget input[type="checkbox"],
+.widget input[type="radio"] {
+	-webkit-appearance: none;
+	appearance: none;
+	display: inline-grid;
+	place-content: center;
+	box-sizing: border-box;
+	width: 24px;
+	height: 24px;
+	margin: 0;
+	padding: 0;
+	border: 2px solid var(--ask-field-border, #6f777b);
+	border-radius: 0;
+	background: #fff;
+	color: var(--ask-text, #0b0c0c);
+	vertical-align: middle;
+	cursor: pointer;
+}
+
+.entry-content input[type="radio"],
+.widget input[type="radio"] {
+	border-radius: 50%;
+}
+
+/* Tick */
+#commentform input[type="checkbox"]::before,
+.entry-content input[type="checkbox"]::before,
+.widget input[type="checkbox"]::before {
+	content: "";
+	width: 12px;
+	height: 6px;
+	margin-top: -3px;
+	border-bottom: 3px solid currentColor;
+	border-left: 3px solid currentColor;
+	transform: rotate(-45deg) scale(0);
+}
+
+/* Dot */
+.entry-content input[type="radio"]::before,
+.widget input[type="radio"]::before {
+	content: "";
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: currentColor;
+	transform: scale(0);
+}
+
+#commentform input[type="checkbox"]:checked,
+.entry-content input[type="checkbox"]:checked,
+.entry-content input[type="radio"]:checked,
+.widget input[type="checkbox"]:checked,
+.widget input[type="radio"]:checked {
+	border-color: var(--ask-text, #0b0c0c);
+}
+
+#commentform input[type="checkbox"]:checked::before,
+.entry-content input[type="checkbox"]:checked::before,
+.widget input[type="checkbox"]:checked::before {
+	transform: rotate(-45deg) scale(1);
+}
+
+.entry-content input[type="radio"]:checked::before,
+.widget input[type="radio"]:checked::before {
+	transform: scale(1);
+}
+
+#commentform input[type="checkbox"]:hover,
+.entry-content input[type="checkbox"]:hover,
+.entry-content input[type="radio"]:hover,
+.widget input[type="checkbox"]:hover,
+.widget input[type="radio"]:hover {
+	border-color: var(--ask-text, #0b0c0c);
+}
+
+.entry-content input[type="checkbox"]:disabled,
+.entry-content input[type="radio"]:disabled {
+	border-color: #b1b4b6;
+	background: #f3f2f1;
+	cursor: not-allowed;
 }
 
 /* =Core blocks: match the flat, accessible style
@@ -2758,21 +3073,25 @@ input[type="radio"] {
 /* Buttons */
 .entry-content .wp-block-button__link,
 .entry-content .wp-element-button,
-.wp-block-search__button {
+.wp-block-search__button,
+.entry-content input[type="submit"].wp-block-wpzoom-forms-submit-field {
 	display: inline-block;
+	min-height: 44px;
 	padding: 10px 18px;
 	border: 2px solid var(--ask-accent, #1b4f8f);
 	border-radius: 0;
 	background: var(--ask-accent, #1b4f8f);
 	color: #fff;
-	font-size: 19px;
-	font-weight: 700;
+	font-size: var(--ask-button-size);
+	font-weight: 600;
 	line-height: 1.2;
 	text-decoration: none;
+	cursor: pointer;
 }
 
 .entry-content .wp-block-button__link:hover,
-.wp-block-search__button:hover {
+.wp-block-search__button:hover,
+.entry-content input[type="submit"].wp-block-wpzoom-forms-submit-field:hover {
 	border-color: var(--ask-accent-dark, #133a6b);
 	background: var(--ask-accent-dark, #133a6b);
 	color: #fff;
@@ -2788,35 +3107,17 @@ input[type="radio"] {
 	color: #fff;
 }
 
-.entry-content .wp-block-button__link:focus,
-.wp-block-search__button:focus {
-	outline: 3px solid var(--ask-accent, #1b4f8f);
-	outline-offset: 3px;
-}
-
 /* Search block */
-.wp-block-search__label {
-	display: block;
-	margin-bottom: 5px;
-	font-size: 19px;
-	font-weight: 700;
-}
 
 .wp-block-search__inside-wrapper {
 	max-width: 520px;
 }
 
 .wp-block-search__input {
+	flex: 1 1 auto;
+	min-width: 0;
 	height: 44px;
-	padding: 5px 10px;
-	border: 2px solid #0b0c0c;
-	border-radius: 0;
-	font-size: 19px;
-}
-
-.wp-block-search__input:focus {
-	outline: 3px solid var(--ask-accent, #1b4f8f);
-	outline-offset: 3px;
+	border-right: 0;
 }
 
 .wp-block-search__button {
@@ -2931,11 +3232,6 @@ input[type="radio"] {
 	text-decoration-thickness: 3px;
 }
 
-.entry-content .wp-block-details summary:focus {
-	outline: 3px solid var(--ask-accent, #1b4f8f);
-	outline-offset: 3px;
-}
-
 .entry-content .wp-block-details[open] > :not(summary) {
 	margin-top: 10px;
 	padding-left: 20px;
@@ -2993,15 +3289,6 @@ textarea {
 	font-size: 16px;
 }
 
-#commentform label {
-	display: block;
-	margin: 0 0 5px;
-	color: var(--ask-text, #0b0c0c);
-	font-size: 19px;
-	font-weight: 700;
-	line-height: 1.3;
-}
-
 #commentform .comment-notes,
 #commentform .logged-in-as {
 	color: #505a5f;
@@ -3010,42 +3297,9 @@ textarea {
 
 #commentform input[type="text"],
 #commentform input[type="email"],
-#commentform input[type="url"],
-#commentform textarea {
-	width: 100%;
-	max-width: none;
-	margin: 0;
-	padding: 8px 10px;
-	border: 2px solid #0b0c0c;
-	border-radius: 0;
-	background: #fff;
-	color: #0b0c0c;
-	font-size: 19px;
-	line-height: 1.4;
-}
-
-#commentform input[type="text"],
-#commentform input[type="email"],
 #commentform input[type="url"] {
-	height: 44px;
+	width: 100%;
 	max-width: 480px;
-}
-
-#commentform textarea {
-	min-height: 160px;
-}
-
-#commentform input:focus,
-#commentform textarea:focus {
-	outline: 3px solid var(--ask-accent, #1b4f8f);
-	outline-offset: 0;
-}
-
-#commentform .comment-form-cookies-consent label {
-	display: inline;
-	margin: 0;
-	font-size: 16px;
-	font-weight: 400;
 }
 
 #commentform #submit,
@@ -3055,8 +3309,8 @@ textarea {
 	border-radius: 0;
 	background: var(--ask-accent, #1b4f8f);
 	color: #fff;
-	font-size: 19px;
-	font-weight: 700;
+	font-size: var(--ask-button-size);
+	font-weight: 600;
 	line-height: 1.2;
 	cursor: pointer;
 }
@@ -3067,15 +3321,9 @@ textarea {
 	background: var(--ask-accent-dark, #133a6b);
 }
 
-#commentform #submit:focus,
-#commentform input[type="submit"]:focus {
-	outline: 3px solid var(--ask-accent, #1b4f8f);
-	outline-offset: 3px;
-}
-
 #respond .comment-reply-title,
 #comments > h2 {
-	margin: 40px 0 15px;
+	margin: 50px 0 20px;
 	color: var(--ask-text, #0b0c0c);
 	font-size: 27px;
 	font-weight: 700;
@@ -3114,13 +3362,623 @@ a.academica-back-to-top:hover {
 	color: var(--ask-btt-bg, var(--ask-accent, #1b4f8f));
 }
 
-a.academica-back-to-top:focus {
-	outline: 3px solid var(--ask-btt-bg, var(--ask-accent, #1b4f8f));
-	outline-offset: 3px;
+a.academica-back-to-top:focus-visible {
+	outline-color: var(--ask-btt-bg, var(--ask-accent, #1b4f8f));
 }
 
 @media print {
 	a.academica-back-to-top {
 		display: none !important;
 	}
+}
+
+/* Posts page title (list layout) */
+#column-content.posts > .title-header {
+	margin: 0 0 30px;
+	padding-bottom: 20px;
+	border-bottom: 1px solid #d8dadb;
+}
+
+/* =Previous / next post
+-------------------------------------------------------------- */
+
+#wrap .post-navigation {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 20px 40px;
+	margin: 40px 0;
+	padding: 24px 0;
+	border-top: 1px solid #b1b4b6;
+	border-bottom: 1px solid #b1b4b6;
+	font-size: 19px;
+}
+
+#wrap .post-navigation .nav-previous,
+#wrap .post-navigation .nav-next {
+	max-width: none;
+	margin: 0;
+}
+
+#wrap .post-navigation .nav-next {
+	grid-column: 2;
+	text-align: right;
+}
+
+#wrap .post-navigation a {
+	display: block;
+	min-height: 0;
+	padding: 4px 0;
+	text-align: inherit;
+	text-decoration: none;
+	font-size: inherit;
+}
+
+.post-navigation__label {
+	display: block;
+	margin-bottom: 4px;
+	color: var(--ask-text, #0b0c0c);
+	font-size: 16px;
+	font-weight: 700;
+}
+
+.post-navigation__title {
+	display: block;
+	line-height: 1.4;
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: .15em;
+}
+
+#wrap .post-navigation a:hover .post-navigation__title {
+	text-decoration-thickness: 3px;
+}
+
+/* The navigation's bottom border already separates the comments. */
+.post-navigation + #comments > hr:first-child {
+	display: none;
+}
+
+@media screen and (max-width: 600px) {
+	#wrap .post-navigation {
+		grid-template-columns: 1fr;
+	}
+
+	#wrap .post-navigation .nav-next {
+		grid-column: 1;
+		text-align: left;
+	}
+}
+
+/* =Button states: pressed and disabled
+   (hover changes the colour, keyboard focus adds the dotted outline above)
+-------------------------------------------------------------- */
+
+.entry-content .wp-block-button__link:active,
+.entry-content .wp-element-button:active,
+.wp-block-search__button:active,
+.academica-button:active,
+#commentform input[type="submit"]:active,
+.entry-content input[type="submit"]:active,
+button:not(.menu-toggle, .submenu-toggle):active {
+	transform: translateY(1px);
+	filter: brightness(.9);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.entry-content .wp-block-button__link:active,
+	.entry-content .wp-element-button:active,
+	.wp-block-search__button:active,
+	.academica-button:active,
+	#commentform input[type="submit"]:active,
+	.entry-content input[type="submit"]:active,
+	button:not(.menu-toggle, .submenu-toggle):active {
+		transform: none;
+	}
+}
+
+/* Disabled (disabled attribute or aria-disabled): muted, no hover change. */
+.wp-element-button:disabled,
+.wp-element-button[aria-disabled="true"],
+button:disabled,
+button[aria-disabled="true"],
+input[type="submit"]:disabled,
+input[type="button"]:disabled,
+.wp-block-button__link[aria-disabled="true"],
+.academica-button[aria-disabled="true"],
+button:disabled:hover,
+button[aria-disabled="true"]:hover,
+input[type="submit"]:disabled:hover,
+input[type="button"]:disabled:hover,
+.wp-block-button__link[aria-disabled="true"]:hover,
+.academica-button[aria-disabled="true"]:hover {
+	/* !important: a disabled button must look disabled whatever its other styles. */
+	border-color: #b1b4b6 !important;
+	background: #e5e6e7 !important;
+	color: #505a5f !important;
+	cursor: not-allowed !important;
+	transform: none !important;
+	filter: none !important;
+}
+
+/* =Search results
+-------------------------------------------------------------- */
+
+.search-summary {
+	margin: 0 0 30px;
+}
+
+.search-summary .searchform {
+	margin-bottom: 15px;
+}
+
+.search-summary__count {
+	margin: 0;
+	color: var(--ask-text, #0b0c0c);
+	font-size: 19px;
+}
+
+.search-results-list {
+	border-top: 1px solid #b1b4b6;
+}
+
+.search-result {
+	padding: 24px 0;
+	border-bottom: 1px solid #d8dadb;
+}
+
+.search-result__type {
+	margin: 0 0 6px;
+	color: #505a5f;
+	font-size: 16px;
+}
+
+.search-result__title {
+	margin: 0;
+	font-size: 22px;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.search-result__title a {
+	color: var(--ask-accent, #1b4f8f);
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: .15em;
+}
+
+.search-result__title a:hover {
+	text-decoration-thickness: 3px;
+}
+
+.search-result__excerpt {
+	margin: 8px 0 0;
+	font-size: 19px;
+}
+
+/* =Archive headings
+-------------------------------------------------------------- */
+
+.archive-header__label {
+	margin: 0 0 4px;
+	color: #505a5f;
+	font-size: 19px;
+}
+
+.archive-header .title-header {
+	margin-bottom: 0;
+}
+
+.archive-header__description {
+	max-width: 40em;
+	margin-top: 12px;
+	font-size: 19px;
+}
+
+.archive-header__description > :last-child {
+	margin-bottom: 0;
+}
+
+/* Lists of posts: page links get the same space as the previous / next post links */
+#wrap .posts-pagination {
+	margin-top: 30px;
+}
+
+/* =404
+-------------------------------------------------------------- */
+
+.error404 .entry-content .searchform {
+	margin: 20px 0;
+}
+
+.not-found__home a {
+	font-weight: 600;
+}
+
+/* =Tag cloud: small square chips
+-------------------------------------------------------------- */
+
+.tagcloud,
+.wp-block-tag-cloud {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.tagcloud a,
+.wp-block-tag-cloud a {
+	display: inline-block;
+	margin: 0;
+	padding: 4px 10px;
+	border: 1px solid #b1b4b6;
+	background: #f3f2f1;
+	color: var(--ask-text, #0b0c0c);
+	font-size: 16px !important; /* overrides the per-tag sizes WordPress adds inline */
+	line-height: 1.4;
+	text-decoration: none;
+}
+
+.tagcloud a:hover,
+.wp-block-tag-cloud a:hover {
+	border-color: var(--ask-text, #0b0c0c);
+	text-decoration: underline;
+}
+
+.site-footer .tagcloud a {
+	border-color: rgba(255, 255, 255, .5);
+	background: transparent;
+	color: #fff;
+}
+
+/* Search results reuse post_class(): keep the list-view post styles out. */
+.posts .search-result {
+	margin: 0;
+	padding: 24px 0;
+	border-bottom: 1px solid #d8dadb;
+}
+
+.posts .search-result .search-result__title {
+	margin: 0;
+	font-size: 22px;
+	line-height: 1.3;
+}
+
+.archive-header {
+	margin-bottom: 30px;
+}
+
+/* =Footer brand column as a widget area (Appearance > Widgets > Footer: Brand column)
+-------------------------------------------------------------- */
+
+.site-footer__brand-widget + .site-footer__brand-widget {
+	margin-top: 16px;
+}
+
+.site-footer__brand .wp-block-site-title {
+	margin: 0 0 8px;
+	font-size: 26px;
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+.site-footer__brand .wp-block-site-title a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.site-footer__brand .wp-block-site-title a:hover {
+	text-decoration: underline;
+}
+
+.site-footer__brand .wp-block-site-tagline {
+	max-width: 26em;
+	margin: 0;
+	font-size: 17px;
+}
+
+.site-footer__brand .wp-block-site-logo img {
+	max-height: 80px;
+	width: auto;
+}
+
+.site-footer__brand .wp-block-social-links {
+	margin: 4px 0 0;
+}
+
+.site-footer__brand p {
+	margin: 0 0 10px;
+}
+
+/* =Blocks with a background colour (groups, panels, call-to-action bands)
+   need clear space on both sides, not only above.
+-------------------------------------------------------------- */
+
+.entry-content > .has-background:not(:first-child) {
+	margin-top: 40px;
+}
+
+.entry-content > .has-background:not(:last-child),
+.entry-content > [class*="ask-"]:not(:last-child) {
+	margin-bottom: 40px;
+}
+
+@media screen and (max-width: 600px) {
+	.entry-content > .has-background:not(:first-child) {
+		margin-top: 30px;
+	}
+
+	.entry-content > .has-background:not(:last-child),
+	.entry-content > [class*="ask-"]:not(:last-child) {
+		margin-bottom: 30px;
+	}
+}
+
+/* Page List block in the footer: top-level pages only, like the old Quick links */
+.site-footer .wp-block-page-list {
+	margin: 0;
+	padding: 0;
+}
+
+.site-footer .wp-block-page-list ul {
+	display: none;
+}
+
+.site-footer__brand .wp-block-site-tagline {
+	margin-top: 0;
+}
+
+/* Page List block in the sidebar navigation: same panel, no extra list styles */
+#content .column-narrow .academica-page-nav .wp-block-page-list {
+	margin: 0;
+	padding-left: 0;
+}
+
+#content .column-narrow .academica-page-nav .wp-block-navigation__submenu-icon {
+	display: none;
+}
+
+/* Site name and tagline paragraphs in footer column 1 (block widgets) */
+.site-footer__brand p.site-footer__name {
+	margin: 0 0 8px;
+	font-size: 26px;
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+.site-footer__brand p.site-footer__name a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.site-footer__brand p.site-footer__name a:hover {
+	text-decoration: underline;
+}
+
+.site-footer__brand p.site-footer__tagline {
+	margin: 0;
+	font-size: 17px;
+}
+
+/* News grid beside the left sidebar: two columns of cards */
+@media screen and (min-width: 601px) {
+	#content:has(> .column-narrow *) .post-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+/* Footer link lists (Page List, Navigation, menu widgets): same tight rhythm as the
+   built-in Quick links; the sidebar widgets' extra link padding isn't needed here. */
+.site-footer .widget ul li a {
+	display: inline;
+	padding: 0;
+}
+
+/* Footer without widget columns: just the copyright bar, no divider line above it */
+.site-footer > .site-footer__bottom:first-child {
+	border-top: 0;
+}
+
+/* Classic blog list: featured image above the title */
+.posts .post-thumbnail {
+	display: block;
+	margin: 0 0 20px;
+	background: #f3f2f1;
+}
+
+.posts .post-thumbnail img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 16 / 10;
+	object-fit: cover;
+}
+
+.posts .post-thumbnail:hover img {
+	opacity: .9;
+}
+
+/* =Compact list blog style: small image on the left, text on the right
+-------------------------------------------------------------- */
+
+.academica-compact-list .posts > .post,
+.academica-compact-list .posts > .type-post {
+	display: grid;
+	grid-template-columns: 240px minmax(0, 1fr);
+	grid-template-areas:
+		"image title"
+		"image meta"
+		"image summary";
+	grid-template-rows: auto auto 1fr;
+	column-gap: 24px;
+	align-items: start;
+	margin: 0;
+	padding: 24px 0;
+	border-bottom: 1px solid #d8dadb;
+}
+
+.academica-compact-list .posts > .post:not(.has-post-thumbnail),
+.academica-compact-list .posts > .type-post:not(.has-post-thumbnail) {
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-areas: "title" "meta" "summary";
+}
+
+.academica-compact-list .posts > .post::before,
+.academica-compact-list .posts > .post::after {
+	display: none; /* the old clearfix would become grid items */
+}
+
+.academica-compact-list .posts .post-thumbnail {
+	grid-area: image;
+	margin: 0;
+}
+
+.academica-compact-list .posts .post > h2 {
+	grid-area: title;
+	margin: 0 0 6px;
+	font-size: 22px;
+	line-height: 1.3;
+}
+
+.academica-compact-list .posts .post > .entry-meta {
+	grid-area: meta;
+	margin: 0 0 8px;
+	padding: 0;
+	border: 0;
+	font-size: 16px;
+}
+
+.academica-compact-list .posts .post > .entry-summary {
+	grid-area: summary;
+	font-size: 17px;
+}
+
+.academica-compact-list .posts .entry-summary p {
+	margin: 0;
+}
+
+/* The title is the link: no Continue Reading button in this layout. */
+.academica-compact-list .posts .read-more-wrap {
+	display: none;
+}
+
+@media screen and (max-width: 600px) {
+	.academica-compact-list .posts > .post,
+	.academica-compact-list .posts > .type-post {
+		grid-template-columns: 110px minmax(0, 1fr);
+		grid-template-areas:
+			"image title"
+			"image meta"
+			"summary summary";
+		column-gap: 16px;
+	}
+
+	.academica-compact-list .posts .post > h2 {
+		font-size: 19px;
+	}
+
+	.academica-compact-list .posts .post > .entry-summary {
+		margin-top: 8px;
+	}
+}
+
+/* Compact list: the meta line shows just the date */
+.academica-compact-list .posts .post > .entry-meta .sep,
+.academica-compact-list .posts .post > .entry-meta > a:not(:first-child) {
+	display: none;
+}
+
+/* =Pagination: ← Previous   1 [2] 3   Next →  (numbers centred)
+-------------------------------------------------------------- */
+
+.pagination {
+	display: grid;
+	grid-template-columns: 1fr auto 1fr;
+	align-items: center;
+	gap: 10px 16px;
+	margin: 40px 0 0;
+	padding-top: 24px;
+	border-top: 1px solid #b1b4b6;
+}
+
+.pagination__next {
+	text-align: right;
+}
+
+.pagination__list {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 6px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.pagination__item {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* Previous / Next: the arrow and word share one underline */
+.pagination__link,
+.pagination .page-numbers {
+	display: inline-block;
+	min-width: 44px;
+	min-height: 44px;
+	padding: 0 12px;
+	box-sizing: border-box;
+	color: var(--ask-accent, #1b4f8f);
+	font-size: 19px;
+	font-weight: 600;
+	line-height: 44px;
+	text-align: center;
+	text-decoration: underline;
+	text-underline-offset: .15em;
+	white-space: nowrap;
+}
+
+.pagination__prev .pagination__link {
+	padding-left: 0;
+}
+
+.pagination__next .pagination__link {
+	padding-right: 0;
+}
+
+.pagination__link:hover,
+.pagination a.page-numbers:hover {
+	text-decoration-thickness: 3px;
+}
+
+/* Current page: a filled box */
+.pagination .page-numbers.current {
+	background: var(--ask-accent, #1b4f8f);
+	color: #fff;
+	text-decoration: none;
+}
+
+.pagination .page-numbers.dots {
+	min-width: 0;
+	padding: 0 4px;
+	color: #505a5f;
+	text-decoration: none;
+}
+
+@media screen and (max-width: 600px) {
+	/* Phones: Previous and Next on one row, page numbers centred below */
+	.pagination {
+		grid-template-columns: 1fr 1fr;
+	}
+
+	.pagination__list {
+		grid-column: 1 / -1;
+		grid-row: 2;
+	}
+}
+
+/* After the card grid the last cards already end with a divider: no second line. */
+.post-grid + .pagination {
+	margin-top: 0;
+	padding-top: 0;
+	border-top: 0;
 }

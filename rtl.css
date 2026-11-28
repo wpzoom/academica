@@ -66,8 +66,10 @@ blockquote {
 	}
 }
 
-#crumbs a {
-	display: inline-block;
+/* Breadcrumb chevrons point left */
+.breadcrumbs__item + .breadcrumbs__item::before {
+	margin: 0 8px 0 12px;
+	transform: rotate(-135deg);
 }
 
 /* =Content
@@ -92,15 +94,43 @@ p.pages strong {
 /* =Comments
 -------------------------------------------------------------- */
 
-.commentlist img.avatar {
-	float: right;
-	margin-left: 15px;
-	margin-right: auto;
+.commentlist .comment-meta {
+	padding-right: 64px;
+	padding-left: 0;
 }
 
-.commentlist div.reply {
-	left: 0;
-	right: auto;
+.commentlist img.avatar {
+	right: 0;
+	left: auto;
+}
+
+.commentlist .comment-content,
+.commentlist .reply {
+	margin-right: 64px;
+	margin-left: 0;
+}
+
+.commentlist .children {
+	margin: 0 64px 0 0;
+	padding: 0 20px 0 0;
+	border-right: 3px solid #d8dadb;
+	border-left: 0;
+}
+
+.commentlist .bypostauthor > .comment-body {
+	margin-right: -20px;
+	margin-left: 0;
+	padding-right: 16px;
+	padding-left: 0;
+	border-right: 4px solid var(--ask-accent, #1b4f8f);
+	border-left: 0;
+}
+
+@media screen and (max-width: 600px) {
+	.commentlist .comment-content,
+	.commentlist .reply {
+		margin-right: 0;
+	}
 }
 
 .comment-meta a {

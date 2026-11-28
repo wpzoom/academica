@@ -20,15 +20,30 @@
 	--ask-focus: var(--ask-accent);
 }
 
+/* Dark areas: buttons and fields get a white focus outline (see style.css). */
+.ask-hero,
+.wp-block-cover:not(.is-light),
+.has-primary-blue-background-color,
+.has-header-background-color,
+.has-dark-gray-background-color,
+.has-black-background-color {
+	--ask-focus-ring: #fff;
+}
+
 /* ---------- Focus (keyboard) ---------- */
 
-.ask-school-content a:focus,
 .ask-school-content a:focus-visible,
-.entry-content [class*="ask-"] a:focus,
-.ask-staff-directory a:focus,
-.ask-event-list a:focus {
-	outline: 3px solid var(--ask-focus);
-	outline-offset: 3px;
+.entry-content [class*="ask-"] a:focus-visible,
+.ask-staff-directory a:focus-visible,
+.ask-event-list a:focus-visible {
+	outline: 2px dotted currentColor;
+	outline-offset: 2px;
+}
+
+/* Button-style links: use the ring colour (white on dark areas), not the button's text colour. */
+.entry-content [class*="ask-"] a.wp-block-button__link:focus-visible,
+.ask-school-content a.wp-block-button__link:focus-visible {
+	outline-color: var(--ask-focus-ring, #0b0c0c);
 }
 
 /* ---------- Links (always underlined, thicker on hover) ---------- */
@@ -59,8 +74,8 @@
 	border-width: 2px;
 	border-style: solid;
 	border-radius: 0;
-	font-size: 19px;
-	font-weight: 700;
+	font-size: var(--ask-button-size, clamp(17px, 15.7px + 0.33vw, 19px));
+	font-weight: 600;
 	line-height: 1.2;
 	text-decoration: none;
 }
@@ -171,36 +186,6 @@
 	border-color: #fff;
 	background: #fff;
 	color: var(--ask-accent-dark);
-}
-
-.entry-content .ask-hero .wp-block-button__link:focus,
-.entry-content .wp-block-cover:not(.is-light) .wp-block-button__link:focus,
-.entry-content .has-primary-blue-background-color .wp-block-button__link:focus,
-.entry-content .has-header-background-color .wp-block-button__link:focus,
-.entry-content .has-dark-gray-background-color .wp-block-button__link:focus,
-.entry-content .has-black-background-color .wp-block-button__link:focus,
-.ask-hero .wp-block-button__link:focus,
-.wp-block-cover:not(.is-light) .wp-block-button__link:focus,
-.has-primary-blue-background-color .wp-block-button__link:focus,
-.has-header-background-color .wp-block-button__link:focus,
-.has-dark-gray-background-color .wp-block-button__link:focus,
-.has-black-background-color .wp-block-button__link:focus {
-	outline-color: #fff;
-}
-
-.entry-content .ask-hero .wp-block-button__link:focus,
-.entry-content .ask-cta-band .wp-block-button__link:focus,
-.ask-hero .wp-block-button__link:focus,
-.ask-cta-band .wp-block-button__link:focus {
-	outline: 3px solid var(--ask-focus);
-	outline-offset: 3px;
-}
-
-/* On the solid accent hero, the focus ring is white */
-.entry-content .ask-hero a:focus,
-.ask-hero a:focus,
-.ask-hero .wp-block-button__link:focus {
-	outline-color: #fff;
 }
 
 /* ---------- Hero ---------- */

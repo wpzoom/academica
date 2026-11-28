@@ -17,7 +17,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p><?php esc_html_e( 'We combine high expectations with genuine care, so young people leave us confident, kind and ready for what comes next.', 'academica' ); ?></p>
+<p><?php esc_html_e( 'We combine high expectations with genuine support, so every student leaves us with the skills, confidence and connections for what comes next.', 'academica' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->

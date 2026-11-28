@@ -108,10 +108,12 @@ function academica_customizer_add_sections_and_options( $wp_customize ) {
     $wp_customize->add_control( 'academica_font_stack', array(
         'type'     => 'select',
         'label'    => __( 'Font Family', 'academica' ),
-        'description' => __( 'Choose a font stack for your site. System fonts load faster and provide excellent readability.', 'academica' ),
+        'description' => __( 'System fonts load fastest. Atkinson Hyperlegible Next and Inter are included with the theme, so they load from your own site (no Google Fonts).', 'academica' ),
         'section'  => 'academica_typography',
         'choices'  => array(
             'system-ui'     => __( 'System UI (Recommended)', 'academica' ),
+            'atkinson'      => __( 'Atkinson Hyperlegible Next (Most legible, bundled)', 'academica' ),
+            'inter'         => __( 'Inter (Clean & Modern, bundled)', 'academica' ),
             'humanist'      => __( 'Humanist (Friendly & Readable)', 'academica' ),
             'neo-grotesque' => __( 'Neo-Grotesque (Clean & Modern)', 'academica' ),
             'transitional'  => __( 'Transitional (Academic Serif)', 'academica' ),
@@ -148,19 +150,35 @@ function academica_customizer_add_sections_and_options( $wp_customize ) {
     ) );
 
     $wp_customize->add_setting( 'academica_blog_style', array(
-        'default'           => 'classic',
+        'default'           => 'modern',
         'sanitize_callback' => 'academica_sanitize_blog_style',
     ) );
 
     $wp_customize->add_control( 'academica_blog_style', array(
         'type'        => 'radio',
         'label'       => __( 'Blog Style', 'academica' ),
-        'description' => __( 'Modern shows the blog and category archives as a full-width grid of cards, and single posts as a centred article without sidebars.', 'academica' ),
+        'description' => __( 'Modern shows the blog and archives as a grid of cards (with the left sidebar when it has widgets), and single posts as a centred article without sidebars. Classic shows a list of posts with large images, and Compact list a tighter list with small images; both show single posts with the sidebars.', 'academica' ),
         'section'     => 'academica_blog_options',
         'choices'     => array(
             'classic' => __( 'Classic: list with sidebars', 'academica' ),
+            'compact' => __( 'Compact list: small image on the left, with sidebars', 'academica' ),
             'modern'  => __( 'Modern: card grid and centred articles', 'academica' ),
         ),
+    ) );
+
+    $wp_customize->add_setting( 'academica_article_sidebars', array(
+        'default'           => false,
+        'sanitize_callback' => 'wp_validate_boolean',
+    ) );
+
+    $wp_customize->add_control( 'academica_article_sidebars', array(
+        'type'            => 'checkbox',
+        'label'           => __( 'Show sidebars on single posts', 'academica' ),
+        'description'     => __( 'Modern style only: show the left and right sidebars next to the article, instead of a centred article without sidebars.', 'academica' ),
+        'section'         => 'academica_blog_options',
+        'active_callback' => function () {
+            return 'modern' === academica_blog_style();
+        },
     ) );
 }
 add_action( 'customize_register', 'academica_customizer_add_sections_and_options' );
@@ -172,7 +190,7 @@ add_action( 'customize_register', 'academica_customizer_add_sections_and_options
  * @return string
  */
 function academica_sanitize_blog_style( $value ) {
-    return in_array( $value, array( 'classic', 'modern' ), true ) ? $value : 'classic';
+    return in_array( $value, array( 'classic', 'compact', 'modern' ), true ) ? $value : 'modern';
 }
 
 /**
@@ -263,6 +281,13 @@ function academica_editor_color_variables( $settings ) {
 		$css .= $name . ':' . $value . ';';
 	}
 	$settings['styles'][] = array( 'css' => ':root{' . $css . '}' );
+
+	// The Customizer font, so the editor shows the same font as the site.
+	$font_stack = get_theme_mod( 'academica_font_stack', 'system-ui' );
+	$stacks     = academica_get_font_stacks();
+	if ( 'system-ui' !== $font_stack && isset( $stacks[ $font_stack ] ) ) {
+		$settings['styles'][] = array( 'css' => 'body{font-family:' . $stacks[ $font_stack ] . ';}' );
+	}
 	return $settings;
 }
 add_filter( 'block_editor_settings_all', 'academica_editor_color_variables' );

@@ -27,7 +27,8 @@ $academica_is_fresh_site = ( is_home() && ! is_paged() && current_user_can( 'pub
 
 	<?php else : ?>
 
-		<h1 class="no-results__title">
+		<?php $academica_heading = is_search() ? 'h2' : 'h1'; // The search page already has "Search results" as its h1. ?>
+		<<?php echo $academica_heading; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed value. ?> class="no-results__title">
 			<?php
 			if ( is_search() ) {
 				esc_html_e( 'Nothing matched your search', 'academica' );
@@ -37,11 +38,11 @@ $academica_is_fresh_site = ( is_home() && ! is_paged() && current_user_can( 'pub
 				esc_html_e( 'Nothing found', 'academica' );
 			}
 			?>
-		</h1>
+		</<?php echo $academica_heading; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 		<p class="no-results__text">
 			<?php
 			if ( is_search() ) {
-				esc_html_e( 'Sorry, but nothing matched your search terms. Please try again with some different keywords.', 'academica' );
+				esc_html_e( 'Improve your results by:', 'academica' );
 			} elseif ( is_home() ) {
 				esc_html_e( 'New posts will appear here soon. In the meantime, try searching the site.', 'academica' );
 			} else {
@@ -49,7 +50,15 @@ $academica_is_fresh_site = ( is_home() && ! is_paged() && current_user_can( 'pub
 			}
 			?>
 		</p>
-		<?php get_search_form(); ?>
+		<?php if ( is_search() ) : // The search box is already at the top of the page. ?>
+			<ul class="no-results__tips">
+				<li><?php esc_html_e( 'checking your spelling', 'academica' ); ?></li>
+				<li><?php esc_html_e( 'using fewer or more general words', 'academica' ); ?></li>
+				<li><?php esc_html_e( 'searching for something less specific', 'academica' ); ?></li>
+			</ul>
+		<?php else : ?>
+			<?php get_search_form(); ?>
+		<?php endif; ?>
 
 	<?php endif; ?>
 

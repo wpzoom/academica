@@ -12,7 +12,7 @@
  */
 function academica_footer_copyright_default() {
 	/* translators: Keep the {copyright}, {current-year} and {site-title} tags. */
-	return __( '{copyright} {current-year} {site-title}. All rights reserved.', 'academica' );
+	return __( 'Copyright {copyright} {current-year} {site-title}', 'academica' );
 }
 
 /**

@@ -15,7 +15,15 @@ if ( post_password_required() )
 		<h2><?php comments_number( __( 'Leave a comment', 'academica' ) ); ?></h2>
 
 		<ol class="commentlist">
-			<?php wp_list_comments( 'avatar_size=40' ); ?>
+			<?php
+			wp_list_comments(
+				array(
+					'style'       => 'ol',
+					'avatar_size' => 48,
+					'short_ping'  => true,
+				)
+			);
+			?>
 		</ol>
 
 		<?php if ( get_comment_pages_count() > 1 && get_option( 'page_comments' ) ) : // are there comments to navigate through ?>

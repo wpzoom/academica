@@ -21,21 +21,17 @@ get_header();
 
 	<div id="column-content" class="column column-content">
 
-		<h1 class="title-header"><?php _e( 'Oops! That page can&rsquo;t be found.', 'academica' ); ?></h1>
+		<h1 class="title-header"><?php esc_html_e( 'Page not found', 'academica' ); ?></h1>
 
 		<div id="post-0" class="post error404 no-results not-found">
 			<div class="entry-content">
-				<p><?php _e( 'It looks like nothing was found at this location. Maybe try one of the links below or a search?', 'academica' ); ?></p>
+				<p><?php esc_html_e( 'If you typed the web address, check it is correct.', 'academica' ); ?></p>
+				<p><?php esc_html_e( 'If you pasted the web address, check you copied the entire address.', 'academica' ); ?></p>
+				<p><?php esc_html_e( 'You can search the site, or go back to the homepage.', 'academica' ); ?></p>
 
-				<?php the_widget( 'WP_Widget_Search' ); ?>
+				<?php get_search_form(); ?>
 
-				<div class="widget">
-					<h2 class="widgettitle"><?php _e( 'Most Used Categories', 'academica' ); ?></h2>
-					<ul>
-					<?php wp_list_categories( array( 'orderby' => 'count', 'order' => 'DESC', 'show_count' => 1, 'title_li' => '', 'number' => 10 ) ); ?>
-					</ul>
-				</div><!-- .widget -->
-
+				<p class="not-found__home"><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Go to the homepage', 'academica' ); ?></a></p>
 			</div><!-- .entry-content -->
 		</div><!-- #post-0 -->
 

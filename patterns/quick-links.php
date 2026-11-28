@@ -11,10 +11,10 @@
  */
 
 $academica_links = array(
-	array( __( 'Admissions', 'academica' ), '/admissions/', __( 'How to apply, key dates and visiting the school.', 'academica' ) ),
-	array( __( 'About us', 'academica' ), '/about/', __( 'Our values, our staff and what makes the school special.', 'academica' ) ),
+	array( __( 'Admissions', 'academica' ), '/admissions/', __( 'How to apply, entry requirements and key dates.', 'academica' ) ),
+	array( __( 'About us', 'academica' ), '/about/', __( 'Our values, our people and what makes the college special.', 'academica' ) ),
 	array( __( 'News', 'academica' ), '/news/', __( 'The latest stories, achievements and announcements.', 'academica' ) ),
-	array( __( 'Contact', 'academica' ), '/contact/', __( 'Office hours, phone numbers and how to find us.', 'academica' ) ),
+	array( __( 'Contact', 'academica' ), '/contact/', __( 'Opening hours, phone numbers and how to find the campus.', 'academica' ) ),
 );
 ?>
 <!-- wp:columns {"align":"wide","className":"ask-quicklinks"} -->

@@ -11,10 +11,10 @@
  */
 
 $academica_figures = array(
-	array( '1,200', __( 'Students', 'academica' ) ),
-	array( '14:1', __( 'Student–teacher ratio', 'academica' ) ),
-	array( '98%', __( 'Go on to university or college', 'academica' ) ),
-	array( '40+', __( 'Clubs and activities', 'academica' ) ),
+	array( '3,400', __( 'Students', 'academica' ) ),
+	array( '16:1', __( 'Student–lecturer ratio', 'academica' ) ),
+	array( '94%', __( 'In work or further study after graduating', 'academica' ) ),
+	array( '60+', __( 'Programmes to choose from', 'academica' ) ),
 );
 ?>
 <!-- wp:columns {"align":"wide","className":"ask-stats"} -->

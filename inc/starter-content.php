@@ -74,9 +74,9 @@ function academica_starter_content_setup() {
 	$about = implode(
 		"\n\n",
 		array(
-			$p( __( 'We are a small, friendly school where every student is known by name. Our teachers combine high expectations with real care, so that every learner can find what they are good at and grow in confidence.', 'academica' ) ),
+			$p( __( 'We are a friendly, close-knit college where every student is known by name. Our lecturers combine expert teaching with real support, so that every learner can build the skills and confidence for their career.', 'academica' ) ),
 			$h( __( 'Our values', 'academica' ) ),
-			"<!-- wp:list -->\n<ul class=\"wp-block-list\"><!-- wp:list-item -->\n<li>" . __( 'Curiosity: we ask questions and enjoy finding things out.', 'academica' ) . "</li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li>" . __( 'Kindness: we look after each other and our community.', 'academica' ) . "</li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li>" . __( 'Ambition: we aim high and keep trying.', 'academica' ) . "</li>\n<!-- /wp:list-item --></ul>\n<!-- /wp:list -->",
+			"<!-- wp:list -->\n<ul class=\"wp-block-list\"><!-- wp:list-item -->\n<li>" . __( 'Curiosity: we ask questions and enjoy finding things out.', 'academica' ) . "</li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li>" . __( 'Respect: we look after each other and our community.', 'academica' ) . "</li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li>" . __( 'Ambition: we aim high and help each other get there.', 'academica' ) . "</li>\n<!-- /wp:list-item --></ul>\n<!-- /wp:list -->",
 			academica_pattern_markup( 'key-figures' ),
 		)
 	);
@@ -84,9 +84,9 @@ function academica_starter_content_setup() {
 	$admissions = implode(
 		"\n\n",
 		array(
-			$p( __( 'We welcome applications all year round. Most students join us at the start of the school year, but we can often find a place during the year too.', 'academica' ) ),
+			$p( __( 'We welcome applications all year round. Most programmes start in September, and many part-time and evening courses also start in January.', 'academica' ) ),
 			$h( __( 'How to apply', 'academica' ) ),
-			"<!-- wp:list {\"ordered\":true} -->\n<ol class=\"wp-block-list\"><!-- wp:list-item -->\n<li>" . __( 'Visit us at an open morning or book a tour.', 'academica' ) . "</li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li>" . __( 'Complete the application form.', 'academica' ) . "</li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li>" . __( 'Meet the admissions team.', 'academica' ) . "</li>\n<!-- /wp:list-item --></ol>\n<!-- /wp:list -->",
+			"<!-- wp:list {\"ordered\":true} -->\n<ol class=\"wp-block-list\"><!-- wp:list-item -->\n<li>" . __( 'Come to an open day or book a campus tour.', 'academica' ) . "</li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li>" . __( 'Complete the application form.', 'academica' ) . "</li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li>" . __( 'Talk to the admissions team about your options.', 'academica' ) . "</li>\n<!-- /wp:list-item --></ol>\n<!-- /wp:list -->",
 			academica_pattern_markup( 'call-to-action' ),
 		)
 	);
@@ -144,11 +144,11 @@ function academica_starter_content_setup() {
 				),
 				'news-robotics' => $news_post(
 					_x( 'Robotics Team Wins Regional Championship', 'Theme starter content', 'academica' ),
-					__( 'Our Year 10 robotics team took first place out of 24 schools with their autonomous recycling sorter. They now go through to the national finals in the spring.', 'academica' )
+					__( 'Our engineering students took first place out of 24 colleges with their autonomous recycling sorter. They now go through to the national finals in the spring.', 'academica' )
 				),
 				'news-geography' => $news_post(
-					_x( 'Year 9 Return From Geography Field Trip', 'Theme starter content', 'academica' ),
-					__( 'Ninety students spent three days on the coast measuring erosion and interviewing local businesses about tourism. Their findings go on display in the hall next week.', 'academica' )
+					_x( 'Geography Students Return From Coastal Field Trip', 'Theme starter content', 'academica' ),
+					__( 'Forty first-year students spent three days on the coast measuring erosion and interviewing local businesses about tourism. Their findings go on display in the library next week.', 'academica' )
 				),
 			),
 
@@ -167,12 +167,13 @@ function academica_starter_content_setup() {
 						),
 					),
 				),
+				// Footer column 3 (columns 1 and 2 show the site title and a page list when empty).
 				'sidebar-3' => array(
 					'academica_hours' => array(
 						'text',
 						array(
 							'title' => _x( 'Opening hours', 'Theme starter content', 'academica' ),
-							'text'  => '<p>' . __( 'Monday to Friday', 'academica' ) . '</p><p>' . __( '8:00 am to 4:30 pm during term time', 'academica' ) . '</p>',
+							'text'  => '<p>' . __( 'Monday to Friday', 'academica' ) . '</p><p>' . __( '8:30 am to 6:00 pm', 'academica' ) . '</p>',
 						),
 					),
 				),
@@ -183,31 +184,6 @@ function academica_starter_content_setup() {
 					'name'  => __( 'Main Menu', 'academica' ),
 					'items' => array(
 						'link_home',
-						'page_about'      => array(
-							'type'      => 'post_type',
-							'object'    => 'page',
-							'object_id' => '{{about}}',
-						),
-						'page_admissions' => array(
-							'type'      => 'post_type',
-							'object'    => 'page',
-							'object_id' => '{{admissions}}',
-						),
-						'page_news'       => array(
-							'type'      => 'post_type',
-							'object'    => 'page',
-							'object_id' => '{{news}}',
-						),
-						'page_contact'    => array(
-							'type'      => 'post_type',
-							'object'    => 'page',
-							'object_id' => '{{contact}}',
-						),
-					),
-				),
-				'footer-links' => array(
-					'name'  => __( 'Quick Links', 'academica' ),
-					'items' => array(
 						'page_about'      => array(
 							'type'      => 'post_type',
 							'object'    => 'page',
@@ -243,15 +219,6 @@ function academica_starter_content_setup() {
 							'object'    => 'page',
 							'object_id' => '{{contact}}',
 						),
-					),
-				),
-				'social'       => array(
-					'name'  => __( 'Social Links', 'academica' ),
-					'items' => array(
-						'link_facebook',
-						'link_instagram',
-						'link_youtube',
-						'link_linkedin',
 					),
 				),
 			),

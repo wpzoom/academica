@@ -12,30 +12,30 @@
 ?>
 <!-- wp:columns {"className":"ask-contact-details"} -->
 <div class="wp-block-columns ask-contact-details"><!-- wp:column -->
-<div class="wp-block-column"><!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading"><?php esc_html_e( 'Contact us', 'academica' ); ?></h3>
+<div class="wp-block-column"><!-- wp:heading -->
+<h2 class="wp-block-heading"><?php esc_html_e( 'Contact us', 'academica' ); ?></h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p><?php esc_html_e( '12 School Lane, Northfield, NF1 2AB', 'academica' ); ?></p>
+<p><?php esc_html_e( '1 College Road, Northfield, NF1 2AB', 'academica' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p><?php esc_html_e( 'Phone:', 'academica' ); ?> <a href="tel:01234567890">01234 567 890</a><br><?php esc_html_e( 'Email:', 'academica' ); ?> <a href="mailto:office@example.org">office@example.org</a></p>
+<p><?php esc_html_e( 'Phone:', 'academica' ); ?> <a href="tel:01234567890">01234 567 890</a><br><?php esc_html_e( 'Email:', 'academica' ); ?> <a href="mailto:info@example.org">info@example.org</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
 <!-- wp:column -->
-<div class="wp-block-column"><!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading"><?php esc_html_e( 'Opening hours', 'academica' ); ?></h3>
+<div class="wp-block-column"><!-- wp:heading -->
+<h2 class="wp-block-heading"><?php esc_html_e( 'Opening hours', 'academica' ); ?></h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p><?php esc_html_e( 'Monday to Friday, 8:00 am to 4:30 pm during term time.', 'academica' ); ?></p>
+<p><?php esc_html_e( 'Monday to Friday, 8:30 am to 6:00 pm. Saturday, 9:00 am to 1:00 pm.', 'academica' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p><?php esc_html_e( 'To report an absence, call before 9:00 am and choose option 1.', 'academica' ); ?></p>
+<p><?php esc_html_e( 'For admissions questions, call and choose option 1, or email admissions@example.org.', 'academica' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns -->

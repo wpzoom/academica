@@ -47,7 +47,7 @@ add_action( 'wp_footer', 'academica_back_to_top', 5 );
  */
 function academica_back_to_top_script() {
 	if ( academica_is_back_to_top_enabled() || is_customize_preview() ) {
-		wp_enqueue_script( 'academica-back-to-top', get_template_directory_uri() . '/js/back-to-top.js', array(), wp_get_theme()->get( 'Version' ), true );
+		wp_enqueue_script( 'academica-back-to-top', get_template_directory_uri() . '/js/back-to-top.js', array(), academica_asset_version( 'js/back-to-top.js' ), true );
 	}
 }
 add_action( 'wp_enqueue_scripts', 'academica_back_to_top_script' );

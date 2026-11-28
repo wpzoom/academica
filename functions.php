@@ -33,67 +33,8 @@ function academica_setup() {
 	add_theme_support( 'responsive-embeds' );
 	add_theme_support( 'align-wide' );
 
-	// Block Editor Color Palette: follows the Customizer colours (and the chosen scheme).
-	// Existing slugs are kept so colours already used in content keep working.
-	$academica_accent = sanitize_hex_color( get_theme_mod( 'academica-accent-color', '#1b4f8f' ) );
-	$academica_header = sanitize_hex_color( get_theme_mod( 'header-background-color', '#1b4f8f' ) );
-	$academica_text   = sanitize_hex_color( get_theme_mod( 'academica-body-text-color', '#0b0c0c' ) );
-	add_theme_support( 'editor-color-palette', array(
-		array(
-			'name'  => __( 'Accent', 'academica' ),
-			'slug'  => 'primary-blue',
-			'color' => $academica_accent ? $academica_accent : '#1b4f8f',
-		),
-		array(
-			'name'  => __( 'Header', 'academica' ),
-			'slug'  => 'header',
-			'color' => $academica_header ? $academica_header : '#1b4f8f',
-		),
-		array(
-			'name'  => __( 'Text', 'academica' ),
-			'slug'  => 'dark-gray',
-			'color' => $academica_text ? $academica_text : '#0b0c0c',
-		),
-		array(
-			'name'  => __( 'Grey', 'academica' ),
-			'slug'  => 'light-gray',
-			'color' => '#505a5f',
-		),
-		array(
-			'name'  => __( 'Light grey panel', 'academica' ),
-			'slug'  => 'light-panel',
-			'color' => '#f3f2f1',
-		),
-		array(
-			'name'  => __( 'White', 'academica' ),
-			'slug'  => 'white',
-			'color' => '#ffffff',
-		),
-	) );
-
-	// Block Editor Font Sizes
-	add_theme_support( 'editor-font-sizes', array(
-		array(
-			'name' => __( 'Small', 'academica' ),
-			'size' => 14,
-			'slug' => 'small'
-		),
-		array(
-			'name' => __( 'Regular', 'academica' ),
-			'size' => 16,
-			'slug' => 'regular'
-		),
-		array(
-			'name' => __( 'Large', 'academica' ),
-			'size' => 18,
-			'slug' => 'large'
-		),
-		array(
-			'name' => __( 'Extra Large', 'academica' ),
-			'size' => 24,
-			'slug' => 'extra-large'
-		),
-	) );
+	// Colours, font sizes, fonts and spacing for the block editor live in theme.json.
+	// The palette follows the Customizer colours: see academica_theme_json_palette().
 
 	// Custom Background
 	add_theme_support( 'custom-background' );
@@ -101,12 +42,20 @@ function academica_setup() {
 	// Custom Menus
 	add_image_size( 'academica-card', 720, 450, true );
 
-	register_nav_menus( array(
-		'primary' => __( 'Top Menu', 'academica' ),
-		'footer'       => __( 'Footer Menu (copyright bar)', 'academica' ),
-		'footer-links' => __( 'Footer Quick Links', 'academica' ),
-		'social'       => __( 'Social Links Menu', 'academica' ),
-	) );
+	$academica_menus = array(
+		'primary' => __( 'Main Menu', 'academica' ),
+		'footer'  => __( 'Footer Menu (copyright bar)', 'academica' ),
+	);
+	// The footer columns are widget areas now. These two older locations stay only
+	// for sites that already use them, so their menus keep showing.
+	$academica_locations = (array) get_theme_mod( 'nav_menu_locations', array() );
+	if ( ! empty( $academica_locations['footer-links'] ) ) {
+		$academica_menus['footer-links'] = __( 'Footer Quick Links (older sites)', 'academica' );
+	}
+	if ( ! empty( $academica_locations['social'] ) ) {
+		$academica_menus['social'] = __( 'Social Links Menu (older sites)', 'academica' );
+	}
+	register_nav_menus( $academica_menus );
 
     /*
      * Switch default core markup for search form, comment form, and comments
@@ -141,6 +90,38 @@ function academica_setup() {
 }
 add_action( 'after_setup_theme', 'academica_setup' );
 
+/**
+ * Block editor palette from the Customizer colours (theme.json has the defaults).
+ * Slugs stay the same, so colours already used in content keep working.
+ *
+ * @param WP_Theme_JSON_Data $theme_json Theme JSON data.
+ * @return WP_Theme_JSON_Data
+ */
+function academica_theme_json_palette( $theme_json ) {
+	$accent = sanitize_hex_color( get_theme_mod( 'academica-accent-color', '#1b4f8f' ) );
+	$header = sanitize_hex_color( get_theme_mod( 'header-background-color', '#1b4f8f' ) );
+	$text   = sanitize_hex_color( get_theme_mod( 'academica-body-text-color', '#0b0c0c' ) );
+
+	return $theme_json->update_with(
+		array(
+			'version'  => 3,
+			'settings' => array(
+				'color' => array(
+					'palette' => array(
+						array( 'name' => __( 'Accent', 'academica' ), 'slug' => 'primary-blue', 'color' => $accent ? $accent : '#1b4f8f' ),
+						array( 'name' => __( 'Header', 'academica' ), 'slug' => 'header', 'color' => $header ? $header : '#1b4f8f' ),
+						array( 'name' => __( 'Text', 'academica' ), 'slug' => 'dark-gray', 'color' => $text ? $text : '#0b0c0c' ),
+						array( 'name' => __( 'Grey', 'academica' ), 'slug' => 'light-gray', 'color' => '#505a5f' ),
+						array( 'name' => __( 'Light grey panel', 'academica' ), 'slug' => 'light-panel', 'color' => '#f3f2f1' ),
+						array( 'name' => __( 'White', 'academica' ), 'slug' => 'white', 'color' => '#ffffff' ),
+					),
+				),
+			),
+		)
+	);
+}
+add_filter( 'wp_theme_json_data_theme', 'academica_theme_json_palette' );
+
 // Don't load patterns from the WordPress.org Pattern Directory.
 add_filter( 'should_load_remote_block_patterns', '__return_false' );
 
@@ -159,17 +140,327 @@ function academica_register_pattern_category() {
 add_action( 'init', 'academica_register_pattern_category', 9 );
 
 /**
+ * Top menu when no menu is assigned (e.g. a new site): Home plus the top-level pages,
+ * with the same markup classes the menu styles use.
+ */
+function academica_primary_menu_fallback() {
+	$front = (int) get_option( 'page_on_front' );
+	$pages = get_pages(
+		array(
+			'parent'      => 0,
+			'sort_column' => 'menu_order,post_title',
+			'exclude'     => $front ? array( $front ) : array(),
+			'number'      => 7,
+		)
+	);
+
+	echo '<ul id="primary-menu" class="nav navbar-nav primary-menu">';
+	echo '<li class="menu-item' . ( is_front_page() ? ' current-menu-item' : '' ) . '"><a href="' . esc_url( home_url( '/' ) ) . '"' . ( is_front_page() ? ' aria-current="page"' : '' ) . '>' . esc_html__( 'Home', 'academica' ) . '</a></li>';
+	foreach ( $pages as $page ) {
+		$current = is_page( $page->ID );
+		echo '<li class="menu-item page_item' . ( $current ? ' current_page_item' : '' ) . '"><a href="' . esc_url( get_permalink( $page ) ) . '"' . ( $current ? ' aria-current="page"' : '' ) . '>' . esc_html( get_the_title( $page ) ) . '</a></li>';
+	}
+	echo '</ul>';
+}
+
+/**
+ * Footer column 1 defaults as ordinary, editable blocks: the site name (linked to
+ * the homepage, in the large brand style) and the tagline.
+ *
+ * @return string
+ */
+function academica_footer_name_block() {
+	return '<!-- wp:paragraph {"className":"site-footer__name"} -->' . "\n"
+		. '<p class="site-footer__name"><a href="' . esc_url( home_url( '/' ) ) . '">' . esc_html( get_bloginfo( 'name' ) ) . '</a></p>' . "\n"
+		. '<!-- /wp:paragraph -->';
+}
+
+/**
+ * Footer Social Icons block, with placeholder links (#) to replace with the site's profiles.
+ *
+ * @return string
+ */
+function academica_footer_social_block() {
+	return '<!-- wp:social-links {"iconColor":"white","iconColorValue":"#ffffff","size":"has-large-icon-size","className":"is-style-logos-only"} -->' . "\n"
+		. '<ul class="wp-block-social-links has-large-icon-size has-icon-color is-style-logos-only">'
+		. '<!-- wp:social-link {"url":"#","service":"facebook"} /-->' . "\n\n"
+		. '<!-- wp:social-link {"url":"#","service":"linkedin"} /-->' . "\n\n"
+		. '<!-- wp:social-link {"url":"#","service":"instagram"} /-->' . "\n\n"
+		. '<!-- wp:social-link {"url":"#","service":"youtube"} /-->'
+		. '</ul>' . "\n" . '<!-- /wp:social-links -->';
+}
+
+/**
+ * Footer column 3 default: contact details (placeholders to replace in Appearance > Widgets).
+ *
+ * @return string
+ */
+function academica_footer_contact_block() {
+	$p = function ( $text ) {
+		return '<!-- wp:paragraph -->' . "\n" . '<p>' . esc_html( $text ) . '</p>' . "\n" . '<!-- /wp:paragraph -->';
+	};
+	return '<!-- wp:heading -->' . "\n" . '<h2 class="wp-block-heading">' . esc_html__( 'Contact us', 'academica' ) . '</h2>' . "\n" . '<!-- /wp:heading -->' . "\n\n"
+		. $p( __( '1 College Road, Northfield, NF1 2AB', 'academica' ) ) . "\n\n"
+		. $p( __( 'Phone: 01234 567 890', 'academica' ) ) . "\n\n"
+		. $p( __( 'Email: info@example.org', 'academica' ) );
+}
+
+/**
+ * Footer column 4 default: opening hours (placeholders).
+ *
+ * @return string
+ */
+function academica_footer_hours_block() {
+	$p = function ( $text ) {
+		return '<!-- wp:paragraph -->' . "\n" . '<p>' . esc_html( $text ) . '</p>' . "\n" . '<!-- /wp:paragraph -->';
+	};
+	return '<!-- wp:heading -->' . "\n" . '<h2 class="wp-block-heading">' . esc_html__( 'Opening hours', 'academica' ) . '</h2>' . "\n" . '<!-- /wp:heading -->' . "\n\n"
+		. $p( __( 'Monday to Friday', 'academica' ) ) . "\n\n"
+		. $p( __( '8:30 am to 6:00 pm', 'academica' ) );
+}
+
+/**
+ * Copyright bar menu when no Footer Menu is assigned: up to five top-level pages.
+ */
+function academica_footer_menu_fallback() {
+	$front = (int) get_option( 'page_on_front' );
+	$pages = get_pages(
+		array(
+			'parent'      => 0,
+			'sort_column' => 'menu_order,post_title',
+			'exclude'     => $front ? array( $front ) : array(),
+			'number'      => 5,
+		)
+	);
+	if ( ! $pages ) {
+		return;
+	}
+	echo '<nav class="site-footer__menu" aria-label="' . esc_attr__( 'Legal and site information', 'academica' ) . '"><ul class="site-footer__menu-list">';
+	foreach ( $pages as $page ) {
+		echo '<li class="menu-item page_item"><a href="' . esc_url( get_permalink( $page ) ) . '"' . ( is_page( $page->ID ) ? ' aria-current="page"' : '' ) . '>' . esc_html( get_the_title( $page ) ) . '</a></li>';
+	}
+	echo '</ul></nav>';
+}
+
+/**
+ * Footer tagline paragraph.
+ *
+ * @return string
+ */
+function academica_footer_tagline_block() {
+	return '<!-- wp:paragraph {"className":"site-footer__tagline"} -->' . "\n"
+		. '<p class="site-footer__tagline">' . esc_html( get_bloginfo( 'description' ) ) . '</p>' . "\n"
+		. '<!-- /wp:paragraph -->';
+}
+
+/**
+ * Defaults for new installs, and upgrades for sites updating from older versions.
+ *
+ * Once per site (stored in the academica_setup_version option):
+ * - an older single "Footer" area with several widgets (each shown as its own column)
+ *   is split over columns 3 and 4, so the footer keeps its look;
+ * - sites that already had posts keep the Classic blog style; new installs get Modern.
+ *
+ * On every load (cheap: the options are autoloaded), so it also works after a
+ * reset or import that runs the steps in an unusual order:
+ * - WordPress's untouched default sidebar widgets (Search, Recent Posts, Recent
+ *   Comments / Archives, Categories) are replaced: the left sidebar gets the page
+ *   navigation and the right one is left empty for a wider content column. The
+ *   defaults move to Inactive Widgets, nothing is deleted;
+ * - a page navigation widget whose settings went missing is restored.
+ */
+function academica_setup_default_widgets() {
+	// A reset or reinstall can keep this theme's "already done" options while WordPress
+	// recreates its default widgets. Detect a new install (the first user's registration
+	// time changes) and start the setup again. Checked in the admin only, to keep it cheap.
+	if ( is_admin() || doing_action( 'after_switch_theme' ) ) {
+		$first = get_users( array( 'number' => 1, 'orderby' => 'ID', 'order' => 'ASC', 'fields' => array( 'user_registered' ) ) );
+		$print = $first ? md5( $first[0]->user_registered ) : '';
+		if ( $print && get_option( 'academica_setup_site' ) !== $print ) {
+			foreach ( array( 'academica_setup_version', 'academica_widgets_version', 'academica_page_nav_added', 'academica_social_block_added', 'academica_site_blocks_swapped' ) as $flag ) {
+				delete_option( $flag );
+			}
+			update_option( 'academica_setup_site', $print );
+		}
+	}
+
+	$sidebars = get_option( 'sidebars_widgets', array() );
+	if ( ! is_array( $sidebars ) ) {
+		return;
+	}
+	$changed = false;
+	$version = (int) get_option( 'academica_setup_version', get_option( 'academica_widgets_version', 0 ) );
+
+	if ( $version < 2 ) {
+		// Split the old footer area.
+		if ( ! empty( $sidebars['sidebar-3'] ) && count( $sidebars['sidebar-3'] ) > 1 && empty( $sidebars['footer-4'] ) ) {
+			$sidebars['footer-4']  = array_slice( $sidebars['sidebar-3'], 1 );
+			$sidebars['sidebar-3'] = array_slice( $sidebars['sidebar-3'], 0, 1 );
+			$changed               = true;
+		}
+
+		// Keep Classic for existing sites that never chose a blog style (Modern is the new default).
+		$counts = wp_count_posts( 'post' );
+		if ( null === get_theme_mod( 'academica_blog_style', null ) && isset( $counts->publish ) && $counts->publish > 1 ) {
+			set_theme_mod( 'academica_blog_style', 'classic' );
+		}
+
+		update_option( 'academica_setup_version', 2 );
+		delete_option( 'academica_widgets_version' );
+		$version = 2;
+	}
+
+	if ( $version < 3 ) {
+		// Footer columns 1 and 2 as real, editable widgets on new sites. Existing sites
+		// keep the built-in site title / Quick links (shown while those columns are empty).
+		$counts    = wp_count_posts( 'post' );
+		$locations = (array) get_theme_mod( 'nav_menu_locations', array() );
+		$existing  = ( isset( $counts->publish ) && $counts->publish > 1 ) || ! empty( $locations['footer-links'] ) || ! empty( $locations['social'] ) || ! empty( $sidebars['sidebar-3'] );
+		if ( $existing ) {
+			set_theme_mod( 'academica_footer_fallback', true );
+		}
+		update_option( 'academica_setup_version', 3 );
+	}
+
+	// The Site Title / Site Tagline blocks only work in block themes (the Widgets screen
+	// can't edit them here): swap them for ordinary paragraphs with the same look.
+	if ( ! get_option( 'academica_site_blocks_swapped' ) ) {
+		$wb = get_option( 'widget_block', array() );
+		if ( is_array( $wb ) ) {
+			$swapped = false;
+			foreach ( $wb as $k => $w ) {
+				if ( ! is_int( $k ) || empty( $w['content'] ) ) {
+					continue;
+				}
+				$c = trim( $w['content'] );
+				if ( 0 === strpos( $c, '<!-- wp:site-title' ) && false === strpos( $c, '<!-- wp:', 5 ) ) {
+					$wb[ $k ]['content'] = academica_footer_name_block();
+					$swapped             = true;
+				} elseif ( 0 === strpos( $c, '<!-- wp:site-tagline' ) && false === strpos( $c, '<!-- wp:', 5 ) ) {
+					if ( get_bloginfo( 'description' ) ) {
+						$wb[ $k ]['content'] = academica_footer_tagline_block();
+					} else {
+						// No tagline: drop the widget instead of leaving an empty paragraph.
+						foreach ( $sidebars as $area => $ids ) {
+							if ( is_array( $ids ) && in_array( 'block-' . $k, $ids, true ) ) {
+								$sidebars[ $area ] = array_values( array_diff( $ids, array( 'block-' . $k ) ) );
+								$changed           = true;
+							}
+						}
+						unset( $wb[ $k ] );
+					}
+					$swapped = true;
+				}
+			}
+			if ( $swapped ) {
+				update_option( 'widget_block', $wb );
+			}
+		}
+		update_option( 'academica_site_blocks_swapped', 1 );
+	}
+
+	// Block widgets survive resets and theme switches better than classic widgets.
+	$blocks = get_option( 'widget_block', array() );
+	$blocks = is_array( $blocks ) ? $blocks : array();
+	$add_block = function ( $content ) use ( &$blocks ) {
+		$num            = max( array_merge( array( 1 ), array_filter( array_keys( $blocks ), 'is_int' ) ) ) + 1;
+		$blocks[ $num ] = array( 'content' => $content );
+		$blocks['_multiwidget'] = 1;
+		update_option( 'widget_block', $blocks );
+		return 'block-' . $num;
+	};
+
+	// Are these exactly WordPress's default block widgets?
+	$is_default = function ( $ids, $needles ) use ( &$blocks ) {
+		if ( ! is_array( $ids ) || count( $ids ) !== count( $needles ) ) {
+			return false;
+		}
+		foreach ( array_values( $ids ) as $i => $id ) {
+			$n = (int) str_replace( 'block-', '', $id );
+			if ( 0 !== strpos( $id, 'block-' ) || empty( $blocks[ $n ]['content'] ) || false === strpos( $blocks[ $n ]['content'], $needles[ $i ] ) ) {
+				return false;
+			}
+		}
+		return true;
+	};
+
+	// Left sidebar: page navigation (a "Pages" heading and the Page List block).
+	$page_nav = '<!-- wp:group {"className":"academica-page-nav"} -->' . "\n"
+		. '<div class="wp-block-group academica-page-nav"><!-- wp:heading {"className":"widget-title"} -->' . "\n"
+		. '<h2 class="wp-block-heading widget-title">' . esc_html__( 'Pages', 'academica' ) . '</h2>' . "\n"
+		. '<!-- /wp:heading -->' . "\n\n" . '<!-- wp:page-list /--></div>' . "\n" . '<!-- /wp:group -->';
+
+	$left      = isset( $sidebars['sidebar-1'] ) ? (array) $sidebars['sidebar-1'] : array();
+	$right     = isset( $sidebars['sidebar-2'] ) ? (array) $sidebars['sidebar-2'] : array();
+	$inactive  = isset( $sidebars['wp_inactive_widgets'] ) ? (array) $sidebars['wp_inactive_widgets'] : array();
+	$pages_opt = get_option( 'widget_pages', array() );
+	$broken    = 1 === count( $left ) && preg_match( '/^pages-(\d+)$/', $left[0], $m ) && ! isset( $pages_opt[ (int) $m[1] ] );
+
+	// A fresh WordPress install is recognised by its own default widgets (not by
+	// options, which some reset tools keep), so this also works after every reset.
+	$defaults_left  = $is_default( $left, array( 'wp:search', 'wp:latest-posts', 'wp:latest-comments' ) );
+	$defaults_right = empty( $right ) || $is_default( $right, array( 'wp:archives', 'wp:categories' ) );
+	$fresh          = $defaults_left && $defaults_right;
+	// Empty left sidebar with WordPress's defaults parked in Inactive Widgets: an earlier setup that was lost.
+	$lost_setup = empty( $left ) && empty( $right ) && $is_default( array_slice( $inactive, -5 ), array( 'wp:search', 'wp:latest-posts', 'wp:latest-comments', 'wp:archives', 'wp:categories' ) );
+
+	if ( $fresh || $lost_setup || $broken ) {
+		if ( $defaults_left ) {
+			$sidebars['wp_inactive_widgets'] = array_merge( $inactive, $left, $right );
+			$sidebars['sidebar-2']           = array();
+		}
+		$sidebars['sidebar-1'] = array( $add_block( $page_nav ) );
+		$changed               = true;
+	}
+
+	// Footer of a fresh install: site name, tagline, Social Icons (placeholder links to
+	// replace in Appearance > Widgets) and Quick links. Only when all four columns are empty.
+	$footer_empty = empty( $sidebars['footer-brand'] ) && empty( $sidebars['footer-2'] ) && empty( $sidebars['sidebar-3'] ) && empty( $sidebars['footer-4'] );
+	if ( ( $fresh || $lost_setup ) && $footer_empty ) {
+		remove_theme_mod( 'academica_footer_fallback' );
+		$social = academica_footer_social_block();
+		$sidebars['footer-brand'] = array( $add_block( academica_footer_name_block() ) );
+		if ( get_bloginfo( 'description' ) ) {
+			$sidebars['footer-brand'][] = $add_block( academica_footer_tagline_block() );
+		}
+		$sidebars['footer-brand'][] = $add_block( $social );
+		$sidebars['footer-2']       = array( $add_block( '<!-- wp:heading -->' . "\n" . '<h2 class="wp-block-heading">' . esc_html__( 'Quick links', 'academica' ) . '</h2>' . "\n" . '<!-- /wp:heading -->' . "\n\n" . '<!-- wp:page-list /-->' ) );
+		$sidebars['sidebar-3']      = array( $add_block( academica_footer_contact_block() ) );
+		$sidebars['footer-4']       = array( $add_block( academica_footer_hours_block() ) );
+		$changed                    = true;
+	}
+
+	if ( $changed ) {
+		update_option( 'sidebars_widgets', $sidebars );
+	}
+}
+add_action( 'after_switch_theme', 'academica_setup_default_widgets', 20 );
+add_action( 'init', 'academica_setup_default_widgets', 20 );
+
+/**
+ * Version string for a theme file: the theme version plus the file's
+ * modification time, so browsers fetch the file again whenever it changes.
+ *
+ * @param string $file Path relative to the theme folder, or an absolute path.
+ * @return string
+ */
+function academica_asset_version( $file ) {
+	$version = wp_get_theme( get_template() )->get( 'Version' );
+	$path    = path_is_absolute( $file ) ? $file : get_template_directory() . '/' . ltrim( $file, '/' );
+
+	return file_exists( $path ) ? $version . '.' . filemtime( $path ) : $version;
+}
+
+/**
  * Enqueues scripts and styles
  */
 function academica_enqueue_scripts() {
-	$theme_version = wp_get_theme()->get( 'Version' );
+	wp_enqueue_style( 'academica-style', get_stylesheet_uri(), array(), academica_asset_version( get_stylesheet_directory() . '/style.css' ) );
 
-	wp_enqueue_style( 'academica-style', get_stylesheet_uri(), array(), $theme_version );
-
-	wp_enqueue_style( 'academica-patterns', get_template_directory_uri() . '/css/patterns.css', array( 'academica-style' ), $theme_version );
+	wp_enqueue_style( 'academica-patterns', get_template_directory_uri() . '/css/patterns.css', array( 'academica-style' ), academica_asset_version( 'css/patterns.css' ) );
 
 
-	wp_enqueue_script( 'academica-navigation', get_template_directory_uri() . '/js/navigation.js', array(), $theme_version, true );
+	wp_enqueue_script( 'academica-navigation', get_template_directory_uri() . '/js/navigation.js', array(), academica_asset_version( 'js/navigation.js' ), true );
 	wp_localize_script(
 		'academica-navigation',
 		'academicaNav',
@@ -206,8 +497,8 @@ function academica_widgets_init() {
 		'id'            => 'sidebar-1',
 		'before_widget' => '<section id="%1$s" class="widget clearfix %2$s">',
 		'after_widget'  => '</section>',
-		'before_title'  => '<h3 class="widget-title">',
-		'after_title'   => '</h3>',
+		'before_title'  => '<h2 class="widget-title">',
+		'after_title'   => '</h2>',
 	) );
 
 	register_sidebar( array(
@@ -215,17 +506,47 @@ function academica_widgets_init() {
 		'id'            => 'sidebar-2',
 		'before_widget' => '<section id="%1$s" class="widget clearfix %2$s">',
 		'after_widget'  => '</section>',
-		'before_title'  => '<h3 class="widget-title">',
-		'after_title'   => '</h3>',
+		'before_title'  => '<h2 class="widget-title">',
+		'after_title'   => '</h2>',
 	) );
 
 	register_sidebar( array(
-		'name'          => __( 'Footer', 'academica' ),
-		'id'            => 'sidebar-3',
+		'name'          => __( 'Footer: Column 1', 'academica' ),
+		'id'            => 'footer-brand',
+		'description'   => __( 'First, wider footer column: for example Site Logo, Site Title, Site Tagline, Paragraph or Social Icons blocks.', 'academica' ),
+		'before_widget' => '<div id="%1$s" class="widget site-footer__brand-widget %2$s">',
+		'after_widget'  => '</div>',
+		'before_title'  => '<h2 class="site-footer__heading">',
+		'after_title'   => '</h2>',
+	) );
+
+	register_sidebar( array(
+		'name'          => __( 'Footer: Column 2', 'academica' ),
+		'id'            => 'footer-2',
+		'description'   => __( 'For example a Heading with a Page List or Navigation block.', 'academica' ),
 		'before_widget' => '<section id="%1$s" class="widget clearfix %2$s">',
 		'after_widget'  => '</section>',
-		'before_title'  => '<h3 class="widget-title">',
-		'after_title'   => '</h3>',
+		'before_title'  => '<h2 class="widget-title">',
+		'after_title'   => '</h2>',
+	) );
+
+	register_sidebar( array(
+		'name'          => __( 'Footer: Column 3', 'academica' ),
+		'id'            => 'sidebar-3',
+		'description'   => __( 'For example contact details or opening hours.', 'academica' ),
+		'before_widget' => '<section id="%1$s" class="widget clearfix %2$s">',
+		'after_widget'  => '</section>',
+		'before_title'  => '<h2 class="widget-title">',
+		'after_title'   => '</h2>',
+	) );
+
+	register_sidebar( array(
+		'name'          => __( 'Footer: Column 4', 'academica' ),
+		'id'            => 'footer-4',
+		'before_widget' => '<section id="%1$s" class="widget clearfix %2$s">',
+		'after_widget'  => '</section>',
+		'before_title'  => '<h2 class="widget-title">',
+		'after_title'   => '</h2>',
 	) );
 
 	// Custom Theme Widget
@@ -292,7 +613,12 @@ add_filter( 'wp_page_menu_args', 'academica_page_menu_args' );
  * @return array
  */
 function academica_comment_form_defaults( $args ) {
-	$args['title_reply'] = __( 'Leave a comment', 'academica' );
+	$args['title_reply']        = __( 'Leave a comment', 'academica' );
+	// h2, not WordPress's default h3: it follows the page's h1 directly.
+	$args['title_reply_before'] = '<h2 id="reply-title" class="comment-reply-title">';
+	$args['title_reply_after']  = '</h2>';
+	/* translators: %s: name of the person being replied to. */
+	$args['title_reply_to'] = __( 'Reply to %s', 'academica' );
 	return $args;
 }
 add_filter( 'comment_form_defaults', 'academica_comment_form_defaults' );
@@ -361,8 +687,8 @@ add_action( 'comment_form_before', 'academica_comment_form_before' );
  * @return string
  */
 function academica_blog_style() {
-	$style = get_theme_mod( 'academica_blog_style', 'classic' );
-	return in_array( $style, array( 'classic', 'modern' ), true ) ? $style : 'classic';
+	$style = get_theme_mod( 'academica_blog_style', 'modern' );
+	return in_array( $style, array( 'classic', 'compact', 'modern' ), true ) ? $style : 'modern';
 }
 
 /**
@@ -387,6 +713,29 @@ function academica_is_article_view() {
 }
 
 /**
+ * Shorter excerpts in the Compact list blog style.
+ *
+ * @param int $length Number of words.
+ * @return int
+ */
+function academica_compact_excerpt_length( $length ) {
+	if ( ! is_admin() && 'compact' === academica_blog_style() && ( is_home() || is_archive() ) ) {
+		return 25;
+	}
+	return $length;
+}
+add_filter( 'excerpt_length', 'academica_compact_excerpt_length', 20 );
+
+/**
+ * Whether a Modern single post shows the sidebars (Customizer > Blog Options).
+ *
+ * @return bool
+ */
+function academica_article_has_sidebars() {
+	return academica_is_article_view() && (bool) get_theme_mod( 'academica_article_sidebars', false );
+}
+
+/**
  * Extra body classes for the modern blog views.
  *
  * @param array $classes Body classes.
@@ -396,8 +745,15 @@ function academica_blog_style_body_class( $classes ) {
 	if ( academica_is_grid_view() ) {
 		$classes[] = 'academica-grid-view';
 	}
+	// Compact list: blog, archives (not search, which has its own list).
+	if ( 'compact' === academica_blog_style() && ( is_home() || is_archive() ) ) {
+		$classes[] = 'academica-compact-list';
+	}
 	if ( academica_is_article_view() ) {
 		$classes[] = 'academica-article-view';
+		if ( academica_article_has_sidebars() ) {
+			$classes[] = 'academica-article-sidebars';
+		}
 	}
 	return $classes;
 }
@@ -413,9 +769,12 @@ function academica_sidebar_classes() {
 	$classes = array();
 	$sidebar_left = $sidebar_right = '';
 
-	// Modern blog style: full-width news grid and centred articles, no sidebars.
-	if ( academica_is_grid_view() || academica_is_article_view() ) {
+	// Modern blog style: centred articles without sidebars; the news grid shows the left sidebar when it has widgets.
+	if ( academica_is_article_view() && ! academica_article_has_sidebars() ) {
 		return array( 'column-full' );
+	}
+	if ( academica_is_grid_view() ) {
+		return array( is_active_sidebar( 'sidebar-1' ) ? 'column-double' : 'column-full' );
 	}
 
 	$sidebar_left = 'sidebar-1';
@@ -484,25 +843,116 @@ endif;
 
 if ( ! function_exists( 'academica_content_nav' ) ) :
 /**
- * Displays navigation to next/previous pages when applicable.
-*/
+ * Numbered pagination for lists of posts (blog, archives, search):
+ * ← Previous  1 2 … 5  Next →, with the current page marked for screen readers.
+ */
 function academica_content_nav() {
 	global $wp_query;
 
-	if ( $wp_query->max_num_pages > 1 ) : ?>
+	$total = (int) $wp_query->max_num_pages;
+	if ( $total < 2 ) {
+		return;
+	}
 
-<div class="navigation clearfix">
-	<h3 class="assistive-text">
-		<?php _e( 'Post navigation', 'academica' ); ?>
-	</h3>
-	<span class="nav-previous"><?php next_posts_link( __( '<span class="meta-nav">&larr;</span> Older posts', 'academica' ) ); ?>
-	</span> <span class="nav-next"><?php previous_posts_link( __( 'Newer posts <span class="meta-nav">&rarr;</span>', 'academica' ) ); ?>
-	</span>
-</div>
-<!-- end .navigation -->
-<?php endif;
+	$current = max( 1, (int) get_query_var( 'paged' ) );
+	$links   = paginate_links(
+		array(
+			'total'              => $total,
+			'current'            => $current,
+			'type'               => 'array',
+			'mid_size'           => 1,
+			'end_size'           => 1,
+			'prev_next'          => false,
+			'before_page_number' => '<span class="screen-reader-text">' . esc_html__( 'Page', 'academica' ) . ' </span>',
+		)
+	);
+	if ( ! $links ) {
+		return;
+	}
+	?>
+	<nav class="pagination" aria-label="<?php esc_attr_e( 'Pages', 'academica' ); ?>">
+		<div class="pagination__prev">
+			<?php if ( $current > 1 ) : ?>
+				<a class="pagination__link" href="<?php echo esc_url( get_previous_posts_page_link() ); ?>" rel="prev">&larr;&nbsp;<?php esc_html_e( 'Previous', 'academica' ); ?><span class="screen-reader-text"> <?php esc_html_e( 'page', 'academica' ); ?></span></a>
+			<?php endif; ?>
+		</div>
+		<ul class="pagination__list">
+			<?php foreach ( $links as $link ) : ?>
+				<li class="pagination__item"><?php echo $link; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core paginate_links() output. ?></li>
+			<?php endforeach; ?>
+		</ul>
+		<div class="pagination__next">
+			<?php if ( $current < $total ) : ?>
+				<a class="pagination__link" href="<?php echo esc_url( get_next_posts_page_link() ); ?>" rel="next"><?php esc_html_e( 'Next', 'academica' ); ?><span class="screen-reader-text"> <?php esc_html_e( 'page', 'academica' ); ?></span>&nbsp;&rarr;</a>
+			<?php endif; ?>
+		</div>
+	</nav>
+	<?php
 }
 endif;
+
+if ( ! function_exists( 'academica_archive_header' ) ) :
+/**
+ * Archive heading: a small label ("Category", "Tag"...) above the title, and the description.
+ */
+function academica_archive_header() {
+	$label = '';
+	$title = '';
+
+	if ( is_category() ) {
+		$label = __( 'Category', 'academica' );
+		$title = single_cat_title( '', false );
+	} elseif ( is_tag() ) {
+		$label = __( 'Tag', 'academica' );
+		$title = single_tag_title( '', false );
+	} elseif ( is_tax() ) {
+		$tax   = get_taxonomy( get_queried_object()->taxonomy );
+		$label = $tax ? $tax->labels->singular_name : '';
+		$title = single_term_title( '', false );
+	} elseif ( is_author() ) {
+		$label = __( 'Author', 'academica' );
+		$title = get_the_author_meta( 'display_name', (int) get_query_var( 'author' ) );
+	} elseif ( is_day() ) {
+		$label = __( 'Archive', 'academica' );
+		$title = get_the_date();
+	} elseif ( is_month() ) {
+		$label = __( 'Archive', 'academica' );
+		$title = get_the_date( 'F Y' );
+	} elseif ( is_year() ) {
+		$label = __( 'Archive', 'academica' );
+		$title = get_the_date( 'Y' );
+	} elseif ( is_post_type_archive() ) {
+		$title = post_type_archive_title( '', false );
+	} else {
+		$title = __( 'Archives', 'academica' );
+	}
+
+	echo '<div class="archive-header">';
+	if ( $label ) {
+		echo '<p class="archive-header__label">' . esc_html( $label ) . '</p>';
+	}
+	echo '<h1 class="title-header">' . esc_html( $title ) . '</h1>';
+	$description = get_the_archive_description();
+	if ( $description ) {
+		echo '<div class="archive-header__description">' . wp_kses_post( $description ) . '</div>';
+	}
+	echo '</div>';
+}
+endif;
+
+/**
+ * Tag cloud: every tag the same readable size (styled as small chips in style.css).
+ *
+ * @param array $args Tag cloud arguments.
+ * @return array
+ */
+function academica_tag_cloud_args( $args ) {
+	$args['smallest'] = 16;
+	$args['largest']  = 16;
+	$args['unit']     = 'px';
+	return $args;
+}
+add_filter( 'widget_tag_cloud_args', 'academica_tag_cloud_args' );
 
 /**
  * Adds the post layout meta box
@@ -563,92 +1013,147 @@ function academica_save_post( $post_id ){
 add_action( 'save_post', 'academica_save_post' );
 
 
+if ( ! function_exists( 'academica_get_breadcrumbs' ) ) :
+/**
+ * Breadcrumb trail for the current view.
+ *
+ * @return array List of array( 'label' => string, 'url' => string|'' ); the last item is the current page.
+ */
+function academica_get_breadcrumbs() {
+	if ( is_front_page() ) {
+		return array();
+	}
+
+	$items = array(
+		array(
+			'label' => __( 'Home', 'academica' ),
+			'url'   => home_url( '/' ),
+		),
+	);
+	$add   = function ( $label, $url = '' ) use ( &$items ) {
+		$items[] = array(
+			'label' => wp_strip_all_tags( (string) $label ),
+			'url'   => $url,
+		);
+	};
+
+	// Link to the posts page (e.g. "News") for anything blog-related.
+	$posts_page = (int) get_option( 'page_for_posts' );
+	$add_posts_page = function () use ( $add, $posts_page ) {
+		if ( $posts_page && 'page' === get_option( 'show_on_front' ) ) {
+			$add( get_the_title( $posts_page ), get_permalink( $posts_page ) );
+		}
+	};
+
+	if ( is_home() ) {
+		$add( $posts_page ? get_the_title( $posts_page ) : __( 'Latest news', 'academica' ) );
+
+	} elseif ( is_category() || is_tag() || is_tax() ) {
+		$term = get_queried_object();
+		if ( is_category() || is_tag() ) {
+			$add_posts_page();
+		} elseif ( $term && ! empty( $term->taxonomy ) ) {
+			$tax = get_taxonomy( $term->taxonomy );
+			$pto = $tax && ! empty( $tax->object_type[0] ) ? get_post_type_object( $tax->object_type[0] ) : null;
+			if ( $pto && $pto->has_archive ) {
+				$add( $pto->labels->name, get_post_type_archive_link( $pto->name ) );
+			}
+		}
+		if ( $term && ! empty( $term->parent ) ) {
+			foreach ( array_reverse( get_ancestors( $term->term_id, $term->taxonomy, 'taxonomy' ) ) as $ancestor_id ) {
+				$ancestor = get_term( $ancestor_id, $term->taxonomy );
+				if ( $ancestor && ! is_wp_error( $ancestor ) ) {
+					$add( $ancestor->name, get_term_link( $ancestor ) );
+				}
+			}
+		}
+		$add( single_term_title( '', false ) );
+
+	} elseif ( is_post_type_archive() ) {
+		$add( post_type_archive_title( '', false ) );
+
+	} elseif ( is_author() ) {
+		$add_posts_page();
+		$add( get_the_author_meta( 'display_name', (int) get_query_var( 'author' ) ) );
+
+	} elseif ( is_date() ) {
+		$add_posts_page();
+		if ( is_day() || is_month() ) {
+			$add( get_the_date( 'Y' ), get_year_link( get_the_date( 'Y' ) ) );
+		}
+		if ( is_day() ) {
+			$add( get_the_date( 'F' ), get_month_link( get_the_date( 'Y' ), get_the_date( 'm' ) ) );
+		}
+		$add( is_day() ? get_the_date() : ( is_month() ? get_the_date( 'F' ) : get_the_date( 'Y' ) ) );
+
+	} elseif ( is_attachment() ) {
+		$parent = (int) wp_get_post_parent_id( get_the_ID() );
+		if ( $parent ) {
+			$add( get_the_title( $parent ), get_permalink( $parent ) );
+		}
+		$add( get_the_title() );
+
+	} elseif ( is_singular( 'post' ) ) {
+		$add_posts_page();
+		$cats = get_the_category();
+		if ( $cats ) {
+			$add( $cats[0]->name, get_category_link( $cats[0] ) );
+		}
+		$add( get_the_title() );
+
+	} elseif ( is_page() ) {
+		foreach ( array_reverse( get_post_ancestors( get_the_ID() ) ) as $ancestor_id ) {
+			$add( get_the_title( $ancestor_id ), get_permalink( $ancestor_id ) );
+		}
+		$add( get_the_title() );
+
+	} elseif ( is_singular() ) {
+		// Custom post types (events, people...): link to their archive when they have one.
+		$pto = get_post_type_object( get_post_type() );
+		if ( $pto && $pto->has_archive ) {
+			$add( $pto->labels->name, get_post_type_archive_link( $pto->name ) );
+		}
+		$add( get_the_title() );
+
+	} elseif ( is_search() ) {
+		$add( __( 'Search results', 'academica' ) );
+
+	} elseif ( is_404() ) {
+		$add( __( 'Page not found', 'academica' ) );
+	}
+
+	$paged = (int) get_query_var( 'paged' );
+	if ( $paged > 1 && count( $items ) > 1 ) {
+		/* translators: %d: page number. */
+		$items[ count( $items ) - 1 ]['label'] .= ' ' . sprintf( __( '(page %d)', 'academica' ), $paged );
+	}
+
+	return apply_filters( 'academica_breadcrumbs', $items );
+}
+endif;
+
 if ( ! function_exists( 'academica_breadcrumbs' ) ) :
 /**
- * Displays a breadcrumb navigation
-*/
+ * Prints the breadcrumb trail as a list inside a labelled navigation landmark.
+ */
 function academica_breadcrumbs() {
-
-	if ( !is_home() && !is_front_page() ) {
-
-		$sep = ' &raquo; ';
-		$before = '<span class="current">';
-		$after = '</span>';
-
-		echo '<a href="' . esc_url( home_url() ) . '">' . __( 'Home', 'academica' ) . '</a>' . $sep;
-
-		if ( is_category() ) {
-			global $wp_query;
-
-			$cat = get_category( $wp_query->get_queried_object()->term_id );
-
-			if ( $cat->parent ) {
-				$cat_parents = get_category_parents( get_category( $cat->parent ), true, $sep );
-
-				if ( ! is_wp_error( $cat_parents ) && 0 < $cat->parent ) {
-					echo $cat_parents;
-				}
-			}
-
-			echo $before . single_cat_title() . $after;
-
-		} elseif ( is_day() ) {
-			echo '<a href="' . get_year_link( get_the_time( 'Y' ) ) . '">' . get_the_time( 'Y' ) . '</a>' . $sep;
-			echo '<a href="' . get_month_link( get_the_time( 'Y' ), get_the_time( 'm' ) ) . '">' . get_the_time( 'F' ) . '</a>' . $sep;
-			echo $before . get_the_time( 'd' ) . $after;
-
-		} elseif ( is_month() ) {
-			echo '<a href="' . get_year_link( get_the_time('Y' ) ) . '">' . get_the_time( 'Y' ) . '</a>' . $sep;
-			echo $before . get_the_time( 'F' ) . $after;
-
-		} elseif ( is_year() ) {
-			echo $before . get_the_time( 'Y' ) . $after;
-
-		} elseif ( is_single() ) {
-			if ( is_attachment() ) {
-				global $post;
-				echo '<a href="' . get_permalink( $post->post_parent ) . '">' . get_the_title( $post->post_parent ) . '</a>' . $sep . $before . get_the_title() . $after;
-			} else {
-				$cat = get_the_category();
-				$cat = $cat[0];
-				$cat_parents = get_category_parents( $cat, true, $sep );
-
-				if ( ! is_wp_error( $cat_parents ) )
-					echo $cat_parents . $before . get_the_title() . $after;
-			}
-
-		} elseif ( is_page() ) {
-			global $post;
-			if ( $post->post_parent ) {
-				$parent_id  = $post->post_parent;
-				$parent_links = array();
-				while ( $parent_id ) {
-					$page = get_page( $parent_id );
-					$parent_links[] = '<a href="' . get_permalink( $page->ID ) . '">' . get_the_title( $page->ID ) . '</a>';
-					$parent_id  = $page->post_parent;
-				}
-				echo implode( $sep, array_reverse( $parent_links ) ) . $sep;
-			}
-			echo $before . get_the_title() . $after;
-
-		} elseif ( is_search() ) {
-			echo $before . sprintf( __( 'Search results for &#39;%s&#39;', 'academica' ), get_search_query() ) . $after;
-
-		} elseif ( is_tag() ) {
-			echo $before . sprintf( __( 'Posts tagged &#39;%s&#39;', 'academica' ), single_tag_title( '', false ) ) . $after;
-
-		} elseif ( is_author() ) {
-			global $author;
-			echo $before . sprintf( __( 'Articles posted by %s', 'academica' ), get_userdata( $author )->display_name ) . $after;
-
-		} elseif ( is_404() ) {
-			echo $before . __( 'Error 404', 'academica' ) . $after;
-		}
-
-		if ( get_query_var( 'paged' ) ) {
-			echo ' (' . sprintf( __( 'Page %s', 'academica' ), get_query_var( 'paged' ) ) . ')';
-		}
+	$items = academica_get_breadcrumbs();
+	if ( count( $items ) < 2 ) {
+		return;
 	}
+
+	echo '<nav class="breadcrumbs" aria-label="' . esc_attr__( 'Breadcrumb', 'academica' ) . '"><ol class="breadcrumbs__list">';
+	$last = count( $items ) - 1;
+	foreach ( $items as $i => $item ) {
+		echo '<li class="breadcrumbs__item">';
+		if ( $i === $last || empty( $item['url'] ) ) {
+			echo '<span' . ( $i === $last ? ' aria-current="page"' : '' ) . '>' . esc_html( $item['label'] ) . '</span>';
+		} else {
+			echo '<a href="' . esc_url( $item['url'] ) . '">' . esc_html( $item['label'] ) . '</a>';
+		}
+		echo '</li>';
+	}
+	echo '</ol></nav>';
 }
 endif;
 
@@ -657,14 +1162,17 @@ endif;
  */
 function academica_the_footer_text( $date_fmt = 'Y', $echo = true ) {
 
+	// Theme credit: brand names as link text (no keywords), pointing to the Theme URI and
+	// Author URI from style.css, as WordPress.org requires. nofollow, like the other
+	// WPZOOM themes: footer links spread across many sites shouldn't pass ranking signals.
 	$text = sprintf(
-		/* translators: %s: WPZOOM URL. */
-		__( 'Academica WordPress Theme by <a href="%s" rel="nofollow">WPZOOM</a>', 'academica' ),
-		'https://www.wpzoom.com'
+		/* translators: 1: link to the Academica theme page, 2: link to WPZOOM. */
+		__( '%1$s by %2$s', 'academica' ),
+		'<a href="' . esc_url( 'https://www.wpzoom.com/themes/academica/?utm_source=academica-lite&utm_medium=theme&utm_campaign=academica-lite-footer' ) . '" rel="nofollow">' . esc_html__( 'Academica Theme', 'academica' ) . '</a>',
+		'<a href="' . esc_url( 'https://www.wpzoom.com/' ) . '" rel="nofollow">WPZOOM</a>'
 	);
 
-	$html = apply_filters( 'academica_the_footer_text', $text ) ;
-	$html = apply_filters( 'academica_the_footer_text', $html, $text );
+	$html = apply_filters( 'academica_the_footer_text', $text );
 
 	if ( $echo ) {
 		echo $html;
@@ -731,8 +1239,7 @@ if (!function_exists('academica_sanitize_content_display')) {
  */
 if (!function_exists('academica_sanitize_font_stack')) {
     function academica_sanitize_font_stack($input) {
-        $valid_options = array('system-ui', 'transitional', 'humanist', 'geometric', 'classical', 'neo-grotesque', 'monospace', 'industrial', 'rounded', 'slab-serif');
-        return in_array($input, $valid_options) ? $input : 'system-ui';
+        return array_key_exists( $input, academica_get_font_stacks() ) ? $input : 'system-ui';
     }
 }
 
@@ -744,6 +1251,9 @@ if (!function_exists('academica_get_font_stacks')) {
     function academica_get_font_stacks() {
         return array(
             'system-ui'     => 'system-ui, sans-serif',
+            // Bundled with the theme (assets/fonts, declared in theme.json); no outside requests.
+            'inter'         => 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+            'atkinson'      => '"Atkinson Hyperlegible Next", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
             'transitional'  => 'Charter, "Bitstream Charter", "Sitka Text", Cambria, serif',
             'humanist'      => 'Seravek, "Gill Sans Nova", Ubuntu, Calibri, "DejaVu Sans", source-sans-pro, sans-serif',
             'geometric'     => 'Avenir, "Avenir Next LT Pro", Montserrat, Corbel, "URW Gothic", source-sans-pro, sans-serif',

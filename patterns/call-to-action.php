@@ -12,11 +12,11 @@
 ?>
 <!-- wp:group {"className":"ask-cta-band","align":"wide"} -->
 <div class="wp-block-group alignwide ask-cta-band"><!-- wp:heading {"className":"ask-cta-band__title"} -->
-<h2 class="wp-block-heading ask-cta-band__title"><?php esc_html_e( 'Admissions are open for next year', 'academica' ); ?></h2>
+<h2 class="wp-block-heading ask-cta-band__title"><?php esc_html_e( 'Applications are open for September', 'academica' ); ?></h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"ask-cta-band__text"} -->
-<p class="ask-cta-band__text"><?php esc_html_e( 'Come and see us in action. Book a tour, meet our teachers and find out how we help every student thrive.', 'academica' ); ?></p>
+<p class="ask-cta-band__text"><?php esc_html_e( 'Come and see the campus for yourself. Book a tour, meet our lecturers and find the programme that is right for you.', 'academica' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons -->

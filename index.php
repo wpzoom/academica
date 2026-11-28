@@ -15,6 +15,12 @@ if ( academica_is_grid_view() ) :
 		<h1 class="title-header"><?php echo is_front_page() ? esc_html__( 'Latest news', 'academica' ) : esc_html( single_post_title( '', false ) ); ?></h1>
 	</div><!-- end .column-title -->
 
+	<?php if ( is_active_sidebar( 'sidebar-1' ) ) : ?>
+		<aside class="column column-narrow" role="complementary" aria-label="<?php esc_attr_e( 'Left Sidebar', 'academica' ); ?>">
+			<?php dynamic_sidebar( 'sidebar-1' ); ?>
+		</aside><!-- end .column-narrow -->
+	<?php endif; ?>
+
 	<div id="column-content" class="column column-content posts">
 		<?php
 		if ( have_posts() ) :
@@ -57,6 +63,10 @@ endif;
     <?php endif; ?>
 
 	<div id="column-content" class="column column-content posts">
+
+		<?php if ( is_home() && ! is_front_page() ) : // The posts page needs its own <h1>. ?>
+			<h1 class="title-header"><?php single_post_title(); ?></h1>
+		<?php endif; ?>
 
 		<?php
 		if ( have_posts() ) :

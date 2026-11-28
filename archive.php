@@ -11,34 +11,16 @@ get_header(); ?>
 
 		<?php get_template_part( 'breadcrumb' ); ?>
 
-		<h1 class="title-header"><?php
-			if ( is_category() ) {
-				printf( __( 'Category Archives: %s', 'academica' ), '<span>' . single_cat_title( '', false ) . '</span>' );
-
-			} elseif ( is_tag() ) {
-				printf( __( 'Tag Archives: %s', 'academica' ), '<span>' . single_tag_title( '', false ) . '</span>' );
-
-			} elseif ( is_author() ) {
-				$authordata = get_queried_object();
-				printf( __( 'Author Archives: %s', 'academica' ), '<span class="vcard"><a class="url fn n" href="' . esc_url( get_author_posts_url( $authordata->ID, $authordata->user_nicename ) ) . '" title="' . esc_attr( $authordata->display_name ) . '" rel="me">' . esc_html( $authordata->display_name ) . '</a></span>' );
-
-			} elseif ( is_day() ) {
-				printf( __( 'Daily Archives: %s', 'academica' ), '<span>' . get_the_date() . '</span>' );
-
-			} elseif ( is_month() ) {
-				printf( __( 'Monthly Archives: %s', 'academica' ), '<span>' . get_the_date( 'F Y' ) . '</span>' );
-
-			} elseif ( is_year() ) {
-				printf( __( 'Yearly Archives: %s', 'academica' ), '<span>' . get_the_date( 'Y' ) . '</span>' );
-
-			} else {
-				_e( 'Archives', 'academica' );
-
-			}
-		?></h1>
+		<?php academica_archive_header(); ?>
 	</div>
 
 	<?php if ( academica_is_grid_view() ) : ?>
+
+	<?php if ( is_active_sidebar( 'sidebar-1' ) ) : ?>
+		<aside class="column column-narrow" role="complementary" aria-label="<?php esc_attr_e( 'Left Sidebar', 'academica' ); ?>">
+			<?php dynamic_sidebar( 'sidebar-1' ); ?>
+		</aside><!-- end .column-narrow -->
+	<?php endif; ?>
 
 	<div id="column-content" class="column column-content posts">
 		<?php

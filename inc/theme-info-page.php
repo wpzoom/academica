@@ -439,7 +439,7 @@ function academica_display_theme_page() {
 										<div class="section">
 											<h4><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" stroke="#000" stroke-width="1.8" stroke-linecap="round"/></svg> <?php esc_html_e( 'Menus & Widgets', 'academica' ); ?></h4>
 											<p class="about">
-												<?php esc_html_e( 'Add your Top Menu, Footer Quick Links and footer menu, and a Social Links menu: links to your social profiles show as icons automatically. Fill the left and right sidebars and the footer with widgets.', 'academica' ); ?>
+												<?php esc_html_e( 'Add your Main Menu and the footer menu. Fill the left and right sidebars and the four footer columns with widgets: for example a Social Icons block for your social profiles.', 'academica' ); ?>
 											</p>
 											<p class="section_footer">
 												<a href="<?php echo esc_url( admin_url( 'nav-menus.php' ) ); ?>" class="button button-primary"><?php esc_html_e( 'Menus &rarr;', 'academica' ); ?></a>

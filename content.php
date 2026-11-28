@@ -6,6 +6,13 @@
 
 <div id="post-<?php the_ID(); ?>" <?php post_class( 'clearfix' ); ?>>
 
+	<?php if ( has_post_thumbnail() && ! post_password_required() ) : ?>
+		<?php // Same link as the title below, so hidden from keyboard and screen readers (no duplicate link). ?>
+		<a class="post-thumbnail" href="<?php the_permalink(); ?>" tabindex="-1" aria-hidden="true">
+			<?php the_post_thumbnail( 'academica-card', array( 'alt' => '' ) ); ?>
+		</a>
+	<?php endif; ?>
+
 	<?php the_title( '<h2><a href="' . esc_url( get_permalink() ) . '" rel="bookmark">', '</a></h2>' ); ?>
 
 	<p class="entry-meta">
@@ -31,7 +38,7 @@
 				$content = get_the_content();
 
 				// Use standard the_content() for classic <!--more--> tags
-				the_content( '<span class="read-more-link">' . esc_html__( 'Continue Reading', 'academica' ) . ' &rarr;</span>' );
+				the_content( '<span class="read-more-link">' . esc_html__( 'Continue Reading', 'academica' ) . '<span class="screen-reader-text">: ' . esc_html( get_the_title() ) . '</span> <span aria-hidden="true">&rarr;</span></span>' );
 			} else {
 				the_content();
 			}
@@ -43,7 +50,7 @@
 			if ( $excerpt ) {
 				echo '<p>' . $excerpt . '</p>';
 			}
-			echo '<p><a href="' . esc_url( get_permalink() ) . '" class="read-more">' . esc_html__( 'Continue Reading', 'academica' ) . ' &rarr;</a></p>';
+			echo '<p class="read-more-wrap"><a href="' . esc_url( get_permalink() ) . '" class="read-more">' . esc_html__( 'Continue Reading', 'academica' ) . '<span class="screen-reader-text">: ' . esc_html( get_the_title() ) . '</span> <span aria-hidden="true">&rarr;</span></a></p>';
 		}
 		?>
 	</div>

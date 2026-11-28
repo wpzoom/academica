@@ -12,6 +12,37 @@ body {
 	line-height: 1.5;
 }
 
+/* Layout: a readable content column with side padding, like the site.
+   Wide blocks may grow to the site width (1170px); full-width blocks fill the canvas. */
+body {
+	padding: 0 24px;
+}
+
+.editor-visual-editor__post-title-wrapper > .wp-block-post-title,
+.wp-block-post-title.wp-block-post-title,
+.is-root-container.is-root-container > .wp-block {
+	max-width: 760px;
+	margin-right: auto;
+	margin-left: auto;
+}
+
+.is-root-container.is-root-container > .wp-block[data-align="wide"],
+.is-root-container.is-root-container > .alignwide {
+	max-width: 1170px;
+}
+
+.is-root-container.is-root-container > .wp-block[data-align="full"],
+.is-root-container.is-root-container > .alignfull {
+	max-width: none;
+	margin-right: -24px;
+	margin-left: -24px;
+}
+
+.wp-block-post-title {
+	margin-top: 40px;
+	margin-bottom: 30px;
+}
+
 /* Headings */
 h1, h2, h3, h4, h5, h6 {
 	color: #0b0c0c;
@@ -57,8 +88,8 @@ mark {
 	border-radius: 0;
 	background: var(--ask-accent, #1b4f8f);
 	color: #fff;
-	font-size: 19px;
-	font-weight: 700;
+	font-size: clamp(17px, 15.7px + 0.33vw, 19px);
+	font-weight: 600;
 	line-height: 1.2;
 	text-decoration: none;
 }
@@ -179,12 +210,12 @@ pre code {
 /* Search block */
 .wp-block-search__label {
 	font-size: 19px;
-	font-weight: 700;
+	font-weight: 600;
 }
 
 .wp-block-search__input {
 	height: 44px;
-	border: 2px solid #0b0c0c;
+	border: 2px solid #6f777b;
 	border-radius: 0;
 	font-size: 19px;
 }

@@ -28,7 +28,7 @@
 
 	<?php $header_image = get_header_image(); ?>
 
-	<div id="header" class="clearfix" <?php if ( ! empty( $header_image ) ) : ?> style="background-image: url('<?php echo esc_url( $header_image ); ?>');" <?php endif; ?>>
+	<header id="header" class="clearfix" <?php if ( ! empty( $header_image ) ) : ?> style="background-image: url('<?php echo esc_url( $header_image ); ?>');" <?php endif; ?>>
 
 		<?php if ( ! empty( $header_image ) ) : ?><div class="header_overlay"><?php endif; ?>
 
@@ -42,7 +42,7 @@
 
 				<div class="inner-wrap">
 
-					<?php if ( has_nav_menu( 'primary' ) ) : ?>
+					<?php // No menu assigned yet: academica_primary_menu_fallback() lists the pages. ?>
 						<button type="button" class="menu-toggle" aria-expanded="false" aria-controls="primary-menu">
 							<svg class="menu-toggle__icon" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M2 4.5h16M2 10h16M2 15.5h16" stroke="currentColor" stroke-width="2" fill="none"/></svg>
 							<span class="menu-toggle__label"><?php esc_html_e( 'Menu', 'academica' ); ?></span>
@@ -56,11 +56,11 @@
 									'container'      => false,
 									'menu_id'        => 'primary-menu',
 									'menu_class'     => 'nav navbar-nav primary-menu',
+									'fallback_cb'    => 'academica_primary_menu_fallback',
 								)
 							);
 							?>
 						</nav><!-- #site-navigation -->
-					<?php endif; ?>
 
 					<div id="search">
 						<?php get_search_form(); ?>
@@ -72,7 +72,7 @@
 
 		<?php if ( ! empty( $header_image ) ) : ?></div><!-- end .header_overlay --><?php endif; ?>
 
-	</div><!-- end #header -->
+	</header><!-- end #header -->
 
 	<div id="wrap">
 		

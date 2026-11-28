@@ -1,6 +1,6 @@
 === Academica ===
 Contributors: WPZOOM
-Requires at least: 6.0
+Requires at least: 6.6
 Tested up to: 7.2
 Version: 2.1.4
 License: GPLv2 or later
@@ -23,7 +23,7 @@ More customization options & features are available in the PRO version. https://
 
 == Copyright ==
 
-Academica WordPress Theme, Copyright 2025 WPZOOM BV
+Academica WordPress Theme, Copyright (C) 2013-2026 WPZOOM BV
 Academica is distributed under the terms of the GNU GPL
 
 This program is free software: you can redistribute it and/or modify
@@ -41,6 +41,16 @@ GNU General Public License for more details.
 Pattern image (assets/images/hero-campus.jpg)
 License: CC0 1.0 Universal, https://creativecommons.org/publicdomain/zero/1.0/
 Source: https://stocksnap.io/photo/harbad-university-1D180509DF
+
+Inter font (assets/fonts/inter)
+Copyright 2020 The Inter Project Authors
+License: SIL Open Font License 1.1, https://openfontlicense.org
+Source: https://github.com/rsms/inter
+
+Atkinson Hyperlegible Next font (assets/fonts/atkinson-hyperlegible-next)
+Copyright 2020-2024 The Atkinson Hyperlegible Next Project Authors
+License: SIL Open Font License 1.1, https://openfontlicense.org
+Source: https://github.com/googlefonts/atkinson-hyperlegible-next
 
 == Changelog ==
 

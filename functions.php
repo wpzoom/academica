@@ -12,6 +12,7 @@ require get_template_directory() . '/inc/social-menu.php';
 require get_template_directory() . '/inc/customizer/color-schemes.php';
 require get_template_directory() . '/inc/customizer/footer.php';
 require get_template_directory() . '/inc/back-to-top.php';
+require get_template_directory() . '/inc/starter-content.php';
 
 /**
  * Theme Setup
@@ -674,76 +675,15 @@ function academica_the_footer_text( $date_fmt = 'Y', $echo = true ) {
 
 
 /**
- * Include the TGM_Plugin_Activation class.
- */
-require_once get_template_directory() . '/inc/class-tgm-plugin-activation.php';
-
-add_action( 'tgmpa_register', 'academica_register_required_plugins' );
-/**
- * Register the required plugins for this theme.
+ * Admin styles: the review notice (all admin screens) and the Widgets screen fonts.
  *
- * The variable passed to tgmpa_register_plugins() should be an array of plugin
- * arrays.
- *
- * This function is hooked into tgmpa_init, which is fired within the
- * TGM_Plugin_Activation class constructor.
+ * @param string $hook Current admin page.
  */
-function academica_register_required_plugins() {
-    /*
-     * Array of plugin arrays. Required keys are name and slug.
-     * If the source is NOT from the .org repo, then source is also required.
-     */
-    $plugins = array(
-
-        // This is an example of how to include a plugin from the WordPress Plugin Repository.
-        array(
-            'name'      => 'Social Icons Widget by WPZOOM',
-            'slug'      => 'social-icons-widget-by-wpzoom',
-            'required'  => false,
-        ),
-
-    );
-
-    /*
-     * Array of configuration settings. Amend each line as needed.
-     *
-     * TGMPA will start providing localized text strings soon. If you already have translations of our standard
-     * strings available, please help us make TGMPA even better by giving us access to these translations or by
-     * sending in a pull-request with .po file(s) with the translations.
-     *
-     * Only uncomment the strings in the config array if you want to customize the strings.
-     */
-    $config = array(
-        'id'           => 'academica',                 // Unique ID for hashing notices for multiple instances of TGMPA.
-        'default_path' => '',                      // Default absolute path to bundled plugins.
-        'menu'         => 'tgmpa-install-plugins', // Menu slug.
-        'has_notices'  => true,                    // Show admin notices or not.
-        'dismissable'  => true,                    // If false, a user cannot dismiss the nag message.
-        'dismiss_msg'  => '',                      // If 'dismissable' is false, this message will be output at top of nag.
-        'is_automatic' => false,                   // Automatically activate plugins after installation or not.
-        'message'      => '',                      // Message to output right before the plugins table.
-
-    );
-
-    tgmpa( $plugins, $config );
-}
-
-
-
-
-/*
- * Fetch Theme Data & Options for About Page
- */
-
-$academica_data = wp_get_theme('academica');
-$academica_version = $academica_data['Version'];
-$academica_options = get_option('academica_options');
-
 if (!function_exists('academica_admin_scripts')) {
     function academica_admin_scripts($hook) {
-        $theme_version = wp_get_theme()->get( 'Version' );
+        $theme_version = wp_get_theme( get_template() )->get( 'Version' );
 
-        if ('appearance_page_academica' === $hook || 'widgets.php' === $hook) {
+        if ('widgets.php' === $hook) {
             wp_enqueue_style('academica-admin', get_template_directory_uri() . '/inc/admin/admin.css', array(), $theme_version);
         }
 
@@ -760,8 +700,13 @@ if (!function_exists('academica_admin_scripts')) {
 add_action('admin_enqueue_scripts', 'academica_admin_scripts');
 
 
+/**
+ * Theme dashboard (Academica menu), recommended plugins and admin notices.
+ */
 if (is_admin()) {
-    require_once('inc/admin/admin.php');
+    require_once get_template_directory() . '/inc/admin-notice.php';
+    require_once get_template_directory() . '/inc/theme-info-page.php';
+    require_once get_template_directory() . '/inc/recommended-plugins.php';
 
     if (current_user_can( 'manage_options' ) ) {
         require_once(get_template_directory() . '/inc/admin/academica-notices.php');

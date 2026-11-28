@@ -11,9 +11,11 @@ get_header(); ?>
 
 	<?php while ( have_posts() ) : the_post(); ?>
 
+	<?php if ( ! is_front_page() ) : // The homepage has no breadcrumb trail. ?>
 	<div class="column column-title">
 		<?php get_template_part( 'breadcrumb' ); ?>
 	</div><!-- end .column-title -->
+	<?php endif; ?>
 
 	<?php if ( 'column-full' != $post_layout && ! academica_is_article_view() ) : ?>
 	<aside class="column column-narrow" role="complementary" aria-label="<?php esc_attr_e( 'Left Sidebar', 'academica' ); ?>">

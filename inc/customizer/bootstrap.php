@@ -5,68 +5,13 @@
 
 require_once get_template_directory() . '/inc/customizer/header.php';
 
-/**
- * Load Customizer files.
- */
-function academica_customizer_init() {
-    require_once get_template_directory() . '/inc/customizer/logo.php';
-}
-add_action( 'after_setup_theme', 'academica_customizer_init' );
+// Site logo, title and tagline (loaded early: it registers theme support on after_setup_theme).
+require_once get_template_directory() . '/inc/customizer/logo.php';
 
 /**
  * Add sections and controls to the customizer.
  */
 function academica_customizer_add_sections_and_options( $wp_customize ) {
-    $wp_customize->add_section( 'academica_logo', array(
-        'title'    => __( 'Logo', 'academica' ),
-        'priority' => 20,
-    ) );
-
-    $wp_customize->add_setting( 'logo', array(
-        'default'           => '',
-        'sanitize_callback' => 'esc_url_raw',
-    ) );
-
-    $wp_customize->add_control( new WP_Customize_Image_Control(
-        $wp_customize,
-        'logo',
-        array(
-            'label'    => __( 'Logo', 'academica' ),
-            'context'  => 'academica_logo',
-            'section'  => 'academica_logo',
-            'settings' => 'logo',
-        )
-    ) );
-
-    $wp_customize->add_setting( 'logo-retina-ready', array(
-        'default'           => 0,
-        'sanitize_callback' => 'absint',
-    ) );
-
-    $wp_customize->add_control( 'logo-retina-ready', array(
-        'type'     => 'checkbox',
-        'label'    => __( 'Retina Ready?', 'academica' ),
-        'section'  => 'academica_logo',
-        'settings' => 'logo-retina-ready',
-    ) );
-
-    $wp_customize->add_setting( 'logo-position', array(
-        'default'           => 0,
-        'sanitize_callback' => 'absint',
-    ) );
-
-    $wp_customize->add_control( 'logo-position', array(
-        'type'     => 'radio',
-        'choices'  => array(
-            __( 'Left', 'academica' ),
-            __( 'Center', 'academica' ),
-            __( 'Right', 'academica' ),
-        ),
-        'label'    => __( 'Logo Position', 'academica' ),
-        'section'  => 'academica_logo',
-        'settings' => 'logo-position',
-    ) );
-
     $wp_customize->add_setting( 'header-background-color', array(
         'default'           => '#1b4f8f',
         'sanitize_callback' => 'sanitize_hex_color',
@@ -367,7 +312,7 @@ function academica_customize_preview_js() {
 		'academica-customize-preview',
 		get_template_directory_uri() . '/js/customize-preview.js',
 		array( 'customize-preview' ),
-		wp_get_theme()->get( 'Version' ),
+		wp_get_theme( get_template() )->get( 'Version' ) . '.' . filemtime( get_template_directory() . '/js/customize-preview.js' ),
 		true
 	);
 }

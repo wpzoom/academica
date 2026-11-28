@@ -586,6 +586,28 @@ img.aligncenter,
 	font-weight: 500;
 }
 
+#logo .site-logo {
+	display: inline-block;
+	vertical-align: middle;
+	max-width: 100%;
+}
+
+#logo .custom-logo-link {
+	display: block;
+}
+
+#logo .custom-logo {
+	display: block;
+	max-width: 100%;
+	height: auto;
+}
+
+#logo.has-logo-and-title #site-title {
+	display: inline-block;
+	vertical-align: middle;
+	margin-left: 16px;
+}
+
 .logo-left { text-align: left; }
 .logo-center { text-align: center; }
 .logo-right { text-align: right; }
@@ -706,7 +728,7 @@ img.aligncenter,
 	transform: rotate(-135deg);
 }
 
-#header .submenu-toggle:focus {
+#header .submenu-toggle:focus-visible {
 	outline: 3px solid #fff;
 	outline-offset: 0;
 }
@@ -796,7 +818,22 @@ img.aligncenter,
 	cursor: pointer;
 }
 
-#header .menu-toggle:focus {
+#header .menu-toggle:hover,
+#header .menu-toggle:focus,
+#header .submenu-toggle:hover,
+#header .submenu-toggle:focus {
+	background: transparent;
+	color: #fff;
+}
+
+#header .menu-toggle:hover .menu-toggle__label,
+#header .menu-toggle[aria-expanded="true"] .menu-toggle__label {
+	text-decoration: underline;
+	text-decoration-thickness: 3px;
+	text-underline-offset: .25em;
+}
+
+#header .menu-toggle:focus-visible {
 	outline: 3px solid #fff;
 	outline-offset: 0;
 }
@@ -939,6 +976,14 @@ img.aligncenter,
 	background: #0b0c0c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m15.5 15.5 5 5'/%3E%3C/svg%3E") 50% 50% / 20px 20px no-repeat;
 	text-indent: -9999px;
 	overflow: hidden;
+	cursor: pointer;
+}
+
+/* Hover and keyboard focus: a different background colour (keyboard focus also
+   gets the white ring around the whole search box, below). */
+#search button:hover,
+#search button:focus-visible {
+	background-color: var(--ask-accent-dark, #133a6b);
 }
 
 /* One focus ring around the whole search box */

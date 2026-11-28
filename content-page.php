@@ -7,8 +7,10 @@
 <div id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
 
 	<?php
- 		the_title( '<h1 class="title-header">', '</h1>' );
- 	?>
+	// On a static front page the content (usually the hero) opens the page, so the
+	// title stays for screen readers only.
+	the_title( '<h1 class="title-header' . ( is_front_page() ? ' screen-reader-text' : '' ) . '">', '</h1>' );
+	?>
 
 	<div class="entry-content clearfix">
 		<?php

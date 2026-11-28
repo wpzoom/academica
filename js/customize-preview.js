@@ -90,6 +90,20 @@
 			}
 		} );
 	} );
+	// Logo width (the logo itself is refreshed by the "academica_site_branding" partial).
+	api( 'academica_logo_width', function ( setting ) {
+		setting.bind( function ( value ) {
+			var style = document.getElementById( 'academica-logo-width-preview' );
+			if ( ! style ) {
+				style = document.createElement( 'style' );
+				style.id = 'academica-logo-width-preview';
+				document.head.appendChild( style );
+			}
+			value = parseInt( value, 10 );
+			style.textContent = value > 0 ? '#logo .custom-logo{width:' + value + 'px;}' : '#logo .custom-logo{width:auto;}';
+		} );
+	} );
+
 	// Back-to-top button.
 	function backToTop() {
 		return document.getElementById( 'academica-back-to-top' );

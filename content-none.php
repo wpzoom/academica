@@ -18,7 +18,7 @@ $academica_is_fresh_site = ( is_home() && ! is_paged() && current_user_can( 'pub
 
 		<p class="no-results__actions">
 			<?php if ( current_user_can( 'manage_options' ) && function_exists( 'academica_school_kit_admin_page' ) ) : ?>
-				<a class="academica-button" href="<?php echo esc_url( admin_url( 'themes.php?page=academica-school-setup' ) ); ?>"><?php esc_html_e( 'Build my school site', 'academica' ); ?></a>
+				<a class="academica-button" href="<?php echo esc_url( function_exists( 'academica_school_kit_setup_url' ) ? academica_school_kit_setup_url() : admin_url( 'admin.php?page=academica-school-setup' ) ); ?>"><?php esc_html_e( 'Build my school site', 'academica' ); ?></a>
 			<?php endif; ?>
 			<a class="academica-button academica-button--ghost" href="<?php echo esc_url( admin_url( 'post-new.php' ) ); ?>"><?php esc_html_e( 'Write your first post', 'academica' ); ?></a>
 		</p>

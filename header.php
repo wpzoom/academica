@@ -34,41 +34,7 @@
 
 			<div class="inner-wrap">
 
-				<div id="logo" class="<?php academica_logo_position(); ?>">
-					<?php if ( ! academica_has_logo() ) : ?> 
-						<?php if ( is_front_page() && is_home() ) : ?>
-						<h1 id="site-title"> 
-						<?php else : ?>
-						<div id="site-title">
-						<?php endif; ?>
-					<?php else: ?>
-					<div class="site-logo">
-					<?php endif; ?>
-
-						<a href="<?php echo esc_url( home_url() ); ?>" title="<?php echo esc_attr( get_bloginfo( 'name', 'display' ) ); ?> - <?php bloginfo( 'description' ); ?>" rel="home">
-
-							<?php
-							if ( ! academica_has_logo() ) :
-								bloginfo( 'name' );
-							else:
-								academica_logo();
-							endif;
-							?>
-
-						</a>
-
-					<?php if ( ! academica_has_logo() ) : ?> 
-						<?php if ( is_front_page() && is_home() ) : ?>
-						</h1> 
-						<?php else : ?>
-						</div>
-						<?php endif; ?>
-					<?php else: ?>
-					</div>
-					<?php endif; ?>
-
-					<p id="site-description"><?php bloginfo( 'description' ); ?></p>
-				</div><!-- end #logo -->
+				<?php academica_site_branding(); ?>
 
 			</div><!-- end .inner-wrap -->
 

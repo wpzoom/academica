@@ -327,9 +327,33 @@
 	line-height: 1.4;
 }
 
+/* ---------- Section rhythm ----------
+   Patterns stacked on a page (e.g. a homepage built from them) get the
+   same space between them, whatever their order. */
+.entry-content > [class*="ask-"]:not(:first-child),
+.is-root-container > [class*="ask-"]:not(:first-child) {
+	margin-top: 60px;
+}
+
+@media screen and (max-width: 640px) {
+	.entry-content > [class*="ask-"]:not(:first-child),
+	.is-root-container > [class*="ask-"]:not(:first-child) {
+		margin-top: 40px;
+	}
+}
+
 /* ---------- Stats ---------- */
 
+/* Four figures in a row, two per row when the content column is narrow
+   (small screens, or pages with both sidebars). */
+.entry-content:has(> .ask-stats),
+.is-root-container:has(> .ask-stats) {
+	container-type: inline-size;
+}
+
 .ask-stats.wp-block-columns {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
 	gap: 30px;
 	padding: 0;
 	border-radius: 0;
@@ -354,6 +378,12 @@
 	font-weight: 700;
 	line-height: 1.1;
 	letter-spacing: 0;
+}
+
+@container (max-width: 640px) {
+	.ask-stats.wp-block-columns {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
 }
 
 .entry-content .ask-stats .ask-stat__label,
@@ -478,8 +508,7 @@
 		min-height: 240px;
 	}
 
-	.ask-quicklinks.wp-block-columns,
-	.ask-stats.wp-block-columns {
+	.ask-quicklinks.wp-block-columns {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 30px;

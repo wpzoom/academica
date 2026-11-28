@@ -12,8 +12,8 @@
 
 $academica_links = array(
 	array( __( 'Admissions', 'academica' ), '/admissions/', __( 'How to apply, key dates and visiting the school.', 'academica' ) ),
-	array( __( 'Calendar', 'academica' ), '/events/', __( 'Term dates, open days, concerts and fixtures.', 'academica' ) ),
-	array( __( 'People', 'academica' ), '/people/', __( 'Find a person or department and get in touch.', 'academica' ) ),
+	array( __( 'About us', 'academica' ), '/about/', __( 'Our values, our staff and what makes the school special.', 'academica' ) ),
+	array( __( 'News', 'academica' ), '/news/', __( 'The latest stories, achievements and announcements.', 'academica' ) ),
 	array( __( 'Contact', 'academica' ), '/contact/', __( 'Office hours, phone numbers and how to find us.', 'academica' ) ),
 );
 ?>

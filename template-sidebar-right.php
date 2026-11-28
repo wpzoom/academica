@@ -11,9 +11,11 @@ get_header(); ?>
 
 	<?php while ( have_posts() ) : the_post(); ?>
 
+	<?php if ( ! is_front_page() ) : // The homepage has no breadcrumb trail. ?>
 	<div class="column column-title">
 		<?php get_template_part( 'breadcrumb' ); ?>
- 	</div><!-- end .column-title -->
+	</div><!-- end .column-title -->
+	<?php endif; ?>
 
 	<div class="column column-double column-content single">
 

@@ -51,7 +51,7 @@ class academica_Notice_Review extends academica_Notices {
 			<div class="academica-message-content">
 
 				<div class="academica-message-image">
-					<a href="<?php echo esc_url( admin_url( 'themes.php?page=academica-doc' ) ); ?>"><img class="academica-screenshot" src="<?php echo esc_url( get_template_directory_uri() ); ?>/screenshot.png" alt="<?php esc_attr_e( 'academica', 'academica' ); ?>" /></a>
+					<a href="<?php echo esc_url( admin_url( 'admin.php?page=academica' ) ); ?>"><img class="academica-screenshot" src="<?php echo esc_url( get_template_directory_uri() ); ?>/screenshot.png" alt="<?php esc_attr_e( 'academica', 'academica' ); ?>" /></a>
 				</div><!-- ws fix
 				--><div class="academica-message-text">
 
@@ -64,7 +64,7 @@ class academica_Notice_Review extends academica_Notices {
 								'academica'
 							),
 							'<strong>' . esc_html( $current_user->display_name ) . '</strong>',
-							'<a href="' . esc_url( admin_url( 'themes.php?page=academica' ) ) . '"><strong>' . esc_html( $theme_data->Name ) . ' Theme</strong></a>',
+							'<a href="' . esc_url( admin_url( 'admin.php?page=academica' ) ) . '"><strong>' . esc_html( $theme_data->Name ) . ' Theme</strong></a>',
 							'<br>',
 							esc_html( $theme_data->Name )
 						);

@@ -13,12 +13,23 @@ $academica_is_fresh_site = ( is_home() && ! is_paged() && current_user_can( 'pub
 	<?php if ( $academica_is_fresh_site ) : ?>
 
 		<p class="no-results__eyebrow"><?php esc_html_e( 'Welcome to Academica', 'academica' ); ?></p>
-		<h1 class="no-results__title"><?php esc_html_e( 'Your school website starts here', 'academica' ); ?></h1>
-		<p class="no-results__text"><?php esc_html_e( 'There is nothing published yet. Build a ready-made school site with a home page, events calendar and staff directory in one click, or start by writing your first post.', 'academica' ); ?></p>
+		<?php $academica_has_kit = current_user_can( 'manage_options' ) && function_exists( 'academica_school_kit_admin_page' ); ?>
+		<h1 class="no-results__title"><?php esc_html_e( 'Your website starts here', 'academica' ); ?></h1>
+		<p class="no-results__text">
+			<?php
+			if ( $academica_has_kit ) {
+				esc_html_e( 'There is nothing published yet. Build a ready-made site for your school, college or organisation in one click, with a home page, events calendar and people directory, or start by writing your first post.', 'academica' );
+			} else {
+				esc_html_e( 'There is nothing published yet. Import the demo content to start from a ready-made site for your school, college or organisation, or start by writing your first post.', 'academica' );
+			}
+			?>
+		</p>
 
 		<p class="no-results__actions">
-			<?php if ( current_user_can( 'manage_options' ) && function_exists( 'academica_school_kit_admin_page' ) ) : ?>
-				<a class="academica-button" href="<?php echo esc_url( function_exists( 'academica_school_kit_setup_url' ) ? academica_school_kit_setup_url() : admin_url( 'admin.php?page=academica-school-setup' ) ); ?>"><?php esc_html_e( 'Build my school site', 'academica' ); ?></a>
+			<?php if ( $academica_has_kit ) : ?>
+				<a class="academica-button" href="<?php echo esc_url( function_exists( 'academica_school_kit_setup_url' ) ? academica_school_kit_setup_url() : admin_url( 'admin.php?page=academica-setup' ) ); ?>"><?php esc_html_e( 'Build my site', 'academica' ); ?></a>
+			<?php elseif ( current_user_can( 'edit_theme_options' ) ) : ?>
+				<a class="academica-button" href="<?php echo esc_url( admin_url( 'admin.php?page=academica-demo' ) ); ?>"><?php esc_html_e( 'Import demo content', 'academica' ); ?></a>
 			<?php endif; ?>
 			<a class="academica-button academica-button--ghost" href="<?php echo esc_url( admin_url( 'post-new.php' ) ); ?>"><?php esc_html_e( 'Write your first post', 'academica' ); ?></a>
 		</p>

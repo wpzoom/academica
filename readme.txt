@@ -2,14 +2,14 @@
 Contributors: WPZOOM
 Requires at least: 6.6
 Tested up to: 7.2
-Version: 2.1.4
+Version: 3.0.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
-Tags: two-columns, three-columns, custom-header, custom-menu, translation-ready, right-sidebar, custom-background, custom-colors, editor-style, featured-images, footer-widgets, full-width-template, sticky-post, threaded-comments, blog, rtl-language-support
+Tags: education, blog, news, two-columns, three-columns, left-sidebar, right-sidebar, accessibility-ready, block-patterns, wide-blocks, custom-logo, custom-header, custom-menu, custom-background, custom-colors, editor-style, featured-images, footer-widgets, full-width-template, sticky-post, threaded-comments, translation-ready, rtl-language-support
 
 == Description ==
 
-Description: Academica is a lightweight and privacy-friendly WordPress theme designed for schools, universities, and educational institutions. With a clean three-column layout and modern design, it’s perfect for presenting academic programs, events, and news. The theme is fully customizable, GDPR-compliant, and optimized for fast performance. It uses system fonts only (no Google Fonts) for better privacy and speed. Looking for more features? Upgrade to Academica PRO 3.0 to unlock advanced customization options, Elementor integration, additional layouts, and premium support - ideal for creating a professional education website.
+Academica is a lightweight, accessible and privacy-friendly WordPress theme designed for schools, universities, and educational institutions. With a clean three-column layout and modern design, it’s perfect for presenting academic programs, events, and news. The theme is fully customizable, GDPR-compliant, and optimized for fast performance. It loads no fonts from Google or other outside services: choose system fonts or the bundled Inter and Atkinson Hyperlegible Next fonts. Looking for more features? Upgrade to Academica PRO 3.0 to unlock advanced customization options, Elementor integration, additional layouts, and premium support - ideal for creating a professional education website.
 
 More customization options & features are available in the PRO version. https://www.wpzoom.com/themes/academica-pro-3/
 
@@ -53,6 +53,24 @@ License: SIL Open Font License 1.1, https://openfontlicense.org
 Source: https://github.com/googlefonts/atkinson-hyperlegible-next
 
 == Changelog ==
+
+= 3.0.0 =
+* New: Accessible design inspired by the GOV.UK Design System: clear focus outlines, larger buttons, form fields and tap targets
+* New: theme.json with colour palette, fluid font sizes and spacing presets
+* New: Bundled Inter and Atkinson Hyperlegible Next fonts (no outside font requests)
+* New: Wide and full-width block alignment
+* New: Custom logo with SVG support and a logo width slider
+* New: Blog styles: Modern (default for new sites), Classic and Compact list
+* New: Modern single posts with a large featured image and optional sidebars
+* New: Numbered pagination
+* New: Four footer widget columns, with default widgets on new sites
+* New: Post Layout setting in the block editor sidebar
+* Improved: Comments, breadcrumbs, search results, archive headings, 404 page and post navigation
+* Improved: Footer credit and copyright text
+* Improved: The footer stays at the bottom of short pages
+* Improved: Fixes from the accessibility-ready review
+* Fixed: Empty searches can no longer be submitted
+* Fixed: Editor styles now match the front end
 
 = 2.1.4 =
 * Minor fix

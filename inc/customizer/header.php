@@ -166,3 +166,46 @@ function academica_header_style() {
 	// inc/customizer/bootstrap.php and the "academica-hide-header-text" body class.
 }
 endif; // academica_header_style
+/**
+ * Whether the header shows the search form (Customize > Header).
+ *
+ * @return bool
+ */
+function academica_show_header_search() {
+	return (bool) get_theme_mod( 'academica_header_search', true );
+}
+
+/**
+ * Customizer: Header section with the search form option (live preview).
+ *
+ * @param WP_Customize_Manager $wp_customize Customizer manager.
+ */
+function academica_header_customize_register( $wp_customize ) {
+	$wp_customize->add_section(
+		'academica_header',
+		array(
+			'title'    => __( 'Header', 'academica' ),
+			'priority' => 115,
+		)
+	);
+
+	$wp_customize->add_setting(
+		'academica_header_search',
+		array(
+			'default'           => true,
+			'sanitize_callback' => 'rest_sanitize_boolean',
+			'transport'         => 'postMessage',
+		)
+	);
+
+	$wp_customize->add_control(
+		'academica_header_search',
+		array(
+			'type'        => 'checkbox',
+			'label'       => __( 'Show the search form', 'academica' ),
+			'description' => __( 'The search box on the right of the main menu.', 'academica' ),
+			'section'     => 'academica_header',
+		)
+	);
+}
+add_action( 'customize_register', 'academica_header_customize_register' );

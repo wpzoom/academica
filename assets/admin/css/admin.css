@@ -7,7 +7,7 @@
 
 .theme-info-wrap .many-more {
     font-size: 20px;
-    color: #121738;
+    color: var(--academica-accent);
     font-weight: 600;
     margin: 30px 0;
     display: block;
@@ -23,7 +23,7 @@
 
 .theme-info-wrap img {
     max-width: 100%;
-    box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.1);
+    box-shadow: none;
     border: 1px solid #eee;
 }
 
@@ -32,9 +32,9 @@
     border: 1px solid #e2e9ec;
     background: #f7fafa;
     padding: 30px;
-    border-radius: 3px;
+    border-radius: 0;
     margin: 30px 0 30px 0 !important;
-    box-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+    box-shadow: none;
 }
 
 .theme-info-wrap h1 {
@@ -97,8 +97,8 @@
     position: relative;
     padding: 20px 30px;
     border: 1px solid #a2adb6;
-    border-radius: 4px;
-    box-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+    border-radius: 0;
+    box-shadow: none;
     -js-display: flex;
     display: flex;
     flex-direction: column;
@@ -107,7 +107,7 @@
 }
 
 .wpz-grid-wrap > .section:hover {
-    box-shadow: 1px 3px 5px rgba(0, 0, 0, 0.17);
+    box-shadow: none;
 }
 
 .wpz-grid-wrap > .section svg {
@@ -168,7 +168,7 @@
 }
 
 .theme-comparison .table-new-promo {
-    background: #121738;
+    background: var(--academica-accent);
     color: #fff;
     font-style: normal;
     font-size: 12px;
@@ -287,7 +287,7 @@
 
 .wp-core-ui .wpz-onboard_wrapper input[type="text"]:hover,
 .wp-core-ui .wpz-onboard_wrapper textarea:hover {
-    border-color: #121738;
+    border-color: var(--academica-accent);
     box-shadow: none;
 }
 
@@ -302,7 +302,7 @@
     align-items: center;
     font-weight: 600;
     color: #fff;
-    background-color: #121738;
+    background-color: var(--academica-accent);
     padding: 3px 13px;
     border: none;
     transition: all 0.3s ease;
@@ -312,12 +312,12 @@
 
 .wp-core-ui .wpz-onboard_wrapper .button:hover, .wp-core-ui .wpz-onboard_wrapper .button:active {
     color: #fff;
-    background-color: #1b4f8f;
+    background-color: var(--academica-accent-dark);
 }
 
 .wp-core-ui .wpz-onboard_wrapper .button.button-secondary {
-    color: #121738;
-    border: 1px solid #121738;
+    color: var(--academica-accent);
+    border: 1px solid var(--academica-accent);
     background-color: transparent;
 }
 
@@ -361,8 +361,8 @@
 .wpz-onboard_wrapper .wpz-onboard_footer {
     background-color: #fff;
     border: 1px solid #ddd;
-    border-radius: 3px;
-    box-shadow: 0 3px 2px -2px rgba(36, 38, 40, 0.08);
+    border-radius: 0;
+    box-shadow: none;
 }
 
 .wpz-onboard_wrapper .wpz-onboard_header {
@@ -385,7 +385,7 @@
 
 .wpz-onboard_wrapper .wpz-onboard_header .wpz-onboard_title-wrapper .wpz-onboard_title span {
     background: #eee;
-    border-radius: 20px;
+    border-radius: 0;
     font-size: 14px;
     text-transform: uppercase;
     font-weight: 500;
@@ -443,7 +443,7 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background-color: #121738;
+    background-color: var(--academica-accent);
     height: 6px;
     border-top-left-radius: 2px;
     border-top-right-radius: 2px;
@@ -470,7 +470,7 @@
 }
 
 .wpz-onboard_wrapper .wpz-onboard_header .wpz-onboard_tabs li a:hover {
-    color: #121738;
+    color: var(--academica-accent);
 }
 
 .wpz-onboard_wrapper .wpz-onboard_header .wpz-onboard_tabs li a svg {
@@ -697,7 +697,7 @@
     font-size: 13px;
     font-weight: 600;
     text-decoration: none;
-    color: #121738;
+    color: var(--academica-accent);
 }
 .wpz-onboard_wrapper .wpz-onboard_content-wrapper .wpz-onboard_content .wpz-onboard_content-main .wpz-onboard_content-main-steps .wpz-onboard_content-main-step.step-choose-design form ul li figure figcaption p a:hover, .wpz-onboard_wrapper .wpz-onboard_content-wrapper .wpz-onboard_content .wpz-onboard_content-main .wpz-onboard_content-main-steps .wpz-onboard_content-main-step.step-choose-design form ul li figure figcaption p a:active {
     color: rgb(87.3947368421, 92.25, 97.1052631579);
@@ -714,7 +714,7 @@
     opacity: 1;
 }
 .wpz-onboard_wrapper .wpz-onboard_content-wrapper .wpz-onboard_content .wpz-onboard_content-main .wpz-onboard_content-main-steps .wpz-onboard_content-main-step.step-choose-design form ul li.selected-template .preview-thumbnail .button-select-template, .wpz-onboard_wrapper .wpz-onboard_content-wrapper .wpz-onboard_content .wpz-onboard_content-main .wpz-onboard_content-main-steps .wpz-onboard_content-main-step.step-choose-design form ul li.preparing-view-template .preview-thumbnail .button-select-template {
-    color: #121738;
+    color: var(--academica-accent);
     background-color: #ffffff;
     opacity: 1;
     cursor: initial;
@@ -739,7 +739,7 @@
 }
 
 .wpz-onboard_wrapper .wpz-onboard_content-wrapper .wpz-onboard_content .wpz-onboard_content-side .wpz-onboard_content-side-section.discover-premium .button {
-    background-color: #1b4f8f;
+    background-color: var(--academica-accent);
     color: #fff;
     font-size: 16px;
     font-weight: 500;
@@ -749,7 +749,7 @@
 }
 
 .wpz-onboard_wrapper .wpz-onboard_content-wrapper .wpz-onboard_content .wpz-onboard_content-side .wpz-onboard_content-side-section.discover-premium .button:hover {
-    background-color: #121738;
+    background-color: var(--academica-accent-dark);
     color: #fff;
 }
 
@@ -808,7 +808,7 @@
 }
 
 .wpz-onboard_wrapper .wpz-onboard_content-wrapper .wpz-onboard_content-overlay .go-back-link:hover, .wpz-onboard_wrapper .wpz-onboard_content-wrapper .wpz-onboard_content-overlay .go-back-link:active {
-    color: #121738;
+    color: var(--academica-accent);
 }
 
 .wpz-onboard_wrapper .wpz-onboard_content-wrapper .wpz-onboard_content-overlay .wpz-onboard_content-overlay-design-pages-title {
@@ -1094,9 +1094,9 @@
 
 .wp-core-ui .wpz-onboard_wrapper .button.button-secondary-gray:hover,
 .wp-core-ui .wpz-onboard_wrapper .button.button-secondary-gray:focus {
-    color: #121738;
+    color: var(--academica-accent);
     background: transparent;
-    border-color: #121738;
+    border-color: var(--academica-accent);
 }
 
 /* Dashboard: one-click install button inside a Quick Start card. */
@@ -1108,4 +1108,96 @@
     display: block;
     margin: 8px 0 0;
     color: #b32d2e;
+}
+
+/* Academica PRO: screenshot in the sidebar box, and room above the main button */
+.discover-premium__shot {
+	display: block;
+	margin: 4px 0 16px;
+	border: 1px solid #dcdcde;
+	border-radius: 0;
+	overflow: hidden;
+	line-height: 0;
+}
+
+.discover-premium__shot img {
+	display: block;
+	width: 100%;
+	height: auto;
+	transition: transform .2s ease;
+}
+
+.discover-premium__shot:hover img {
+	transform: scale(1.02);
+}
+
+.discover-premium__shot:focus-visible {
+	outline: 2px dotted #1d2327;
+	outline-offset: 3px;
+}
+
+.theme-info-wrap .get-pro-button {
+	margin-top: 32px;
+}
+
+/* =Colours from the user's admin colour scheme, green line icons (same as Companion's Setup page)
+-------------------------------------------------------------- */
+.wpz-onboard_wrapper,
+.wpz-welcome-notice {
+    --academica-accent: var(--wp-admin-theme-color, #1b4f8f);
+    --academica-accent-dark: var(--wp-admin-theme-color-darker-10, #143d6e);
+    --academica-icon: #0b7a6f;
+    --academica-icon-bg: #e3f4f1;
+}
+
+.wpz-onboard_wrapper .wpz-onboard_header .wpz-onboard_title svg path,
+.wpz-onboard_wrapper .wpz-onboard_content-side-section-title svg path {
+    fill: var(--academica-icon);
+}
+
+.wpz-onboard_wrapper .wpz-grid-wrap h4 svg,
+.wpz-onboard_wrapper .wpz-onboard_content-side-section-title svg,
+.wpz-onboard_wrapper .wpz-onboard_content-main-title svg {
+    box-sizing: content-box;
+    padding: 7px;
+    background: var(--academica-icon-bg);
+}
+
+.wpz-onboard_wrapper .wpz-grid-wrap h4 svg [stroke="#000"],
+.wpz-onboard_wrapper .wpz-onboard_content-main-title svg [stroke="#000"] {
+    stroke: var(--academica-icon);
+}
+
+.wpz-onboard_wrapper .wpz-grid-wrap h4 svg [fill="#000"],
+.wpz-onboard_wrapper .wpz-grid-wrap h4 svg [fill="#222"],
+.wpz-onboard_wrapper .wpz-onboard_content-main-title svg [fill="#000"] {
+    fill: var(--academica-icon);
+}
+
+.wpz-onboard_wrapper .wpz-grid-wrap > .section:hover {
+    border-color: #c3c4c7;
+}
+
+.wpz-onboard_wrapper a:focus-visible,
+.wpz-onboard_wrapper .button:focus-visible {
+    outline: 2px dotted #1d2327;
+    outline-offset: 3px;
+    box-shadow: none;
+}
+
+
+/* Quick Start: "Build your site in one click" stands out with a border in the accent colour */
+.wpz-onboard_wrapper .theme-info-wrap.academica-companion-offer {
+    border: 2px solid var(--academica-accent);
+}
+
+/* Import Demo: Inspiro Starter Sites removes the admin's left padding outside its own page; keep it here like on the other Academica pages */
+body.wp-admin.academica_page_academica-demo #wpcontent {
+    padding-left: 20px;
+}
+
+@media screen and (max-width: 782px) {
+    body.wp-admin.academica_page_academica-demo #wpcontent {
+        padding-left: 10px;
+    }
 }

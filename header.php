@@ -62,9 +62,11 @@
 							?>
 						</nav><!-- #site-navigation -->
 
-					<div id="search">
+					<?php if ( academica_show_header_search() || is_customize_preview() ) : // In the Customizer it stays in the page, hidden, so the option previews live. ?>
+					<div id="search"<?php echo academica_show_header_search() ? '' : ' hidden'; ?>>
 						<?php get_search_form(); ?>
 					</div><!-- end #search -->
+					<?php endif; ?>
 
 				</div><!-- end .inner-wrap -->
 

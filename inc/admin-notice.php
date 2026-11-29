@@ -34,7 +34,7 @@ if ( ! function_exists( 'academica_welcome_notice_styles' ) ) {
 	 */
 	function academica_welcome_notice_styles() {
 		if ( academica_should_display_welcome_notice() ) {
-			wp_enqueue_style( 'academica-welcome-notice', get_template_directory_uri() . '/assets/admin/css/welcome-notice.css', array(), wp_get_theme( get_template() )->get( 'Version' ) );
+			wp_enqueue_style( 'academica-welcome-notice', get_template_directory_uri() . '/assets/admin/css/welcome-notice.css', array(), academica_asset_version( 'assets/admin/css/welcome-notice.css' ) );
 		}
 	}
 }
@@ -108,7 +108,7 @@ if ( ! function_exists( 'academica_welcome_notice' ) ) {
 				<?php
 				printf(
 					/* translators: %1$s: Academica theme, %2$s: anchor tag open, %3$s: anchor tag close */
-					esc_html__( 'Thank you for installing the %1$s theme! To get started, visit the %2$stheme dashboard%3$s, or import the demo to set up a complete school website in a few clicks.', 'academica' ),
+					esc_html__( 'Thank you for installing the %1$s theme! To get started, visit the %2$stheme dashboard%3$s, or import the demo to set up a complete website for your school, college or organisation in a few clicks.', 'academica' ),
 					'Academica',
 					'<a href="' . esc_url( $dashboard_url ) . '">',
 					'</a>'

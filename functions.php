@@ -201,8 +201,8 @@ function academica_footer_contact_block() {
 	};
 	return '<!-- wp:heading -->' . "\n" . '<h2 class="wp-block-heading">' . esc_html__( 'Contact us', 'academica' ) . '</h2>' . "\n" . '<!-- /wp:heading -->' . "\n\n"
 		. $p( __( '1 College Road, Northfield, NF1 2AB', 'academica' ) ) . "\n\n"
-		. $p( __( 'Phone: 01234 567 890', 'academica' ) ) . "\n\n"
-		. $p( __( 'Email: info@example.org', 'academica' ) );
+		. '<!-- wp:paragraph -->' . "\n" . '<p>' . esc_html__( 'Phone:', 'academica' ) . ' <a href="tel:01234567890">01234 567 890</a></p>' . "\n" . '<!-- /wp:paragraph -->' . "\n\n"
+		. '<!-- wp:paragraph -->' . "\n" . '<p>' . esc_html__( 'Email:', 'academica' ) . ' <a href="mailto:info@example.org">info@example.org</a></p>' . "\n" . '<!-- /wp:paragraph -->';
 }
 
 /**
@@ -218,6 +218,47 @@ function academica_footer_hours_block() {
 		. $p( __( 'Monday to Friday', 'academica' ) ) . "\n\n"
 		. $p( __( '8:30 am to 6:00 pm', 'academica' ) );
 }
+
+/**
+ * Menu links to a section of a page (for example /about/#mission) are not the
+ * current page: WordPress ignores the #fragment when it marks menu items as current.
+ *
+ * @param string $url Menu item URL.
+ * @return bool
+ */
+function academica_is_section_link( $url ) {
+	return false !== strpos( (string) $url, '#' ) && '#' !== substr( (string) $url, -1 );
+}
+
+/**
+ * Removes the "current" classes from section links.
+ *
+ * @param string[] $classes Menu item classes.
+ * @param WP_Post  $item    Menu item.
+ * @return string[]
+ */
+function academica_section_link_classes( $classes, $item ) {
+	if ( academica_is_section_link( $item->url ) ) {
+		$classes = array_diff( $classes, array( 'current-menu-item', 'current_page_item' ) );
+	}
+	return $classes;
+}
+add_filter( 'nav_menu_css_class', 'academica_section_link_classes', 10, 2 );
+
+/**
+ * Removes aria-current from section links, so screen readers announce only the real current page.
+ *
+ * @param array   $atts Link attributes.
+ * @param WP_Post $item Menu item.
+ * @return array
+ */
+function academica_section_link_atts( $atts, $item ) {
+	if ( academica_is_section_link( $item->url ) ) {
+		unset( $atts['aria-current'] );
+	}
+	return $atts;
+}
+add_filter( 'nav_menu_link_attributes', 'academica_section_link_atts', 10, 2 );
 
 /**
  * Copyright bar menu when no Footer Menu is assigned: up to five top-level pages.
@@ -732,7 +773,18 @@ add_filter( 'excerpt_length', 'academica_compact_excerpt_length', 20 );
  * @return bool
  */
 function academica_article_has_sidebars() {
-	return academica_is_article_view() && (bool) get_theme_mod( 'academica_article_sidebars', false );
+	if ( ! academica_is_article_view() ) {
+		return false;
+	}
+	// A layout chosen for this post wins over the Customizer setting.
+	$layout = get_post_meta( get_queried_object_id(), '_academica_post_layout', true );
+	if ( 'column-full' === $layout ) {
+		return false;
+	}
+	if ( in_array( $layout, array( 'sidebars', 'column-right' ), true ) ) {
+		return true;
+	}
+	return (bool) get_theme_mod( 'academica_article_sidebars', false );
 }
 
 /**
@@ -955,60 +1007,148 @@ function academica_tag_cloud_args( $args ) {
 add_filter( 'widget_tag_cloud_args', 'academica_tag_cloud_args' );
 
 /**
- * Adds the post layout meta box
+ * Post layout choices, stored in the `_academica_post_layout` post meta.
+ *
+ * @return array Value => label.
+ */
+function academica_post_layout_choices() {
+	return array(
+		''             => __( 'Default', 'academica' ),
+		'sidebars'     => __( 'Both sidebars', 'academica' ),
+		'column-right' => __( 'Left sidebar only', 'academica' ),
+		'column-full'  => __( 'No sidebars', 'academica' ),
+	);
+}
+
+/**
+ * Sanitizes a post layout value.
+ *
+ * @param string $value Layout value.
+ * @return string
+ */
+function academica_sanitize_post_layout( $value ) {
+	return array_key_exists( (string) $value, academica_post_layout_choices() ) ? (string) $value : '';
+}
+
+/**
+ * Registers the post layout meta so the block editor can read and save it.
+ */
+function academica_register_post_layout_meta() {
+	register_post_meta(
+		'post',
+		'_academica_post_layout',
+		array(
+			'type'              => 'string',
+			'single'            => true,
+			'default'           => '',
+			'show_in_rest'      => true,
+			'sanitize_callback' => 'academica_sanitize_post_layout',
+			'auth_callback'     => function ( $allowed, $meta_key, $post_id ) {
+				return current_user_can( 'edit_post', $post_id );
+			},
+		)
+	);
+}
+add_action( 'init', 'academica_register_post_layout_meta' );
+
+/**
+ * Describes what "Default" means right now, from the Customizer settings.
+ *
+ * @return string
+ */
+function academica_post_layout_default_text() {
+	if ( 'modern' === academica_blog_style() && ! get_theme_mod( 'academica_article_sidebars', false ) ) {
+		return __( 'Default follows Customize > Blog Options. Right now posts show no sidebars.', 'academica' );
+	}
+	return __( 'Default follows Customize > Blog Options. Right now posts show the sidebars that have widgets.', 'academica' );
+}
+
+/**
+ * Adds the Post Layout panel to the block editor sidebar.
+ */
+function academica_post_layout_editor_panel() {
+	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+	if ( ! $screen || 'post' !== $screen->post_type ) {
+		return;
+	}
+	$choices = array();
+	foreach ( academica_post_layout_choices() as $value => $label ) {
+		$choices[] = array( 'value' => $value, 'label' => $label );
+	}
+	wp_enqueue_script(
+		'academica-post-layout',
+		get_template_directory_uri() . '/js/editor-post-layout.js',
+		array( 'wp-plugins', 'wp-editor', 'wp-components', 'wp-data', 'wp-element', 'wp-i18n' ),
+		academica_asset_version( 'js/editor-post-layout.js' ),
+		true
+	);
+	wp_add_inline_script(
+		'academica-post-layout',
+		'window.academicaPostLayout = ' . wp_json_encode(
+			array(
+				'title'   => __( 'Post Layout', 'academica' ),
+				'choices' => $choices,
+				'help'    => academica_post_layout_default_text(),
+			)
+		) . ';',
+		'before'
+	);
+}
+add_action( 'enqueue_block_editor_assets', 'academica_post_layout_editor_panel' );
+
+/**
+ * Adds the Post Layout box to the Classic Editor only; the block editor uses the sidebar panel.
  */
 function academica_add_meta_box() {
-	add_meta_box( 'academica_post_layout', __( 'Post Layout', 'academica' ), 'academica_meta_box_post_layout', 'post', 'side', 'low' );
+	add_meta_box(
+		'academica_post_layout',
+		__( 'Post Layout', 'academica' ),
+		'academica_meta_box_post_layout',
+		'post',
+		'side',
+		'low',
+		array( '__back_compat_meta_box' => true )
+	);
 }
 add_action( 'add_meta_boxes', 'academica_add_meta_box' );
 
 /**
- * Displays the post layout dropdown field
+ * Displays the post layout choices in the Classic Editor.
+ *
+ * @param WP_Post $post Current post.
  */
-function academica_meta_box_post_layout() {
-	global $post;
-
+function academica_meta_box_post_layout( $post ) {
 	$selected = get_post_meta( $post->ID, '_academica_post_layout', true );
-	wp_nonce_field( 'academica_post_layout', 'academica_post_layout_nonce' ); ?>
-
-<p>
-	<label for="academica_post_layout"><?php _e( 'Choose layout for this post:', 'academica' ); ?>
-	</label><br /> <select name="academica_post_layout"
-		id="academica_post_layout">
-		<option value="">
-			<?php _e( 'Default', 'academica' ); ?>
-		</option>
-		<option value="column-right"
-		<?php selected( $selected, 'column-right' ); ?>>
-			<?php _e( 'Only Left Sidebar', 'academica' ); ?>
-		</option>
-		<option value="column-full"
-		<?php selected( $selected, 'column-full' ); ?>>
-			<?php _e( 'Full Width (no sidebars)', 'academica' ); ?>
-		</option>
-	</select>
-</p>
-<?php
+	wp_nonce_field( 'academica_post_layout', 'academica_post_layout_nonce' );
+	?>
+	<fieldset>
+		<legend class="screen-reader-text"><?php esc_html_e( 'Post Layout', 'academica' ); ?></legend>
+		<?php foreach ( academica_post_layout_choices() as $value => $label ) : ?>
+			<p><label><input type="radio" name="academica_post_layout" value="<?php echo esc_attr( $value ); ?>" <?php checked( $selected, $value ); ?> /> <?php echo esc_html( $label ); ?></label></p>
+		<?php endforeach; ?>
+		<p class="description"><?php echo esc_html( academica_post_layout_default_text() ); ?></p>
+	</fieldset>
+	<?php
 }
 
 /**
- * Updates or deletes post meta with the post layout selection
+ * Saves the post layout from the Classic Editor.
  *
- * @param int $post_id
- * @return int
+ * @param int $post_id Post ID.
  */
-function academica_save_post( $post_id ){
-	if ( ( ! defined( 'DOING_AUTOSAVE' ) || ! DOING_AUTOSAVE )
-		&& current_user_can( 'edit_post', $post_id )
-		&& isset( $_POST['academica_post_layout'] )
-		&& check_admin_referer( 'academica_post_layout', 'academica_post_layout_nonce' ) ) {
-
-		if ( in_array( $_POST['academica_post_layout'], array( 'column-right', 'column-full' ) ) )
-			update_post_meta( $post_id, '_academica_post_layout', $_POST['academica_post_layout'] );
-		else
-			delete_post_meta( $post_id, '_academica_post_layout' );
+function academica_save_post( $post_id ) {
+	if ( ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE )
+		|| ! isset( $_POST['academica_post_layout'], $_POST['academica_post_layout_nonce'] )
+		|| ! wp_verify_nonce( sanitize_key( $_POST['academica_post_layout_nonce'] ), 'academica_post_layout' )
+		|| ! current_user_can( 'edit_post', $post_id ) ) {
+		return;
 	}
-	return $post_id;
+	$layout = academica_sanitize_post_layout( sanitize_key( wp_unslash( $_POST['academica_post_layout'] ) ) );
+	if ( $layout ) {
+		update_post_meta( $post_id, '_academica_post_layout', $layout );
+	} else {
+		delete_post_meta( $post_id, '_academica_post_layout' );
+	}
 }
 add_action( 'save_post', 'academica_save_post' );
 

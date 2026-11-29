@@ -136,4 +136,14 @@
 			}
 		} );
 	} );
+
+	// Header > Show the search form.
+	api( 'academica_header_search', function ( value ) {
+		value.bind( function ( show ) {
+			var search = document.getElementById( 'search' );
+			if ( search ) {
+				search.hidden = ! show;
+			}
+		} );
+	} );
 } )( wp.customize );

@@ -35,7 +35,10 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p><?php esc_html_e( 'For admissions questions, call and choose option 1, or email admissions@example.org.', 'academica' ); ?></p>
+<p><?php
+	/* translators: %s: admissions email address, linked. */
+	printf( esc_html__( 'For admissions questions, call and choose option 1, or email %s.', 'academica' ), '<a href="mailto:admissions@example.org">admissions@example.org</a>' );
+	?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns -->

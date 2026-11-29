@@ -89,7 +89,6 @@ function academica_sort_admin_submenu() {
 	$order = array(
 		'academica'              => 0,
 		'academica-demo'         => 1,
-		'academica-school-setup' => 2, // Academica Companion.
 		'academica-plugins'      => 3,
 		'customize.php'          => 4,
 	);
@@ -179,6 +178,70 @@ function academica_install_starter_sites() {
 	wp_send_json_success( array( 'redirect' => admin_url( 'admin.php?page=academica-demo' ) ) );
 }
 add_action( 'wp_ajax_academica_install_starter_sites', 'academica_install_starter_sites' );
+
+/**
+ * Whether Academica Companion can be offered: installed already, or listed on WordPress.org
+ * (checked once every 12 hours).
+ *
+ * @return bool
+ */
+function academica_companion_available() {
+	if ( function_exists( 'academica_get_plugin_file' ) && academica_get_plugin_file( 'academica-companion' ) ) {
+		return true;
+	}
+	$listed = get_transient( 'academica_companion_on_wporg' );
+	if ( false === $listed ) {
+		require_once ABSPATH . 'wp-admin/includes/plugin-install.php';
+		$api    = plugins_api( 'plugin_information', array( 'slug' => 'academica-companion', 'fields' => array( 'sections' => false ) ) );
+		$listed = is_wp_error( $api ) ? 'no' : 'yes';
+		set_transient( 'academica_companion_on_wporg', $listed, 12 * HOUR_IN_SECONDS );
+	}
+	return 'yes' === $listed;
+}
+
+/**
+ * Install and activate Academica Companion from WordPress.org (Quick Start button).
+ */
+function academica_install_companion() {
+	check_ajax_referer( 'academica-install-companion', 'security' );
+
+	$result = academica_install_and_activate_plugin( 'academica-companion' );
+
+	if ( is_wp_error( $result ) ) {
+		wp_send_json_error( array( 'message' => wp_strip_all_tags( $result->get_error_message() ) ) );
+	}
+
+	wp_send_json_success( array( 'redirect' => admin_url( 'admin.php?page=academica' ) . '#academica-setup' ) );
+}
+add_action( 'wp_ajax_academica_install_companion', 'academica_install_companion' );
+
+/**
+ * Quick Start: Academica Companion's one-click site builder, or a button that installs it.
+ *
+ * @return void
+ */
+function academica_dashboard_setup_section() {
+	if ( function_exists( 'academica_school_kit_setup_panel' ) ) {
+		academica_school_kit_setup_panel();
+		return;
+	}
+	if ( ! current_user_can( 'install_plugins' ) || ! current_user_can( 'activate_plugins' ) || ! academica_companion_available() ) {
+		return;
+	}
+	$installed = function_exists( 'academica_get_plugin_file' ) && academica_get_plugin_file( 'academica-companion' );
+	?>
+	<div id="academica-setup" class="theme-info-wrap academica-companion-offer">
+		<h3 class="wpz-onboard_content-main-title"><?php esc_html_e( 'Build your site in one click', 'academica' ); ?></h3>
+		<p class="wpz-onboard_content-main-intro"><?php esc_html_e( 'The free Academica Companion plugin adds an events calendar, a people directory and an alert banner, and builds a ready-to-edit site for you: a home page, About, Admissions, Academics, People, News and Contact pages, and the main menu.', 'academica' ); ?></p>
+		<p class="section_footer">
+			<button type="button" class="button button-primary academica-install-plugin" data-action="academica_install_companion" data-failed="<?php esc_attr_e( 'Something went wrong. Please install Academica Companion from Plugins > Add New.', 'academica' ); ?>" data-nonce="<?php echo esc_attr( wp_create_nonce( 'academica-install-companion' ) ); ?>" data-installing="<?php echo $installed ? esc_attr__( 'Activating Academica Companion...', 'academica' ) : esc_attr__( 'Installing Academica Companion...', 'academica' ); ?>">
+				<?php echo $installed ? esc_html__( 'Activate Academica Companion', 'academica' ) : esc_html__( 'Install & activate Academica Companion', 'academica' ); ?>
+			</button>
+		</p>
+		<p class="academica-install-plugin-error" role="alert" hidden></p>
+	</div>
+	<?php
+}
 
 /**
  * Slug of the Academica admin page being viewed ('academica', 'academica-demo' or 'academica-plugins'),
@@ -388,6 +451,8 @@ function academica_display_theme_page() {
 
 								</div>
 
+								<?php academica_dashboard_setup_section(); ?>
+
 								<div class="theme-info-wrap">
 
 									<h3 class="wpz-onboard_content-main-title"><?php esc_html_e( 'Customize & Configure', 'academica' ); ?></h3>
@@ -518,7 +583,7 @@ function academica_display_theme_page() {
 
 									</div><!-- /.wpz-grid-wrap -->
 
-									<a href="<?php echo esc_url( $academica_pro_url ); ?>" target="_blank" class="button button-large button-primary">
+									<a href="<?php echo esc_url( $academica_pro_url ); ?>" target="_blank" class="button button-large button-primary get-pro-button">
 										<?php esc_html_e( 'Get Academica PRO &rarr;', 'academica' ); ?>
 									</a>
 
@@ -647,6 +712,9 @@ function academica_display_theme_page() {
                                     <path d="M19 9L17.75 6.25L15 5L17.75 3.75L19 1L20.25 3.75L23 5L20.25 6.25L19 9ZM19 23L17.75 20.25L15 19L17.75 17.75L19 15L20.25 17.75L23 19L20.25 20.25L19 23ZM9 20L6.5 14.5L1 12L6.5 9.5L9 4L11.5 9.5L17 12L11.5 14.5L9 20ZM9 15.15L10 13L12.15 12L10 11L9 8.85L8 11L5.85 12L8 13L9 15.15Z" fill="#1b4f8f"/>
                                     </g>
                                     </svg> <?php esc_html_e( 'Academica PRO', 'academica' ); ?></h3>
+								<a class="discover-premium__shot" href="<?php echo esc_url( $academica_pro_url ); ?>" target="_blank">
+									<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/admin/images/academica-pro.jpg' ); ?>" srcset="<?php echo esc_url( get_template_directory_uri() . '/assets/admin/images/academica-pro.jpg' ); ?> 700w, <?php echo esc_url( get_template_directory_uri() . '/assets/admin/images/academica-pro@2x.jpg' ); ?> 1400w" sizes="(max-width: 782px) 100vw, 360px" width="700" height="500" loading="lazy" alt="<?php esc_attr_e( 'Academica PRO demo homepage', 'academica' ); ?>" />
+								</a>
 								<p class="wpz-onboard_content-side-section-content"><?php esc_html_e( 'Upgrade to Academica PRO for 3 premium demos, a homepage slideshow, Events Calendar and Elementor integration, and many more options.', 'academica' ); ?></p>
 
 								<div class="wpz-onboard_content-side-section-button">

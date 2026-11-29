@@ -2,21 +2,21 @@
 # This file is distributed under the GNU General Public License v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Academica 3.0.0\n"
+"Project-Id-Version: Academica 3.0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/academica\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-29T12:16:05+00:00\n"
+"POT-Creation-Date: 2026-11-29T12:25:06+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: academica\n"
 
 #. Theme Name of the theme
 #: style.css
-#: functions.php:135
+#: functions.php:125
 #: inc/admin-notice.php:101
 #: inc/admin/notice-review.php:91
 #: inc/theme-info-page.php:28
@@ -46,7 +46,7 @@ msgid "https://www.wpzoom.com/"
 msgstr ""
 
 #: 404.php:24
-#: functions.php:1262
+#: functions.php:1251
 msgid "Page not found"
 msgstr ""
 
@@ -75,7 +75,7 @@ msgstr ""
 
 #: comments.php:15
 #: content.php:28
-#: functions.php:657
+#: functions.php:646
 msgid "Leave a comment"
 msgstr ""
 
@@ -176,7 +176,7 @@ msgid "News"
 msgstr ""
 
 #: content-search.php:12
-#: functions.php:918
+#: functions.php:907
 msgid "Page"
 msgstr ""
 
@@ -196,278 +196,270 @@ msgstr ""
 msgid "Continue Reading"
 msgstr ""
 
+#: footer.php:38
 #: footer.php:39
-#: footer.php:40
-#: functions.php:468
+#: functions.php:457
 msgid "Quick links"
 msgstr ""
 
-#: footer.php:90
-#: functions.php:279
+#: footer.php:78
+#: functions.php:269
 msgid "Legal and site information"
 msgstr ""
 
-#: functions.php:46
+#: functions.php:45
 #: inc/starter-content.php:184
 msgid "Main Menu"
 msgstr ""
 
-#: functions.php:47
+#: functions.php:46
 msgid "Footer Menu (copyright bar)"
 msgstr ""
 
-#: functions.php:53
-msgid "Footer Quick Links (older sites)"
-msgstr ""
-
-#: functions.php:56
-msgid "Social Links Menu (older sites)"
-msgstr ""
-
-#: functions.php:111
+#: functions.php:101
 #: inc/customizer/controls/class-academica-palette-control.php:51
 msgid "Accent"
 msgstr ""
 
-#: functions.php:112
+#: functions.php:102
 #: inc/customizer/controls/class-academica-palette-control.php:50
 #: inc/customizer/header.php:187
 msgid "Header"
 msgstr ""
 
-#: functions.php:113
+#: functions.php:103
 #: inc/customizer/controls/class-academica-palette-control.php:52
 msgid "Text"
 msgstr ""
 
-#: functions.php:114
+#: functions.php:104
 msgid "Grey"
 msgstr ""
 
-#: functions.php:115
+#: functions.php:105
 msgid "Light grey panel"
 msgstr ""
 
-#: functions.php:116
+#: functions.php:106
 msgid "White"
 msgstr ""
 
-#: functions.php:136
+#: functions.php:126
 msgid "Sections designed for the Academica theme."
 msgstr ""
 
-#: functions.php:158
-#: functions.php:1169
+#: functions.php:148
+#: functions.php:1158
 msgid "Home"
 msgstr ""
 
-#: functions.php:202
+#: functions.php:192
 #: patterns/contact-details.php:16
 msgid "Contact us"
 msgstr ""
 
-#: functions.php:203
+#: functions.php:193
 #: patterns/contact-details.php:20
 msgid "1 College Road, Northfield, NF1 2AB"
 msgstr ""
 
-#: functions.php:204
+#: functions.php:194
 #: patterns/contact-details.php:24
 msgid "Phone:"
 msgstr ""
 
-#: functions.php:205
+#: functions.php:195
 #: patterns/contact-details.php:24
 msgid "Email:"
 msgstr ""
 
-#: functions.php:217
+#: functions.php:207
 #: patterns/contact-details.php:30
 msgid "Opening hours"
 msgstr ""
 
-#: functions.php:218
+#: functions.php:208
 #: inc/starter-content.php:176
 msgid "Monday to Friday"
 msgstr ""
 
-#: functions.php:219
+#: functions.php:209
 #: inc/starter-content.php:176
 msgid "8:30 am to 6:00 pm"
 msgstr ""
 
-#: functions.php:431
-#: functions.php:925
+#: functions.php:420
+#: functions.php:914
 msgid "Pages"
 msgstr ""
 
 #. translators: %s: parent menu item label.
-#: functions.php:510
+#: functions.php:499
 #, php-format
 msgid "Show submenu for %s"
 msgstr ""
 
-#: functions.php:537
+#: functions.php:526
 msgid "Sidebar: Left"
 msgstr ""
 
-#: functions.php:546
+#: functions.php:535
 msgid "Sidebar: Right"
 msgstr ""
 
-#: functions.php:555
+#: functions.php:544
 msgid "Footer: Column 1"
 msgstr ""
 
-#: functions.php:557
+#: functions.php:546
 msgid "First, wider footer column: for example Site Logo, Site Title, Site Tagline, Paragraph or Social Icons blocks."
 msgstr ""
 
-#: functions.php:565
+#: functions.php:554
 msgid "Footer: Column 2"
 msgstr ""
 
-#: functions.php:567
+#: functions.php:556
 msgid "For example a Heading with a Page List or Navigation block."
 msgstr ""
 
-#: functions.php:575
+#: functions.php:564
 msgid "Footer: Column 3"
 msgstr ""
 
-#: functions.php:577
+#: functions.php:566
 msgid "For example contact details or opening hours."
 msgstr ""
 
-#: functions.php:585
+#: functions.php:574
 msgid "Footer: Column 4"
 msgstr ""
 
 #. translators: %s: name of the person being replied to.
-#: functions.php:662
+#: functions.php:651
 #, php-format
 msgid "Reply to %s"
 msgstr ""
 
-#: functions.php:672
+#: functions.php:661
 msgid "Continue reading <span class=\"meta-nav\">&rarr;</span>"
 msgstr ""
 
 #. Translators: used between list items, there is a space after the comma.
-#: functions.php:864
+#: functions.php:853
 msgid ", "
 msgstr ""
 
-#: functions.php:875
+#: functions.php:864
 #, php-format
 msgid "View all posts by %s"
 msgstr ""
 
-#: functions.php:881
+#: functions.php:870
 #, php-format
 msgid "<span class=\"by-author\">By %1$s </span>in <span class=\"category\">%2$s</span> on <span class=\"datetime\">%3$s</span>"
 msgstr ""
 
-#: functions.php:883
+#: functions.php:872
 #, php-format
 msgid "<span class=\"by-author\">By %1$s </span>on <span class=\"datetime\">%3$s</span>."
 msgstr ""
 
-#: functions.php:928
+#: functions.php:917
 #: single.php:34
 msgid "Previous"
 msgstr ""
 
-#: functions.php:928
-#: functions.php:938
+#: functions.php:917
+#: functions.php:927
 msgid "page"
 msgstr ""
 
-#: functions.php:938
+#: functions.php:927
 #: single.php:38
 msgid "Next"
 msgstr ""
 
-#: functions.php:955
+#: functions.php:944
 msgid "Category"
 msgstr ""
 
-#: functions.php:958
+#: functions.php:947
 msgid "Tag"
 msgstr ""
 
-#: functions.php:965
+#: functions.php:954
 msgid "Author"
 msgstr ""
 
-#: functions.php:968
-#: functions.php:971
-#: functions.php:974
+#: functions.php:957
+#: functions.php:960
+#: functions.php:963
 msgid "Archive"
 msgstr ""
 
-#: functions.php:979
+#: functions.php:968
 msgid "Archives"
 msgstr ""
 
-#: functions.php:1016
+#: functions.php:1005
 msgid "Default"
 msgstr ""
 
-#: functions.php:1017
+#: functions.php:1006
 msgid "Both sidebars"
 msgstr ""
 
-#: functions.php:1018
+#: functions.php:1007
 msgid "Left sidebar only"
 msgstr ""
 
-#: functions.php:1019
+#: functions.php:1008
 msgid "No sidebars"
 msgstr ""
 
-#: functions.php:1061
+#: functions.php:1050
 msgid "Default follows Customize > Blog Options. Right now posts show no sidebars."
 msgstr ""
 
-#: functions.php:1063
+#: functions.php:1052
 msgid "Default follows Customize > Blog Options. Right now posts show the sidebars that have widgets."
 msgstr ""
 
-#: functions.php:1089
-#: functions.php:1105
-#: functions.php:1125
+#: functions.php:1078
+#: functions.php:1094
+#: functions.php:1114
 msgid "Post Layout"
 msgstr ""
 
-#: functions.php:1189
+#: functions.php:1178
 #: index.php:15
 #: patterns/latest-news.php:17
 msgid "Latest news"
 msgstr ""
 
-#: functions.php:1259
+#: functions.php:1248
 #: search.php:12
 msgid "Search results"
 msgstr ""
 
 #. translators: %d: page number.
-#: functions.php:1268
+#: functions.php:1257
 #, php-format
 msgid "(page %d)"
 msgstr ""
 
-#: functions.php:1285
+#: functions.php:1274
 msgid "Breadcrumb"
 msgstr ""
 
 #. translators: 1: link to the Academica theme page, 2: link to WPZOOM.
-#: functions.php:1310
+#: functions.php:1299
 #, php-format
 msgid "%1$s by %2$s"
 msgstr ""
 
-#: functions.php:1311
+#: functions.php:1300
 msgid "Academica Theme"
 msgstr ""
 
@@ -979,10 +971,6 @@ msgstr ""
 
 #: inc/recommended-plugins.php:362
 msgid "More free plugins from the makers of Academica: Instagram feeds, spam protection and AI tools. Install only the ones you want."
-msgstr ""
-
-#: inc/social-menu.php:126
-msgid "Social media"
 msgstr ""
 
 #: inc/starter-content.php:77

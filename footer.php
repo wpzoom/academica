@@ -26,7 +26,6 @@
 						<?php if ( get_bloginfo( 'description' ) ) : ?>
 							<p class="site-footer__tagline"><?php bloginfo( 'description' ); ?></p>
 						<?php endif; ?>
-						<?php academica_social_menu(); // Only on sites that still have a Social Links menu. ?>
 					<?php endif; ?>
 				</div><!-- .site-footer__brand -->
 				<?php endif; ?>
@@ -38,18 +37,8 @@
 					<?php else : ?>
 						<nav class="site-footer__links" aria-label="<?php esc_attr_e( 'Quick links', 'academica' ); ?>">
 							<h2 class="site-footer__heading"><?php esc_html_e( 'Quick links', 'academica' ); ?></h2>
-							<?php
-							if ( has_nav_menu( 'footer-links' ) ) {
-								wp_nav_menu(
-									array(
-										'theme_location' => 'footer-links',
-										'container'      => false,
-										'menu_class'     => 'site-footer__list',
-										'depth'          => 1,
-									)
-								);
-							} else {
-								echo '<ul class="site-footer__list">';
+							<ul class="site-footer__list">
+								<?php
 								wp_list_pages(
 									array(
 										'title_li'    => '',
@@ -58,9 +47,8 @@
 										'sort_column' => 'menu_order, post_title',
 									)
 								);
-								echo '</ul>';
-							}
-							?>
+								?>
+							</ul>
 						</nav>
 					<?php endif; ?>
 				</div><!-- .site-footer__col--2 -->

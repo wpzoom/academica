@@ -1,34 +1,51 @@
-# Academica Theme
-**Contributors:** [WPZOOM](https://profiles.wordpress.org/WPZOOM)  
-**Requires at least:** 6.0
-**Tested up to:** 7.2
-**Version:** 2.1.0
+# Academica #
+### A free, accessible WordPress theme for schools, colleges, universities and organisations. Its clear design is inspired by the GOV.UK Design System, it loads no fonts from outside services, and it builds a complete school or college website in a few clicks.
+
+[View Demo](https://demo.wpzoom.com/academica/) &nbsp;·&nbsp; [Documentation](https://www.wpzoom.com/documentation/academica/) &nbsp;·&nbsp; [Download for Free](https://downloads.wordpress.org/theme/academica.latest-stable.zip) &nbsp;·&nbsp; [View PRO Version](https://www.wpzoom.com/themes/academica-pro-3/)
+
+[![Academica theme: a college homepage with a hero photo, quick links and the latest news](https://raw.githubusercontent.com/wpzoom/academica/main/screenshot.png)](https://demo.wpzoom.com/academica/)
+
+**Contributors:** [wpzoom](https://profiles.wordpress.org/wpzoom/)  
+**Requires at least:** 6.6  
+**Tested up to:** 7.2  
+**Requires PHP:** 7.4  
+**Version:** 3.0.1  
 **License:** GPLv2 or later  
 **License URI:** http://www.gnu.org/licenses/gpl-2.0.html  
-**Tags:** two-columns, three-columns, custom-header, custom-menu, translation-ready, right-sidebar, custom-background, custom-colors, editor-style, featured-images, footer-widgets, full-width-template, sticky-post, threaded-comments, translation-ready, blog, rtl-language-support, accessibility-ready
+**Tags:** education, blog, news, two-columns, three-columns, left-sidebar, right-sidebar, accessibility-ready, block-patterns, wide-blocks, custom-logo, custom-header, custom-menu, custom-background, custom-colors, editor-style, featured-images, footer-widgets, full-width-template, sticky-post, threaded-comments, translation-ready, rtl-language-support  
 
-## Description
+## Description ##
 
-Academica is an education- and school-oriented CMS theme with a three-column layout and modern design. It is easy to customize and comes with a custom widget, three templates for Posts and Pages.
+Academica is a lightweight, accessible and privacy-friendly theme for schools, colleges, universities and public-sector organisations. It has a clean three-column layout, plain language and large, easy-to-use controls, so everyone can find what they need.
 
-For more information about Academica please go to https://wordpress.org/themes/academica/.
+### Features ###
+
+* **Accessible by design:** clear dotted focus outlines, large buttons, form fields and tap targets, and colour schemes that pass WCAG AA contrast
+* **Fast and private:** system fonts or the bundled Inter and Atkinson Hyperlegible Next fonts, with no requests to Google or other outside services
+* **Block editor ready:** theme.json with a colour palette, fluid font sizes and spacing presets, wide and full-width blocks, and ready-made patterns (hero, quick links, key figures, latest news, contact details, call to action)
+* **Blog styles:** Modern (card grid with a featured post), Classic and Compact list, plus large featured images on single posts with optional sidebars
+* **Layout control:** left and right sidebars, a Post Layout setting for each post, full-width and sidebar page templates
+* **Footer:** four widget columns, a copyright bar with its own menu, and a footer that stays at the bottom of short pages
+* **Custom logo** with SVG support and a width slider, and a header search you can show or hide
+* **Quick setup:** import the demo with the free Inspiro Starter Sites plugin, or build a complete site (pages, events calendar, people directory, menu) in one click with the free Academica Companion plugin
+* **Translation and RTL ready**
+
+For more information about Academica, please go to https://wordpress.org/themes/academica/.
 
 Please note:
-More customization options & features are available in the PRO version.
-https://www.wpzoom.com/themes/academica-pro-3/
+More customization options & features are available in [Academica PRO](https://www.wpzoom.com/themes/academica-pro-3/).
 
-## Installation
+## Installation ##
 
 1. In your admin panel, go to Appearance -> Themes and click the 'Add New' button.
 2. Type in Academica in the search form and press the 'Enter' key on your keyboard.
 3. Click on the 'Activate' button to use your new theme right away.
-4. Go to https://www.wpzoom.com/documentation/academica for a guide on how to customize this theme.
-5. Navigate to Appearance > Customize in your admin panel and customize to taste.
+4. Go to Academica > Theme Dashboard to import the demo or build your site, and see the quick links to set up and customize it.
+5. Go to https://www.wpzoom.com/documentation/academica/ for a guide on how to customize this theme.
 
+## Copyright ##
 
-## Copyright
-
-Academica WordPress Theme, Copyright 2016-2021 WordPress.org
+Academica WordPress Theme, Copyright (C) 2013-2026 WPZOOM BV
 Academica is distributed under the terms of the GNU GPL
 
 This program is free software: you can redistribute it and/or modify
@@ -39,4 +56,130 @@ the Free Software Foundation, either version 2 of the License, or
 This program is distributed in the hope that it will be useful,
 but WITHOUT ANY WARRANTY; without even the implied warranty of
 MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
-GNU General Public License for more details. 
+GNU General Public License for more details.
+
+Academica bundles the following third-party resources:
+
+Pattern image (assets/images/hero-campus.jpg)
+License: CC0 1.0 Universal, https://creativecommons.org/publicdomain/zero/1.0/
+Source: https://stocksnap.io/photo/harbad-university-1D180509DF
+
+Inter font (assets/fonts/inter)
+Copyright 2020 The Inter Project Authors
+License: SIL Open Font License 1.1, https://openfontlicense.org
+Source: https://github.com/rsms/inter
+
+Atkinson Hyperlegible Next font (assets/fonts/atkinson-hyperlegible-next)
+Copyright 2020-2024 The Atkinson Hyperlegible Next Project Authors
+License: SIL Open Font License 1.1, https://openfontlicense.org
+Source: https://github.com/googlefonts/atkinson-hyperlegible-next
+
+## Changelog ##
+
+### 3.0.1 ###
+* Fixed: WordPress.org theme check
+* Removed: the Social Links and Footer Quick Links menu locations added during 3.0 development (use the footer widget columns and the Social Icons block)
+
+### 3.0.0 ###
+* New: Accessible design inspired by the GOV.UK Design System: clear focus outlines, larger buttons, form fields and tap targets
+* New: theme.json with colour palette, fluid font sizes and spacing presets
+* New: Bundled Inter and Atkinson Hyperlegible Next fonts (no outside font requests)
+* New: Wide and full-width block alignment
+* New: Custom logo with SVG support and a logo width slider
+* New: Blog styles: Modern (default for new sites), Classic and Compact list
+* New: Modern single posts with a large featured image and optional sidebars
+* New: Numbered pagination
+* New: Four footer widget columns, with default widgets on new sites
+* New: Post Layout setting in the block editor sidebar
+* New: Customize > Header option to show or hide the search form
+* New: One-click site setup on the theme dashboard (Quick Start) with the free Academica Companion plugin
+* Improved: Theme dashboard, Import Demo and notices follow your admin colour scheme
+* Improved: The review notice appears on the Dashboard only, after two weeks
+* Improved: Comments, breadcrumbs, search results, archive headings, 404 page and post navigation
+* Improved: Footer credit and copyright text
+* Improved: The footer stays at the bottom of short pages
+* Improved: Fixes from the accessibility-ready review
+* Fixed: Empty searches can no longer be submitted
+* Fixed: Editor styles now match the front end
+
+### 2.1.4 ###
+* Minor fix
+
+### 2.1.3 ###
+* Minor fixes
+
+### 2.1.2 ###
+* Minor fix
+
+### 2.1.1 ###
+* Removed "accessibility-ready" tag
+
+### 2.1.0 ###
+* Added: Typography section in Customizer with modern font stacks (10 scientific options)
+* Added: Body Text Color option in Customizer (Colors section) for main content color control
+* Added: Accent Color option in Customizer (Colors section) for easy brand customization
+* Added: Blog Options in Customizer to choose between excerpts or full content on archives (default: excerpts)
+* Performance: Replaced Google Fonts with system font stack for faster loading
+* Added: Complete Gutenberg/Block Editor support with custom color palette
+* Fixed: Site title H1 structure for better SEO (now uses div instead of h1)
+* Added: Skip links for keyboard navigation to main content
+* Enhanced: Focus indicators for all interactive elements (links, buttons, form fields)
+* Enhanced: Proper heading structure - H1 for site title on homepage only, post/page titles use H1 on individual pages
+* Enhanced: Semantic HTML5 elements - main, aside, footer, nav with proper roles
+* Enhanced: Screen reader support with improved screen-reader-text implementation
+* Enhanced: Search form accessibility with role="search" and proper ARIA labels
+* Enhanced: ARIA landmarks and labels for better navigation
+* Enhanced: Keyboard navigation for dropdown menus
+* Fixed: Mobile menu toggle accessibility with discernible name and ARIA states
+* Enhanced: Widget structure using semantic section elements
+* Enhanced: Footer navigation with proper ARIA labeling
+* Improved: JavaScript for better keyboard and screen reader support
+* Removed: Deprecated wp_title() function - now uses modern add_theme_support( 'title-tag' )
+
+### 2.0.8 ###
+* Minor fixes for PHP 8.0+
+
+### 2.0.7 ###
+* Minor fixes
+
+= 2.0.6 (November 26, 2020)
+* Adding "display=swap" parameter to Google Fonts
+
+= 2.0.5 (May 3, 2019)
+* Fixed a problem with the footer links
+
+### 2.0.4 (June 3, 2018) ###
+* Minor fixes to comments form
+
+### 2.0.3 (April 11, 2017) ###
+* Updated TGM library to latest version - 2.6.1
+
+### 2.0.2 (February 10, 2017) ###
+* Fixed columns order on mobile devices (sidebars appear after main column with content)
+* Multiple fixes in the header
+* Multiple bug fixed
+
+### 2.0.1 (May 8, 2016) ###
+* Added TGM Plugin Activator in order to installed recommended plugins used by the theme easier
+* Minor bug fixes
+
+### 2.0 (March 26, 2015) ###
+* Theme re-design and major updates, including many modifications.
+* All files were modified
+
+### 1.2.2-wpcom (October 1, 2012) ###
+* Converted for use on WordPress.com
+
+### 1.2.2 (December 13, 2011) ###
+* An update for WP 3.3
+* Files edited: header.php, style.css
+
+### 1.2 (August 6, 2011) ###
+* An important security fix: /scripts/timthumb.php has been updated to 2.0
+
+### 1.1 (July 20, 2011) ###
+* theme moved to new back-end interface of WPZOOM
+* overall theme improvements, all files have been modified
+
+### 1.0 (August 18, 2010) ###
+* initial release

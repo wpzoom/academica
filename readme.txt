@@ -2,7 +2,7 @@
 Contributors: WPZOOM
 Requires at least: 6.6
 Tested up to: 7.2
-Version: 3.0.0
+Version: 3.0.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Tags: education, blog, news, two-columns, three-columns, left-sidebar, right-sidebar, accessibility-ready, block-patterns, wide-blocks, custom-logo, custom-header, custom-menu, custom-background, custom-colors, editor-style, featured-images, footer-widgets, full-width-template, sticky-post, threaded-comments, translation-ready, rtl-language-support
@@ -53,6 +53,10 @@ License: SIL Open Font License 1.1, https://openfontlicense.org
 Source: https://github.com/googlefonts/atkinson-hyperlegible-next
 
 == Changelog ==
+
+= 3.0.1 =
+* Fixed: WordPress.org theme check
+* Removed: the Social Links and Footer Quick Links menu locations added during 3.0 development (use the footer widget columns and the Social Icons block)
 
 = 3.0.0 =
 * New: Accessible design inspired by the GOV.UK Design System: clear focus outlines, larger buttons, form fields and tap targets

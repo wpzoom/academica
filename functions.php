@@ -8,7 +8,6 @@ if ( ! isset( $content_width ) )
 
 /* Customizer */
 require get_template_directory() . '/inc/customizer/bootstrap.php';
-require get_template_directory() . '/inc/social-menu.php';
 require get_template_directory() . '/inc/customizer/color-schemes.php';
 require get_template_directory() . '/inc/customizer/footer.php';
 require get_template_directory() . '/inc/back-to-top.php';
@@ -46,15 +45,6 @@ function academica_setup() {
 		'primary' => __( 'Main Menu', 'academica' ),
 		'footer'  => __( 'Footer Menu (copyright bar)', 'academica' ),
 	);
-	// The footer columns are widget areas now. These two older locations stay only
-	// for sites that already use them, so their menus keep showing.
-	$academica_locations = (array) get_theme_mod( 'nav_menu_locations', array() );
-	if ( ! empty( $academica_locations['footer-links'] ) ) {
-		$academica_menus['footer-links'] = __( 'Footer Quick Links (older sites)', 'academica' );
-	}
-	if ( ! empty( $academica_locations['social'] ) ) {
-		$academica_menus['social'] = __( 'Social Links Menu (older sites)', 'academica' );
-	}
 	register_nav_menus( $academica_menus );
 
     /*
@@ -355,8 +345,7 @@ function academica_setup_default_widgets() {
 		// Footer columns 1 and 2 as real, editable widgets on new sites. Existing sites
 		// keep the built-in site title / Quick links (shown while those columns are empty).
 		$counts    = wp_count_posts( 'post' );
-		$locations = (array) get_theme_mod( 'nav_menu_locations', array() );
-		$existing  = ( isset( $counts->publish ) && $counts->publish > 1 ) || ! empty( $locations['footer-links'] ) || ! empty( $locations['social'] ) || ! empty( $sidebars['sidebar-3'] );
+		$existing  = ( isset( $counts->publish ) && $counts->publish > 1 ) || ! empty( $sidebars['sidebar-3'] );
 		if ( $existing ) {
 			set_theme_mod( 'academica_footer_fallback', true );
 		}
@@ -1179,7 +1168,7 @@ function academica_get_breadcrumbs() {
 
 	// Link to the posts page (e.g. "News") for anything blog-related.
 	$posts_page = (int) get_option( 'page_for_posts' );
-	$add_posts_page = function () use ( $add, $posts_page ) {
+	$add_news_menu_item = function () use ( $add, $posts_page ) {
 		if ( $posts_page && 'page' === get_option( 'show_on_front' ) ) {
 			$add( get_the_title( $posts_page ), get_permalink( $posts_page ) );
 		}
@@ -1191,7 +1180,7 @@ function academica_get_breadcrumbs() {
 	} elseif ( is_category() || is_tag() || is_tax() ) {
 		$term = get_queried_object();
 		if ( is_category() || is_tag() ) {
-			$add_posts_page();
+			$add_news_menu_item();
 		} elseif ( $term && ! empty( $term->taxonomy ) ) {
 			$tax = get_taxonomy( $term->taxonomy );
 			$pto = $tax && ! empty( $tax->object_type[0] ) ? get_post_type_object( $tax->object_type[0] ) : null;
@@ -1213,11 +1202,11 @@ function academica_get_breadcrumbs() {
 		$add( post_type_archive_title( '', false ) );
 
 	} elseif ( is_author() ) {
-		$add_posts_page();
+		$add_news_menu_item();
 		$add( get_the_author_meta( 'display_name', (int) get_query_var( 'author' ) ) );
 
 	} elseif ( is_date() ) {
-		$add_posts_page();
+		$add_news_menu_item();
 		if ( is_day() || is_month() ) {
 			$add( get_the_date( 'Y' ), get_year_link( get_the_date( 'Y' ) ) );
 		}
@@ -1234,7 +1223,7 @@ function academica_get_breadcrumbs() {
 		$add( get_the_title() );
 
 	} elseif ( is_singular( 'post' ) ) {
-		$add_posts_page();
+		$add_news_menu_item();
 		$cats = get_the_category();
 		if ( $cats ) {
 			$add( $cats[0]->name, get_category_link( $cats[0] ) );

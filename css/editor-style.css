@@ -31,6 +31,12 @@ body {
 	max-width: 1170px;
 }
 
+/* Previews of patterns and blocks (the inserter, Appearance > Patterns): sections show at
+   the site width, like on a page, not in the narrow column used for writing posts. */
+.is-root-container.is-root-container.is-preview-mode > .wp-block:not(.alignfull):not([data-align="full"]) {
+	max-width: 1170px;
+}
+
 .is-root-container.is-root-container > .wp-block[data-align="full"],
 .is-root-container.is-root-container > .alignfull {
 	max-width: none;

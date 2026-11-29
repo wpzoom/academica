@@ -634,7 +634,7 @@ function academica_display_theme_page() {
 												</tr>
 												<tr>
 													<td><h3><?php esc_html_e( 'Widget Areas', 'academica' ); ?></h3></td>
-													<td>3</td>
+													<td><?php esc_html_e( '6 (2 sidebars, 4 footer columns)', 'academica' ); ?></td>
 													<td>11</td>
 												</tr>
 												<tr>

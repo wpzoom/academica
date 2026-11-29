@@ -167,13 +167,16 @@ function academica_starter_content_setup() {
 						),
 					),
 				),
-				// Footer column 3 (columns 1 and 2 show the site title and a page list when empty).
+				// Footer column 3: contact details, like the default widgets (column 4 already
+				// has the opening hours, so they'd show twice).
 				'sidebar-3' => array(
-					'academica_hours' => array(
+					'academica_contact' => array(
 						'text',
 						array(
-							'title' => _x( 'Opening hours', 'Theme starter content', 'academica' ),
-							'text'  => '<p>' . __( 'Monday to Friday', 'academica' ) . '</p><p>' . __( '8:30 am to 6:00 pm', 'academica' ) . '</p>',
+							'title' => _x( 'Contact us', 'Theme starter content', 'academica' ),
+							'text'  => '<p>' . __( '1 College Road, Northfield, NF1 2AB', 'academica' ) . '</p>'
+								. '<p>' . __( 'Phone:', 'academica' ) . ' <a href="tel:01234567890">01234 567 890</a></p>'
+								. '<p>' . __( 'Email:', 'academica' ) . ' <a href="mailto:info@example.org">info@example.org</a></p>',
 						),
 					),
 				),

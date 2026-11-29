@@ -65,6 +65,10 @@ Source: https://github.com/googlefonts/atkinson-hyperlegible-next
 * New: Numbered pagination
 * New: Four footer widget columns, with default widgets on new sites
 * New: Post Layout setting in the block editor sidebar
+* New: Customize > Header option to show or hide the search form
+* New: One-click site setup on the theme dashboard (Quick Start) with the free Academica Companion plugin
+* Improved: Theme dashboard, Import Demo and notices follow your admin colour scheme
+* Improved: The review notice appears on the Dashboard only, after two weeks
 * Improved: Comments, breadcrumbs, search results, archive headings, 404 page and post navigation
 * Improved: Footer credit and copyright text
 * Improved: The footer stays at the bottom of short pages

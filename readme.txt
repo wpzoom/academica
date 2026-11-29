@@ -55,7 +55,7 @@ Source: https://github.com/googlefonts/atkinson-hyperlegible-next
 == Changelog ==
 
 = 3.1.0 =
-* New: action hooks and filters for plugins: before/after the header, footer and main content, inside the header, the primary menu arguments (for a mega menu), header variant body classes, footer columns, blog styles, Post Layout choices. They change nothing on their own; see Hooks in README.md
+* New: action hooks and filters for plugins: before/after the header, footer and main content, inside the header, the primary menu arguments (for a mega menu), header variant body classes, footer columns, blog styles, Post Layout choices, and a tab and the dashboard layout for plugin pages under the Academica menu. They change nothing on their own; see Hooks in README.md
 
 = 3.0.2 =
 * New: accessibility.txt with the theme's accessibility statement, testing method and where to get help (required for accessibility-ready themes)

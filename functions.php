@@ -1335,13 +1335,6 @@ if (!function_exists('academica_admin_scripts')) {
             wp_enqueue_style('academica-admin', get_template_directory_uri() . '/inc/admin/admin.css', array(), $theme_version);
         }
 
-        // Styles
-        wp_enqueue_style(
-            'academica-admin-review-notice',
-            get_template_directory_uri() . '/inc/admin/admin-review-notice.css',
-            array(),
-            $theme_version
-        );
 
     }
 }

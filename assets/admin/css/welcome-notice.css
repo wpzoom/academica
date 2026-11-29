@@ -100,3 +100,13 @@
         flex-direction: column;
     }
 }
+
+/* Icon inside a notice button (review notice star): centred with the label */
+.wpz-welcome-notice .button .dashicons {
+    width: 16px;
+    height: 16px;
+    margin-right: 6px;
+    font-size: 16px;
+    line-height: 1;
+    vertical-align: middle;
+}

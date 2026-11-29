@@ -244,8 +244,8 @@ function academica_dashboard_setup_section() {
 }
 
 /**
- * Slug of the Academica admin page being viewed ('academica', 'academica-demo' or 'academica-plugins'),
- * or '' on any other admin page.
+ * Slug of the Academica admin page being viewed ('academica', 'academica-demo', 'academica-plugins'
+ * or a plugin page added through the academica_admin_page_slugs filter), or '' on any other admin page.
  *
  * Compares the page hook with the hooks WordPress builds for these pages, so it keeps working
  * when the "Academica" menu title is translated.
@@ -258,7 +258,19 @@ function academica_current_admin_page( $hook ) {
 		return 'academica';
 	}
 
-	foreach ( array( 'academica-demo', 'academica-plugins' ) as $slug ) {
+	/**
+	 * Filters the submenu pages under the Academica menu that use the theme
+	 * dashboard's layout. The theme loads its admin styles and scripts on
+	 * them. A plugin page in this list prints academica_admin_page_header()
+	 * and academica_admin_page_footer() around its content.
+	 *
+	 * @since 3.1.0
+	 *
+	 * @param string[] $slugs Submenu page slugs. Default 'academica-demo', 'academica-plugins'.
+	 */
+	$slugs = (array) apply_filters( 'academica_admin_page_slugs', array( 'academica-demo', 'academica-plugins' ) );
+
+	foreach ( $slugs as $slug ) {
 		if ( get_plugin_page_hookname( $slug, 'academica' ) === $hook ) {
 			return $slug;
 		}
@@ -307,7 +319,7 @@ add_action( 'admin_enqueue_scripts', 'academica_admin_page_scripts' );
 /**
  * Header of the Academica admin pages: title, version and tabs.
  *
- * @param string $current Current page: 'dashboard', 'demo' or 'plugins'.
+ * @param string $current Current page: 'dashboard', 'demo', 'plugins' or a plugin's own value.
  * @return void
  */
 function academica_admin_page_header( $current = 'dashboard' ) {
@@ -327,6 +339,20 @@ function academica_admin_page_header( $current = 'dashboard' ) {
 
                         <li class="wpz-onboard_tab wpz-onboard_tab-demo<?php echo 'demo' === $current ? ' ui-tabs-active ui-state-active' : ''; ?>"><a href="<?php echo esc_url( admin_url( 'admin.php?page=academica-demo' ) ); ?>" title="<?php esc_attr_e( 'Import Demo', 'academica' ); ?>"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> <?php esc_html_e( 'Import Demo', 'academica' ); ?></a></li>
                         <li class="wpz-onboard_tab wpz-onboard_tab-plugins<?php echo 'plugins' === $current ? ' ui-tabs-active ui-state-active' : ''; ?>"><a href="<?php echo esc_url( admin_url( 'admin.php?page=academica-plugins' ) ); ?>" title="<?php esc_attr_e( 'Recommended Plugins', 'academica' ); ?>"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0V7Zm6 10v5" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> <?php esc_html_e( 'Recommended Plugins', 'academica' ); ?></a></li>
+<?php // phpcs:ignore Generic.WhiteSpace.ScopeIndent.Incorrect -- at the line start, so the markup is unchanged.
+	/**
+	 * Fires after the tabs of the Academica admin pages, so a plugin can add a
+	 * tab for its own page.
+	 *
+	 * Print an <li class="wpz-onboard_tab"> with a link. Add the classes
+	 * "ui-tabs-active ui-state-active" when $current is your page.
+	 *
+	 * @since 3.1.0
+	 *
+	 * @param string $current Page being viewed, as passed to academica_admin_page_header():
+	 *                        'dashboard', 'demo', 'plugins' or a value a plugin passes.
+	 */
+	do_action( 'academica_admin_page_tabs', $current ); // phpcs:ignore Squiz.PHP.EmbeddedPhp.ContentBeforeEnd -- closes on this line, so the markup is unchanged. ?>
 
 					</ul>
 				</div>

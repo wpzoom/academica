@@ -90,6 +90,7 @@ Plugins can extend Academica through these hooks instead of overriding templates
 | `academica_after_content` | Last thing inside `<main>`. | 3.1.0 |
 | `academica_before_footer` | After `#wrap`, before `<footer>`. For a call-to-action band. | 3.1.0 |
 | `academica_after_footer` | After `</footer>`, before `wp_footer()`. | 3.1.0 |
+| `academica_admin_page_tabs` | In the tab list of the Academica admin pages, after the last tab. Gets `$current`, the page being viewed. For a plugin's own tab: print `<li class="wpz-onboard_tab">` with a link, and add `ui-tabs-active ui-state-active` when it's the current page. | 3.1.0 |
 
 ### Filters ###
 
@@ -98,6 +99,7 @@ Plugins can extend Academica through these hooks instead of overriding templates
 | `academica_primary_menu_args` | `wp_nav_menu()` arguments for the primary menu, e.g. a custom `walker` for a mega menu. Keep `menu_id` (`primary-menu`), which the mobile toggle uses. Not applied to the page-list fallback shown before a menu is assigned. | 3.1.0 |
 | `academica_header_variants` | Array of header variant slugs, default empty. Each adds an `academica-header-{slug}` body class (e.g. `sticky`, `over-hero`). | 3.1.0 |
 | `academica_header_classes` | Array of classes on the `<header>` element, default `clearfix`. | 3.1.0 |
+| `academica_admin_page_slugs` | Submenu page slugs under the Academica menu that use the theme dashboard's layout and get its admin styles and scripts, default `academica-demo`, `academica-plugins`. The page prints `academica_admin_page_header()` and `academica_admin_page_footer()` around its content. | 3.1.0 |
 | `academica_footer_columns` | Widget area IDs shown as footer columns 3 onwards, default `sidebar-3`, `footer-4`. Columns 1 and 2 are fixed. | 3.1.0 |
 | `academica_blog_styles` | Blog style slug => label (Customize > Blog Options). The theme lays out `classic`, `compact` and `modern`; an added style shows the Classic list unless its plugin styles it. Keep `modern`, the fallback. | 3.1.0 |
 | `academica_blog_style` | The blog style used for the current request (must be a key of `academica_blog_styles`). | 3.1.0 |
@@ -124,7 +126,7 @@ add_action( 'academica_before_header', function () {
 ## Changelog ##
 
 ### 3.1.0 ###
-* New: action hooks and filters for plugins: before/after the header, footer and main content, inside the header, the primary menu arguments (for a mega menu), header variant body classes, footer columns, blog styles, Post Layout choices. They change nothing on their own; see Hooks in README.md
+* New: action hooks and filters for plugins: before/after the header, footer and main content, inside the header, the primary menu arguments (for a mega menu), header variant body classes, footer columns, blog styles, Post Layout choices, and a tab and the dashboard layout for plugin pages under the Academica menu. They change nothing on their own; see Hooks in README.md
 
 ### 3.0.2 ###
 * New: accessibility.txt with the theme's accessibility statement, testing method and where to get help (required for accessibility-ready themes)

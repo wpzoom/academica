@@ -2,7 +2,7 @@
 Contributors: WPZOOM
 Requires at least: 6.6
 Tested up to: 7.2
-Version: 3.0.1
+Version: 3.0.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Tags: education, blog, news, two-columns, three-columns, left-sidebar, right-sidebar, accessibility-ready, block-patterns, wide-blocks, custom-logo, custom-header, custom-menu, custom-background, custom-colors, editor-style, featured-images, footer-widgets, full-width-template, sticky-post, threaded-comments, translation-ready, rtl-language-support
@@ -53,6 +53,11 @@ License: SIL Open Font License 1.1, https://openfontlicense.org
 Source: https://github.com/googlefonts/atkinson-hyperlegible-next
 
 == Changelog ==
+
+= 3.0.2 =
+* New: accessibility.txt with the theme's accessibility statement, testing method and where to get help (required for accessibility-ready themes)
+* Fixed: a dropdown menu opened by hovering can now be closed with the Escape key
+* Improved: the .screen-reader-text class uses WordPress's current recommended CSS
 
 = 3.0.1 =
 * Fixed: WordPress.org theme check

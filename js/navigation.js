@@ -110,6 +110,17 @@
 			}
 			return;
 		}
+		// A submenu shown because the pointer is over it: hide it until the pointer leaves (WCAG 1.4.13).
+		var hovered = nav.querySelectorAll( '.menu-item-has-children:hover' );
+		if ( hovered.length ) {
+			hovered.forEach( function ( item ) {
+				item.classList.add( 'is-hover-dismissed' );
+				item.addEventListener( 'mouseleave', function () {
+					item.classList.remove( 'is-hover-dismissed' );
+				}, { once: true } );
+			} );
+			return;
+		}
 		if ( toggle && nav.classList.contains( 'is-open' ) ) {
 			nav.classList.remove( 'is-open' );
 			setExpanded( toggle, false );

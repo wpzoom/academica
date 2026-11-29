@@ -1,0 +1,48 @@
+=== Accessibility Statement ===
+
+Academica is designed and developed with accessibility in mind, following the WCAG 2.2 guidelines at level AA. Its design is inspired by the GOV.UK Design System: plain language, clear headings, large text, buttons and form fields, and visible focus outlines, so that schools, colleges and organisations can publish websites that everyone can use, including people who use a keyboard, a screen reader, screen magnification or voice control.
+
+== Quick Information ==
+
+Accessibility audit completed: Yes
+Most recent audit date: 2026-11-29
+Tested to standard and conformance level: WCAG 2.2 AA (supports)
+Audited by: WPZOOM (internal review)
+
+== Testing Tools and Methodology ==
+
+Every release is tested on the home page, pages, single posts with comments, the blog, category archives, search results and the 404 page, at desktop (1280px) and phone (375px and 320px) widths, and with the block patterns and the "Page Markup and Formatting" style guide content.
+
+* Automated checks with axe-core (WCAG 2.0, 2.1 and 2.2 A and AA rules, plus best practices), including with the mobile menu open.
+* Keyboard testing: skip link, the main menu and its dropdowns (open with Enter or Space, close with Escape), the mobile menu, forms and comments. Every focusable element is checked for a visible focus outline with at least 3:1 contrast.
+* Content on hover or focus: dropdown menus open on hover and on keyboard focus, stay open while the pointer is over them, and close with Escape.
+* Colour contrast: text, links, buttons, form fields and focus outlines are checked for all 9 built-in colour schemes (at least 4.5:1 for text and 3:1 for interface elements).
+* Reflow and resize: no horizontal scrolling at 320px wide or with text at 200%.
+* Heading structure: one H1 per page and no skipped heading levels.
+
+Accessibility is part of every theme update: new features are checked with the same tests before release.
+
+== Screen Reader Text Class ==
+
+The theme uses the `.screen-reader-text` class to hide text visually while keeping it available to screen readers. It becomes visible when it receives keyboard focus (for example the "Skip to main content" link).
+
+== Accessibility Features ==
+
+* A "Skip to main content" link, the first item on every page, visible when focused.
+* Landmarks with names: header, main navigation, breadcrumbs, main content, left and right sidebars, footer and footer menu.
+* A clear dotted focus outline on every link, button and form field.
+* Keyboard-accessible dropdown menus with buttons that announce their state ("Show submenu for About", expanded or collapsed), on desktop and in the mobile menu.
+* Links in content are underlined.
+* Large buttons, form fields and tap targets (at least 44 by 44 pixels for menu, pagination and navigation links).
+* Labelled form fields: visible labels in the comment form, and a screen-reader label on the search fields; empty searches can't be submitted.
+* 9 colour schemes, all meeting WCAG AA contrast, and the option to choose the highly legible Atkinson Hyperlegible Next font.
+* "Read more" and pagination links include hidden text that says which post or page they lead to.
+* Respects the "reduce motion" system setting.
+
+== Accessibility Help Contact ==
+
+For help with the accessibility of Academica, ask in the support forum on WordPress.org: https://wordpress.org/support/theme/academica/ or contact us at https://www.wpzoom.com/contact/
+
+== Where to Report Issues ==
+
+Please report accessibility issues in the support forum on WordPress.org: https://wordpress.org/support/theme/academica/

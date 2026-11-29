@@ -1201,3 +1201,8 @@ body.wp-admin.academica_page_academica-demo #wpcontent {
         padding-left: 10px;
     }
 }
+
+/* Import Demo: no frame around the importer's icons (ticks, locks, loaders, progress and done images) */
+.theme-info-wrap.academica-demo-importer img {
+    border: 0;
+}

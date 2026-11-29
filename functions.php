@@ -712,13 +712,51 @@ add_action( 'comment_form_before', 'academica_comment_form_before' );
 
 
 /**
- * Blog style: "classic" (list with sidebars) or "modern" (card grid + centred articles).
+ * Blog styles offered in Customize > Blog Options.
+ *
+ * @since 3.1.0
+ *
+ * @return array Slug => label.
+ */
+function academica_blog_styles() {
+	/**
+	 * Filters the blog styles in Customize > Blog Options.
+	 *
+	 * The theme only lays out its own three: an added style shows the Classic
+	 * list unless the plugin that adds it also handles the layout (for example
+	 * with the `body_class` filter and its own styles). Don't remove "modern",
+	 * which is the fallback.
+	 *
+	 * @since 3.1.0
+	 *
+	 * @param array $styles Slug => label. Default 'classic', 'compact', 'modern'.
+	 */
+	return (array) apply_filters(
+		'academica_blog_styles',
+		array(
+			'classic' => __( 'Classic: list with sidebars', 'academica' ),
+			'compact' => __( 'Compact list: small image on the left, with sidebars', 'academica' ),
+			'modern'  => __( 'Modern: card grid and centred articles', 'academica' ),
+		)
+	);
+}
+
+/**
+ * Blog style: "classic" (list with sidebars), "compact" or "modern" (card grid + centred articles).
  *
  * @return string
  */
 function academica_blog_style() {
-	$style = get_theme_mod( 'academica_blog_style', 'modern' );
-	return in_array( $style, array( 'classic', 'compact', 'modern' ), true ) ? $style : 'modern';
+	/**
+	 * Filters the blog style used for the current request, for example to use
+	 * another style in one category. Must be a key of academica_blog_styles().
+	 *
+	 * @since 3.1.0
+	 *
+	 * @param string $style Blog style slug from the Customizer.
+	 */
+	$style = (string) apply_filters( 'academica_blog_style', get_theme_mod( 'academica_blog_style', 'modern' ) );
+	return array_key_exists( $style, academica_blog_styles() ) ? $style : 'modern';
 }
 
 /**
@@ -1001,11 +1039,25 @@ add_filter( 'widget_tag_cloud_args', 'academica_tag_cloud_args' );
  * @return array Value => label.
  */
 function academica_post_layout_choices() {
-	return array(
-		''             => __( 'Default', 'academica' ),
-		'sidebars'     => __( 'Both sidebars', 'academica' ),
-		'column-right' => __( 'Left sidebar only', 'academica' ),
-		'column-full'  => __( 'No sidebars', 'academica' ),
+	/**
+	 * Filters the Post Layout choices (block editor panel and Classic Editor box).
+	 *
+	 * The value is saved in the `_academica_post_layout` post meta. The theme
+	 * lays out its own four values; an added value shows like "Default" unless
+	 * the plugin that adds it also handles the layout.
+	 *
+	 * @since 3.1.0
+	 *
+	 * @param array $choices Value => label.
+	 */
+	return (array) apply_filters(
+		'academica_post_layout_choices',
+		array(
+			''             => __( 'Default', 'academica' ),
+			'sidebars'     => __( 'Both sidebars', 'academica' ),
+			'column-right' => __( 'Left sidebar only', 'academica' ),
+			'column-full'  => __( 'No sidebars', 'academica' ),
+		)
 	);
 }
 
@@ -1257,6 +1309,13 @@ function academica_get_breadcrumbs() {
 		$items[ count( $items ) - 1 ]['label'] .= ' ' . sprintf( __( '(page %d)', 'academica' ), $paged );
 	}
 
+	/**
+	 * Filters the breadcrumb trail.
+	 *
+	 * @since 2.1.0
+	 *
+	 * @param array $items Items, each array( 'label' => string, 'url' => string ). The last one is the current page.
+	 */
 	return apply_filters( 'academica_breadcrumbs', $items );
 }
 endif;
@@ -1301,6 +1360,13 @@ function academica_the_footer_text( $date_fmt = 'Y', $echo = true ) {
 		'<a href="' . esc_url( 'https://www.wpzoom.com/' ) . '" rel="nofollow">WPZOOM</a>'
 	);
 
+	/**
+	 * Filters the theme credit in the footer bar.
+	 *
+	 * @since 2.1.0
+	 *
+	 * @param string $text Credit HTML.
+	 */
 	$html = apply_filters( 'academica_the_footer_text', $text );
 
 	if ( $echo ) {

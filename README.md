@@ -74,7 +74,57 @@ Copyright 2020-2024 The Atkinson Hyperlegible Next Project Authors
 License: SIL Open Font License 1.1, https://openfontlicense.org
 Source: https://github.com/googlefonts/atkinson-hyperlegible-next
 
+## Hooks ##
+
+Plugins can extend Academica through these hooks instead of overriding templates. Without a plugin they print nothing and change nothing. All names use the `academica_` prefix.
+
+### Actions ###
+
+| Hook | Where | Since |
+|---|---|---|
+| `academica_before_header` | After the skip link, before `<header>`. For a top bar or alert; give the output its own labelled landmark. | 3.1.0 |
+| `academica_header_inner_start` | Inside `<header>` (and the header image overlay), before the branding. | 3.1.0 |
+| `academica_header_inner_end` | Inside `<header>`, after the navigation. | 3.1.0 |
+| `academica_after_header` | After `</header>`, before `#wrap`. | 3.1.0 |
+| `academica_before_content` | First thing inside `<main id="main">`, on every template. For a hero or slideshow (check `is_front_page()`). | 3.1.0 |
+| `academica_after_content` | Last thing inside `<main>`. | 3.1.0 |
+| `academica_before_footer` | After `#wrap`, before `<footer>`. For a call-to-action band. | 3.1.0 |
+| `academica_after_footer` | After `</footer>`, before `wp_footer()`. | 3.1.0 |
+
+### Filters ###
+
+| Filter | Value | Since |
+|---|---|---|
+| `academica_primary_menu_args` | `wp_nav_menu()` arguments for the primary menu, e.g. a custom `walker` for a mega menu. Keep `menu_id` (`primary-menu`), which the mobile toggle uses. Not applied to the page-list fallback shown before a menu is assigned. | 3.1.0 |
+| `academica_header_variants` | Array of header variant slugs, default empty. Each adds an `academica-header-{slug}` body class (e.g. `sticky`, `over-hero`). | 3.1.0 |
+| `academica_header_classes` | Array of classes on the `<header>` element, default `clearfix`. | 3.1.0 |
+| `academica_footer_columns` | Widget area IDs shown as footer columns 3 onwards, default `sidebar-3`, `footer-4`. Columns 1 and 2 are fixed. | 3.1.0 |
+| `academica_blog_styles` | Blog style slug => label (Customize > Blog Options). The theme lays out `classic`, `compact` and `modern`; an added style shows the Classic list unless its plugin styles it. Keep `modern`, the fallback. | 3.1.0 |
+| `academica_blog_style` | The blog style used for the current request (must be a key of `academica_blog_styles`). | 3.1.0 |
+| `academica_post_layout_choices` | Post Layout value => label (block editor panel and Classic Editor box). An added value shows like Default unless its plugin handles it. | 3.1.0 |
+| `academica_color_schemes` | Colour schemes in Customize > Colors: slug => `label`, `header`, `footer`, `accent`, `text`. Check WCAG AA contrast. | 3.0.0 |
+| `academica_footer_copyright` | The copyright line HTML, after the tags are replaced. | 3.0.0 |
+| `academica_the_footer_text` | The theme credit HTML in the footer bar. | 2.1.0 |
+| `academica_breadcrumbs` | The breadcrumb items, each `label` and `url`. | 2.1.0 |
+| `academica_custom_header_args` | `add_theme_support( 'custom-header' )` arguments. | 2.1.0 |
+
+Example, a sticky header variant and a top bar:
+
+```php
+add_filter( 'academica_header_variants', function ( $variants ) {
+	$variants[] = 'sticky';
+	return $variants;
+} );
+
+add_action( 'academica_before_header', function () {
+	echo '<aside class="my-top-bar" aria-label="' . esc_attr__( 'Contact', 'my-plugin' ) . '">…</aside>';
+} );
+```
+
 ## Changelog ##
+
+### 3.1.0 ###
+* New: action hooks and filters for plugins: before/after the header, footer and main content, inside the header, the primary menu arguments (for a mega menu), header variant body classes, footer columns, blog styles, Post Layout choices. They change nothing on their own; see Hooks in README.md
 
 ### 3.0.2 ###
 * New: accessibility.txt with the theme's accessibility statement, testing method and where to get help (required for accessibility-ready themes)

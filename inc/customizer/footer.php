@@ -45,6 +45,13 @@ function academica_footer_copyright() {
 		$text
 	);
 
+	/**
+	 * Filters the copyright line in the footer bar, after the tags are replaced.
+	 *
+	 * @since 3.0.0
+	 *
+	 * @param string $text Copyright HTML. Passed through wp_kses_post() afterwards.
+	 */
 	return wp_kses_post( apply_filters( 'academica_footer_copyright', $text ) );
 }
 

@@ -26,11 +26,31 @@
     <!-- Skip links for accessibility -->
     <a class="skip-link screen-reader-text" href="#main"><?php _e( 'Skip to main content', 'academica' ); ?></a>
 
-	<?php $header_image = get_header_image(); ?>
+	<?php
+	/**
+	 * Fires after the skip link, before the site header.
+	 *
+	 * For a top bar or an alert banner. Output stays outside the <header>
+	 * landmark, so give it its own landmark or region with a label.
+	 *
+	 * @since 3.1.0
+	 */
+	do_action( 'academica_before_header' );
 
-	<header id="header" class="clearfix" <?php if ( ! empty( $header_image ) ) : ?> style="background-image: url('<?php echo esc_url( $header_image ); ?>');" <?php endif; ?>>
+	$header_image = get_header_image();
+	?>
+
+	<header id="header" class="<?php echo esc_attr( academica_header_classes() ); ?>" <?php if ( ! empty( $header_image ) ) : ?> style="background-image: url('<?php echo esc_url( $header_image ); ?>');" <?php endif; ?>>
 
 		<?php if ( ! empty( $header_image ) ) : ?><div class="header_overlay"><?php endif; ?>
+<?php
+/**
+ * Fires at the start of the site header, before the branding.
+ *
+ * @since 3.1.0
+ */
+do_action( 'academica_header_inner_start' );
+?>
 
 			<div class="inner-wrap">
 
@@ -50,13 +70,26 @@
 
 						<nav id="site-navigation" class="main-navbar" aria-label="<?php esc_attr_e( 'Primary Navigation', 'academica' ); ?>">
 							<?php
+							/**
+							 * Filters the arguments for the primary menu.
+							 *
+							 * For a mega menu: pass a custom 'walker'. Keep 'menu_id' so the
+							 * mobile menu toggle (aria-controls="primary-menu") still works.
+							 *
+							 * @since 3.1.0
+							 *
+							 * @param array $args wp_nav_menu() arguments.
+							 */
 							wp_nav_menu(
-								array(
-									'theme_location' => 'primary',
-									'container'      => false,
-									'menu_id'        => 'primary-menu',
-									'menu_class'     => 'nav navbar-nav primary-menu',
-									'fallback_cb'    => 'academica_primary_menu_fallback',
+								apply_filters(
+									'academica_primary_menu_args',
+									array(
+										'theme_location' => 'primary',
+										'container'      => false,
+										'menu_id'        => 'primary-menu',
+										'menu_class'     => 'nav navbar-nav primary-menu',
+										'fallback_cb'    => 'academica_primary_menu_fallback',
+									)
 								)
 							);
 							?>
@@ -71,11 +104,37 @@
 				</div><!-- end .inner-wrap -->
 
 			</div><!-- end #main-nav -->
+<?php
+/**
+ * Fires at the end of the site header, after the navigation.
+ *
+ * @since 3.1.0
+ */
+do_action( 'academica_header_inner_end' );
+?>
 
 		<?php if ( ! empty( $header_image ) ) : ?></div><!-- end .header_overlay --><?php endif; ?>
 
 	</header><!-- end #header -->
+<?php
+/**
+ * Fires after the site header, before the page wrapper.
+ *
+ * @since 3.1.0
+ */
+do_action( 'academica_after_header' );
+?>
 
 	<div id="wrap">
 		
-		<main id="main" class="site-main" role="main">
+		<main id="main" class="site-main" role="main"><?php
+/**
+ * Fires at the start of the main content area, inside <main>.
+ *
+ * For a hero or slideshow (check is_front_page() in the callback). It sits
+ * inside the main landmark, so the skip link leads to it.
+ *
+ * @since 3.1.0
+ */
+do_action( 'academica_before_content' );
+?>

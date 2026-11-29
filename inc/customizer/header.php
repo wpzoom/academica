@@ -45,6 +45,13 @@ function academica_custom_header_setup() {
 		'admin-preview-callback' => 'academica_admin_header_image',
 	);
 
+	/**
+	 * Filters the custom header arguments (Appearance > Customize > Header Image).
+	 *
+	 * @since 2.1.0
+	 *
+	 * @param array $args add_theme_support( 'custom-header' ) arguments.
+	 */
 	$args = apply_filters( 'academica_custom_header_args', $args );
 
 	add_theme_support( 'custom-header', $args );
@@ -173,6 +180,65 @@ endif; // academica_header_style
  */
 function academica_show_header_search() {
 	return (bool) get_theme_mod( 'academica_header_search', true );
+}
+
+/**
+ * Header variants in use, such as "sticky" or "over-hero".
+ *
+ * The theme adds none itself. Each variant becomes an `academica-header-{variant}`
+ * body class, so a plugin's styles and scripts have one place to check.
+ *
+ * @since 3.1.0
+ *
+ * @return string[] Variant slugs.
+ */
+function academica_header_variants() {
+	/**
+	 * Filters the header variants in use.
+	 *
+	 * Example: return array( 'sticky' ) to add the `academica-header-sticky` body class.
+	 *
+	 * @since 3.1.0
+	 *
+	 * @param string[] $variants Variant slugs. Default empty.
+	 */
+	$variants = (array) apply_filters( 'academica_header_variants', array() );
+	return array_values( array_filter( array_map( 'sanitize_html_class', $variants ) ) );
+}
+
+/**
+ * Adds a body class for each header variant.
+ *
+ * @since 3.1.0
+ *
+ * @param array $classes Body classes.
+ * @return array
+ */
+function academica_header_variant_body_class( $classes ) {
+	foreach ( academica_header_variants() as $variant ) {
+		$classes[] = 'academica-header-' . $variant;
+	}
+	return $classes;
+}
+add_filter( 'body_class', 'academica_header_variant_body_class' );
+
+/**
+ * Classes for the site <header> element.
+ *
+ * @since 3.1.0
+ *
+ * @return string Space-separated classes.
+ */
+function academica_header_classes() {
+	/**
+	 * Filters the classes on the site <header> element.
+	 *
+	 * @since 3.1.0
+	 *
+	 * @param string[] $classes Header classes. Default 'clearfix'.
+	 */
+	$classes = (array) apply_filters( 'academica_header_classes', array( 'clearfix' ) );
+	return implode( ' ', array_unique( array_filter( array_map( 'sanitize_html_class', $classes ) ) ) );
 }
 
 /**

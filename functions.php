@@ -666,12 +666,60 @@ endif; // academica_continue_reading_link
  * Adds a pretty "Continue Reading" link to custom post excerpts.
  */
 function academica_custom_excerpt_more( $output ) {
-	if ( has_excerpt() && ! is_attachment() ) {
+	// The Post Excerpt block has its own "read more" setting, so leave its excerpt alone.
+	if ( has_excerpt() && ! is_attachment() && ! academica_in_post_excerpt_block() ) {
 		$output .= academica_continue_reading_link();
 	}
 	return $output;
 }
 add_filter( 'get_the_excerpt', 'academica_custom_excerpt_more' );
+
+/**
+ * Whether a Post Excerpt block is being rendered (or set that state).
+ *
+ * @since 3.1.0
+ *
+ * @param bool|null $set True or false to set the state, null to read it.
+ * @return bool
+ */
+function academica_in_post_excerpt_block( $set = null ) {
+	static $rendering = false;
+	if ( null !== $set ) {
+		$rendering = (bool) $set;
+	}
+	return $rendering;
+}
+
+/**
+ * Mark the start of a Post Excerpt block.
+ *
+ * @since 3.1.0
+ *
+ * @param string|null $pre_render Pre-rendered content, passed through.
+ * @param array       $block      Parsed block.
+ * @return string|null
+ */
+function academica_post_excerpt_block_start( $pre_render, $block ) {
+	if ( isset( $block['blockName'] ) && 'core/post-excerpt' === $block['blockName'] ) {
+		academica_in_post_excerpt_block( true );
+	}
+	return $pre_render;
+}
+add_filter( 'pre_render_block', 'academica_post_excerpt_block_start', 10, 2 );
+
+/**
+ * Mark the end of a Post Excerpt block.
+ *
+ * @since 3.1.0
+ *
+ * @param string $content Block HTML, passed through.
+ * @return string
+ */
+function academica_post_excerpt_block_end( $content ) {
+	academica_in_post_excerpt_block( false );
+	return $content;
+}
+add_filter( 'render_block_core/post-excerpt', 'academica_post_excerpt_block_end' );
 
 /**
  * Adds layout classes to the <body> element

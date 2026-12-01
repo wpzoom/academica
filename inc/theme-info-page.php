@@ -335,7 +335,23 @@ function academica_admin_page_header( $current = 'dashboard' ) {
 					<ul class="wpz-onboard_tabs">
                         <li class="wpz-onboard_tab wpz-onboard_tab-quick-start"><a href="<?php echo esc_url( $academica_base ); ?>#quick-start" title="<?php esc_attr_e( 'Quick Start', 'academica' ); ?>"><svg width="18" height="18" viewBox="0 0 13 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0.166992 14.5V0.333332H7.66699L8.00033 2H12.667V10.3333H6.83366L6.50033 8.66667H1.83366V14.5H0.166992ZM8.20866 8.66667H11.0003V3.66667H6.62533L6.29199 2H1.83366V7H7.87533L8.20866 8.66667Z" fill="#000"></path></svg> <?php esc_html_e( 'Quick Start', 'academica' ); ?></a></li>
 
+						<?php if ( academica_show_pro_upsells() ) : ?>
                         <li class="wpz-onboard_tab wpz-onboard_tab-theme-child"><a href="<?php echo esc_url( $academica_base ); ?>#vs-pro" title="<?php esc_attr_e( 'Free vs. PRO', 'academica' ); ?>"><svg fill="none" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path clip-rule="evenodd" d="M15 5.75C11.5482 5.75 8.75 8.54822 8.75 12C8.75 15.4518 11.5482 18.25 15 18.25C15.9599 18.25 16.8674 18.0341 17.6782 17.6489C18.0523 17.4712 18.4997 17.6304 18.6774 18.0045C18.8552 18.3787 18.696 18.8261 18.3218 19.0038C17.3141 19.4825 16.1873 19.75 15 19.75C10.7198 19.75 7.25 16.2802 7.25 12C7.25 7.71979 10.7198 4.25 15 4.25C19.2802 4.25 22.75 7.71979 22.75 12C22.75 12.7682 22.638 13.5115 22.429 14.2139C22.3108 14.6109 21.8932 14.837 21.4962 14.7188C21.0992 14.6007 20.8731 14.1831 20.9913 13.7861C21.1594 13.221 21.25 12.6218 21.25 12C21.25 8.54822 18.4518 5.75 15 5.75Z" fill="black" fill-rule="evenodd"/><path clip-rule="evenodd" d="M5.25 5C5.25 4.58579 5.58579 4.25 6 4.25H15C15.4142 4.25 15.75 4.58579 15.75 5C15.75 5.41421 15.4142 5.75 15 5.75H6C5.58579 5.75 5.25 5.41421 5.25 5Z" fill="black" fill-rule="evenodd"/><path clip-rule="evenodd" d="M4.75 8.5C4.75 8.08579 5.08579 7.75 5.5 7.75H8.5C8.91421 7.75 9.25 8.08579 9.25 8.5C9.25 8.91421 8.91421 9.25 8.5 9.25H5.5C5.08579 9.25 4.75 8.91421 4.75 8.5Z" fill="black" fill-rule="evenodd"/><path clip-rule="evenodd" d="M1.25 8.5C1.25 8.08579 1.58579 7.75 2 7.75H3.5C3.91421 7.75 4.25 8.08579 4.25 8.5C4.25 8.91421 3.91421 9.25 3.5 9.25H2C1.58579 9.25 1.25 8.91421 1.25 8.5Z" fill="black" fill-rule="evenodd"/><path clip-rule="evenodd" d="M3.25 12.5C3.25 12.0858 3.58579 11.75 4 11.75H8C8.41421 11.75 8.75 12.0858 8.75 12.5C8.75 12.9142 8.41421 13.25 8 13.25H4C3.58579 13.25 3.25 12.9142 3.25 12.5Z" fill="black" fill-rule="evenodd"/><path clip-rule="evenodd" d="M12.376 8.58397C12.5151 8.37533 12.7492 8.25 13 8.25H17C17.2508 8.25 17.4849 8.37533 17.624 8.58397L19.624 11.584C19.792 11.8359 19.792 12.1641 19.624 12.416L17.624 15.416C17.4849 15.6247 17.2508 15.75 17 15.75H13C12.7492 15.75 12.5151 15.6247 12.376 15.416L10.376 12.416C10.208 12.1641 10.208 11.8359 10.376 11.584L12.376 8.58397ZM13.4014 9.75L11.9014 12L13.4014 14.25H16.5986L18.0986 12L16.5986 9.75H13.4014Z" fill="black" fill-rule="evenodd"/></svg> <?php esc_html_e( 'Free vs. PRO', 'academica' ); ?></a></li>
+<?php // phpcs:ignore Generic.WhiteSpace.ScopeIndent.Incorrect -- at the line start, so the markup is unchanged.
+	endif;
+
+	/**
+	 * Fires after the Quick Start tab of the Academica admin pages, before the
+	 * other tabs, so a plugin can put the tab for its own page second.
+	 *
+	 * Print an <li class="wpz-onboard_tab"> with a link, as for
+	 * academica_admin_page_tabs.
+	 *
+	 * @since 3.1.0
+	 *
+	 * @param string $current Page being viewed.
+	 */
+	do_action( 'academica_admin_page_tabs_primary', $current ); // phpcs:ignore Squiz.PHP.EmbeddedPhp.ContentBeforeEnd -- closes on this line, so the markup is unchanged. ?>
 
                         <li class="wpz-onboard_tab wpz-onboard_tab-demo<?php echo 'demo' === $current ? ' ui-tabs-active ui-state-active' : ''; ?>"><a href="<?php echo esc_url( admin_url( 'admin.php?page=academica-demo' ) ); ?>" title="<?php esc_attr_e( 'Import Demo', 'academica' ); ?>"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> <?php esc_html_e( 'Import Demo', 'academica' ); ?></a></li>
                         <li class="wpz-onboard_tab wpz-onboard_tab-plugins<?php echo 'plugins' === $current ? ' ui-tabs-active ui-state-active' : ''; ?>"><a href="<?php echo esc_url( admin_url( 'admin.php?page=academica-plugins' ) ); ?>" title="<?php esc_attr_e( 'Recommended Plugins', 'academica' ); ?>"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0V7Zm6 10v5" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> <?php esc_html_e( 'Recommended Plugins', 'academica' ); ?></a></li>
@@ -435,6 +451,27 @@ function academica_display_demo_page() {
 }
 
 /**
+ * Whether the admin pages show what Academica PRO adds and links to buy it:
+ * the "Free vs. PRO" tab, the PRO section and button on Quick Start, and the
+ * Academica PRO box at the side.
+ *
+ * @since 3.1.0
+ *
+ * @return bool
+ */
+function academica_show_pro_upsells() {
+	/**
+	 * Filters whether the admin pages show the Academica PRO sections and links.
+	 * Academica PRO returns false, since the site already has it.
+	 *
+	 * @since 3.1.0
+	 *
+	 * @param bool $show Whether to show them. Default true.
+	 */
+	return (bool) apply_filters( 'academica_show_pro_upsells', true );
+}
+
+/**
  * Theme dashboard page.
  *
  * @return void
@@ -470,9 +507,11 @@ function academica_display_theme_page() {
 											<?php esc_html_e( 'Customize Academica &rarr;', 'academica' ); ?>
 										</a>
 
+										<?php if ( academica_show_pro_upsells() ) : ?>
 										<a href="<?php echo esc_url( $academica_pro_url ); ?>" target="_blank" class="button button-secondary">
 											<?php esc_html_e( 'Get the PRO version &rarr;', 'academica' ); ?>
 										</a>
+										<?php endif; ?>
 									</p>
 
 								</div>
@@ -552,6 +591,7 @@ function academica_display_theme_page() {
 
 								</div><!-- /.theme-info-wrap -->
 
+								<?php if ( academica_show_pro_upsells() ) : ?>
 								<div class="theme-info-wrap">
 
                                         <h3 class="wpz-onboard_content-main-title"><svg fill="none" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path clip-rule="evenodd" d="M15 5.75C11.5482 5.75 8.75 8.54822 8.75 12C8.75 15.4518 11.5482 18.25 15 18.25C15.9599 18.25 16.8674 18.0341 17.6782 17.6489C18.0523 17.4712 18.4997 17.6304 18.6774 18.0045C18.8552 18.3787 18.696 18.8261 18.3218 19.0038C17.3141 19.4825 16.1873 19.75 15 19.75C10.7198 19.75 7.25 16.2802 7.25 12C7.25 7.71979 10.7198 4.25 15 4.25C19.2802 4.25 22.75 7.71979 22.75 12C22.75 12.7682 22.638 13.5115 22.429 14.2139C22.3108 14.6109 21.8932 14.837 21.4962 14.7188C21.0992 14.6007 20.8731 14.1831 20.9913 13.7861C21.1594 13.221 21.25 12.6218 21.25 12C21.25 8.54822 18.4518 5.75 15 5.75Z" fill="black" fill-rule="evenodd"/><path clip-rule="evenodd" d="M5.25 5C5.25 4.58579 5.58579 4.25 6 4.25H15C15.4142 4.25 15.75 4.58579 15.75 5C15.75 5.41421 15.4142 5.75 15 5.75H6C5.58579 5.75 5.25 5.41421 5.25 5Z" fill="black" fill-rule="evenodd"/><path clip-rule="evenodd" d="M4.75 8.5C4.75 8.08579 5.08579 7.75 5.5 7.75H8.5C8.91421 7.75 9.25 8.08579 9.25 8.5C9.25 8.91421 8.91421 9.25 8.5 9.25H5.5C5.08579 9.25 4.75 8.91421 4.75 8.5Z" fill="black" fill-rule="evenodd"/><path clip-rule="evenodd" d="M1.25 8.5C1.25 8.08579 1.58579 7.75 2 7.75H3.5C3.91421 7.75 4.25 8.08579 4.25 8.5C4.25 8.91421 3.91421 9.25 3.5 9.25H2C1.58579 9.25 1.25 8.91421 1.25 8.5Z" fill="black" fill-rule="evenodd"/><path clip-rule="evenodd" d="M3.25 12.5C3.25 12.0858 3.58579 11.75 4 11.75H8C8.41421 11.75 8.75 12.0858 8.75 12.5C8.75 12.9142 8.41421 13.25 8 13.25H4C3.58579 13.25 3.25 12.9142 3.25 12.5Z" fill="black" fill-rule="evenodd"/><path clip-rule="evenodd" d="M12.376 8.58397C12.5151 8.37533 12.7492 8.25 13 8.25H17C17.2508 8.25 17.4849 8.37533 17.624 8.58397L19.624 11.584C19.792 11.8359 19.792 12.1641 19.624 12.416L17.624 15.416C17.4849 15.6247 17.2508 15.75 17 15.75H13C12.7492 15.75 12.5151 15.6247 12.376 15.416L10.376 12.416C10.208 12.1641 10.208 11.8359 10.376 11.584L12.376 8.58397ZM13.4014 9.75L11.9014 12L13.4014 14.25H16.5986L18.0986 12L16.5986 9.75H13.4014Z" fill="black" fill-rule="evenodd"/></svg>  <?php esc_html_e( 'Premium Features', 'academica' ); ?></h3>
@@ -614,9 +654,11 @@ function academica_display_theme_page() {
 									</a>
 
 								</div><!-- /.theme-info-wrap -->
+								<?php endif; ?>
 
 							</div>
 
+							<?php if ( academica_show_pro_upsells() ) : ?>
 							<div id="vs-pro" class="wpz-onboard_content-main-tab">
 
 								<div class="theme-info-wrap">
@@ -723,11 +765,13 @@ function academica_display_theme_page() {
 
 								</div>
 							</div>
+							<?php endif; ?>
 
 						</div>
 
 						<div class="wpz-onboard_content-side">
 
+							<?php if ( academica_show_pro_upsells() ) : ?>
                             <div class="wpz-onboard_content-side-section discover-premium">
                                 <h3 class="wpz-onboard_content-side-section-title icon-docs">
                                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -748,6 +792,7 @@ function academica_display_theme_page() {
 								</div>
 
 							</div>
+							<?php endif; ?>
 
                             <div class="wpz-onboard_content-side-section">
                                 <h3 class="wpz-onboard_content-side-section-title icon-docs">

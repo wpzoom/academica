@@ -10,6 +10,7 @@ if ( ! isset( $content_width ) )
 require get_template_directory() . '/inc/customizer/bootstrap.php';
 require get_template_directory() . '/inc/customizer/color-schemes.php';
 require get_template_directory() . '/inc/customizer/footer.php';
+require get_template_directory() . '/inc/customizer/widget-shortcuts.php';
 require get_template_directory() . '/inc/back-to-top.php';
 require get_template_directory() . '/inc/starter-content.php';
 

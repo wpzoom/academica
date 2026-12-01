@@ -177,7 +177,7 @@ function academica_color_scheme_controls_js() {
 		'academica-customize-controls',
 		get_template_directory_uri() . '/js/customize-controls.js',
 		array( 'customize-controls' ),
-		wp_get_theme()->get( 'Version' ),
+		wp_get_theme( get_template() )->get( 'Version' ) . '.' . filemtime( get_template_directory() . '/js/customize-controls.js' ),
 		true
 	);
 	wp_localize_script( 'academica-customize-controls', 'academicaColorSchemes', academica_color_schemes() );

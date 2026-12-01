@@ -33,6 +33,16 @@
 		return String( value || '' ).toLowerCase();
 	}
 
+	// A widget area's button in the preview: open that area's widgets.
+	api.bind( 'ready', function () {
+		api.previewer.bind( 'academica-focus-widget-area', function ( sidebarId ) {
+			var section = api.section( 'sidebar-widgets-' + sidebarId );
+			if ( section ) {
+				section.focus();
+			}
+		} );
+	} );
+
 	api.bind( 'ready', function () {
 		var scheme = api( 'academica_color_scheme' );
 		if ( ! scheme ) {

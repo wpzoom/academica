@@ -58,6 +58,7 @@ Source: https://github.com/googlefonts/atkinson-hyperlegible-next
 * New: action hooks and filters for plugins: before/after the header, footer and main content, inside the header, the primary menu arguments (for a mega menu), header variant body classes, footer columns, blog styles, Post Layout choices, and a tab and the dashboard layout for plugin pages under the Academica menu. They change nothing on their own; see Hooks in README.md
 * Fixed: in the Customizer, choosing a colour scheme now also changes the footer when a footer colour was saved before, and clicking the chosen scheme again puts all of its colours back.
 * New: the academica_show_pro_upsells filter hides the Free vs. PRO tab and the Academica PRO sections and links in the admin pages, and the academica_admin_page_tabs_primary action lets a plugin add the second tab. The academica_admin_page_edition filter changes the "Lite" label beside the theme name.
+* New: in the Customizer preview, each widget area has a button with its name that opens that area's widgets.
 
 = 3.0.2 =
 * New: accessibility.txt with the theme's accessibility statement, testing method and where to get help (required for accessibility-ready themes)

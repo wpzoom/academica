@@ -55,6 +55,7 @@ do_action( 'academica_before_footer' );
 					<?php if ( is_active_sidebar( 'footer-brand' ) ) : ?>
 						<?php dynamic_sidebar( 'footer-brand' ); ?>
 					<?php else : ?>
+						<?php echo academica_widget_area_shortcut( 'footer-brand' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the function. ?>
 						<p class="site-footer__name"><a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home"><?php bloginfo( 'name' ); ?></a></p>
 						<?php if ( get_bloginfo( 'description' ) ) : ?>
 							<p class="site-footer__tagline"><?php bloginfo( 'description' ); ?></p>
@@ -68,6 +69,7 @@ do_action( 'academica_before_footer' );
 					<?php if ( is_active_sidebar( 'footer-2' ) ) : ?>
 						<?php dynamic_sidebar( 'footer-2' ); ?>
 					<?php else : ?>
+						<?php echo academica_widget_area_shortcut( 'footer-2' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the function. ?>
 						<nav class="site-footer__links" aria-label="<?php esc_attr_e( 'Quick links', 'academica' ); ?>">
 							<h2 class="site-footer__heading"><?php esc_html_e( 'Quick links', 'academica' ); ?></h2>
 							<ul class="site-footer__list">

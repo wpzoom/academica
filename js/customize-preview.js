@@ -47,10 +47,11 @@
 		} );
 	} );
 
-	// Empty footer colour = follow the header colour (CSS fallback).
+	// Empty footer colour = follow the header colour. Set it here too: removing
+	// the variable would leave a saved footer colour from the page's own CSS.
 	api( 'footer-background-color', function ( setting ) {
 		setting.bind( function ( value ) {
-			setVar( '--ask-footer', value );
+			setVar( '--ask-footer', value || 'var(--ask-header, #1b4f8f)' );
 		} );
 	} );
 

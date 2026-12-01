@@ -325,10 +325,20 @@ add_action( 'admin_enqueue_scripts', 'academica_admin_page_scripts' );
 function academica_admin_page_header( $current = 'dashboard' ) {
 	// On the dashboard the Quick Start / Free vs. PRO tabs switch in place; elsewhere they link back to it.
 	$academica_base = 'dashboard' === $current ? '' : admin_url( 'admin.php?page=academica' );
+
+	/**
+	 * Filters the label beside the theme name at the top of the admin pages.
+	 * Academica PRO changes it to "PRO".
+	 *
+	 * @since 3.1.0
+	 *
+	 * @param string $edition Label. Default "Lite".
+	 */
+	$academica_edition = (string) apply_filters( 'academica_admin_page_edition', __( 'Lite', 'academica' ) );
 	?>
 				<div class="wpz-onboard_header">
 					<div class="wpz-onboard_title-wrapper">
-						<h1 class="wpz-onboard_title"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 3 1 8.5 12 14l9-4.5V16h2V8.5L12 3Zm-7 9.2v4.3c0 1.9 3.1 3.5 7 3.5s7-1.6 7-3.5v-4.3L12 15.7 5 12.2Z" fill="#1b4f8f"/></svg> <?php esc_html_e( 'Academica', 'academica' ); ?> <span><?php esc_html_e( 'Lite', 'academica' ); ?></span></h1>
+						<h1 class="wpz-onboard_title"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 3 1 8.5 12 14l9-4.5V16h2V8.5L12 3Zm-7 9.2v4.3c0 1.9 3.1 3.5 7 3.5s7-1.6 7-3.5v-4.3L12 15.7 5 12.2Z" fill="#1b4f8f"/></svg> <?php esc_html_e( 'Academica', 'academica' ); ?> <span><?php echo esc_html( $academica_edition ); ?></span></h1>
 						<h2 class="wpz-onboard_framework-version">v <?php echo esc_html( wp_get_theme( get_template() )->get( 'Version' ) ); ?></h2>
 					</div>
 

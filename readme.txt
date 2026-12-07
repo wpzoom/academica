@@ -2,7 +2,7 @@
 Contributors: WPZOOM
 Requires at least: 6.6
 Tested up to: 7.2
-Version: 3.0.2
+Version: 3.1.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Tags: education, blog, news, two-columns, three-columns, left-sidebar, right-sidebar, accessibility-ready, block-patterns, wide-blocks, custom-logo, custom-header, custom-menu, custom-background, custom-colors, editor-style, featured-images, footer-widgets, full-width-template, sticky-post, threaded-comments, translation-ready, rtl-language-support
@@ -55,10 +55,16 @@ Source: https://github.com/googlefonts/atkinson-hyperlegible-next
 == Changelog ==
 
 = 3.1.0 =
-* New: action hooks and filters for plugins: before/after the header, footer and main content, inside the header, the primary menu arguments (for a mega menu), header variant body classes, footer columns, blog styles, Post Layout choices, and a tab and the dashboard layout for plugin pages under the Academica menu. They change nothing on their own; see Hooks in README.md
-* Fixed: in the Customizer, choosing a colour scheme now also changes the footer when a footer colour was saved before, and clicking the chosen scheme again puts all of its colours back.
-* New: the academica_show_pro_upsells filter hides the Free vs. PRO tab and the Academica PRO sections and links in the admin pages, and the academica_admin_page_tabs_primary action lets a plugin add the second tab. The academica_admin_page_edition filter changes the "Lite" label beside the theme name.
-* New: in the Customizer preview, each widget area has a button with its name that opens that area's widgets.
+* New: a sneak peek of the new Academica PRO on the theme dashboard, with a waiting list form
+* New: action hooks and filters for plugins: before/after the header, footer and main content, inside the header, the primary menu arguments (for a mega menu), header variant body classes, footer columns, blog styles, Post Layout choices, and tabs, PRO sections and the dashboard layout for plugin pages in the admin. They change nothing on their own; see Hooks in README.md
+* New: in the Customizer preview, each widget area has a button with its name that opens that area's widgets
+* Improved: Import Demo offers Academica Companion once it can import demos
+* Improved: the welcome notice offers to install the free Academica Companion plugin
+* Improved: the theme dashboard has the new Academica logo and icons, and one welcome box with a demo preview
+* Improved: one top-level heading on the front page, and a name for each search form
+* Improved: the starter content puts "Contact us" in footer column 3, so the opening hours no longer show twice
+* Fixed: the Post Excerpt block no longer adds "Continue reading" to manual excerpts
+* Fixed: choosing a colour scheme in the Customizer also changes the footer when a footer colour was saved before, and clicking the chosen scheme again puts all of its colours back
 
 = 3.0.2 =
 * New: accessibility.txt with the theme's accessibility statement, testing method and where to get help (required for accessibility-ready themes)

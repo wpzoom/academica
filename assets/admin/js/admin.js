@@ -24,7 +24,7 @@
 		}
 
 		// One-click "install and activate" buttons, then go to the page that uses the plugin:
-		// Inspiro Starter Sites (Import Demo page) and Academica Companion (Quick Start).
+		// Inspiro Starter Sites (Import Demo page) and Academica Companion (Quick Start and Import Demo).
 		$( '#academica-install-starter-sites, .academica-install-plugin' ).on( 'click', function () {
 			var $btn = $( this );
 			var $err = $btn.is( '#academica-install-starter-sites' ) ? $( '.academica-install-starter-sites-error' ) : $btn.closest( '.theme-info-wrap' ).find( '.academica-install-plugin-error' );
@@ -35,7 +35,8 @@
 
 			$.post( settings.ajaxUrl, {
 				action: $btn.data( 'action' ) || 'academica_install_starter_sites',
-				security: $btn.data( 'nonce' ) || settings.starterSitesNonce
+				security: $btn.data( 'nonce' ) || settings.starterSitesNonce,
+				to: $btn.data( 'to' ) || ''
 			} ).done( function ( res ) {
 				if ( res && res.success ) {
 					window.location.href = res.data.redirect;

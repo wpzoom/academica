@@ -81,6 +81,32 @@ if ( ! function_exists( 'academica_hide_notice' ) ) {
 }
 add_action( 'wp_loaded', 'academica_hide_notice' );
 
+if ( ! function_exists( 'academica_welcome_notice_companion_url' ) ) {
+	/**
+	 * Where the welcome notice's Academica Companion button goes: WordPress's own install or
+	 * activate screen, or '' when Companion is active, can't be offered or the user can't install plugins.
+	 *
+	 * @return string
+	 */
+	function academica_welcome_notice_companion_url() {
+		if ( ! function_exists( 'academica_get_plugin_file' ) || ! function_exists( 'academica_companion_available' ) || academica_is_plugin_active( 'academica-companion' ) ) {
+			return '';
+		}
+
+		$file = academica_get_plugin_file( 'academica-companion' );
+
+		if ( $file ) {
+			return current_user_can( 'activate_plugins' ) ? wp_nonce_url( admin_url( 'plugins.php?action=activate&plugin=' . rawurlencode( $file ) ), 'activate-plugin_' . $file ) : '';
+		}
+
+		if ( ! current_user_can( 'install_plugins' ) || ! academica_companion_available() ) {
+			return '';
+		}
+
+		return wp_nonce_url( admin_url( 'update.php?action=install-plugin&plugin=academica-companion' ), 'install-plugin_academica-companion' );
+	}
+}
+
 if ( ! function_exists( 'academica_welcome_notice' ) ) {
 	/**
 	 * Content of Welcome Notice in WordPress Dashboard
@@ -89,6 +115,7 @@ if ( ! function_exists( 'academica_welcome_notice' ) ) {
 	 */
 	function academica_welcome_notice() {
 		$dashboard_url = admin_url( 'admin.php?page=academica' );
+		$companion_url = academica_welcome_notice_companion_url();
 		?>
 		<div class="notice wpz-welcome-notice">
 			<a class="notice-dismiss wpz-welcome-notice-hide" href="<?php echo esc_url( wp_nonce_url( remove_query_arg( array( 'activated' ), add_query_arg( 'academica-hide-notice', 'welcome' ) ), 'academica_hide_notices_nonce', '_academica_notice_nonce' ) ); ?>">
@@ -115,14 +142,22 @@ if ( ! function_exists( 'academica_welcome_notice' ) ) {
 				);
 				?>
 				</p>
+				<?php if ( $companion_url ) : ?>
+					<p><?php esc_html_e( 'The free Academica Companion plugin adds events, a people directory and an alert banner. The theme works without it.', 'academica' ); ?></p>
+				<?php endif; ?>
 				<div class="wpz-welcome-notice-button">
-					<a class="button button-primary" href="<?php echo esc_url( $dashboard_url ); ?>">
+					<?php if ( $companion_url ) : ?>
+						<a class="button button-primary" href="<?php echo esc_url( $companion_url ); ?>">
+							<?php echo academica_get_plugin_file( 'academica-companion' ) ? esc_html__( 'Activate Academica Companion', 'academica' ) : esc_html__( 'Install Academica Companion', 'academica' ); ?>
+						</a>
+					<?php endif; ?>
+					<a class="button <?php echo $companion_url ? 'button-secondary' : 'button-primary'; ?>" href="<?php echo esc_url( $dashboard_url ); ?>">
 						<?php
 						/* translators: %s: Academica theme */
 						printf( esc_html__( '%s Dashboard &rarr;', 'academica' ), 'Academica' );
 						?>
 					</a>
-					<?php if ( current_user_can( 'manage_options' ) ) : ?>
+					<?php if ( ! $companion_url && current_user_can( 'manage_options' ) ) : ?>
 						<a class="button button-secondary" href="<?php echo esc_url( admin_url( 'admin.php?page=academica-demo' ) ); ?>">
 							<?php esc_html_e( 'Import Demo &rarr;', 'academica' ); ?>
 						</a>

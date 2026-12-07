@@ -18,7 +18,7 @@ $academica_is_fresh_site = ( is_home() && ! is_paged() && current_user_can( 'pub
 		<p class="no-results__text">
 			<?php
 			if ( $academica_has_kit ) {
-				esc_html_e( 'There is nothing published yet. Build a ready-made site for your school, college or organisation in one click, with a home page, events calendar and people directory, or start by writing your first post.', 'academica' );
+				esc_html_e( 'There is nothing published yet. Import a complete demo site for your school, college or organisation and replace its text with your own, or start by writing your first post.', 'academica' );
 			} else {
 				esc_html_e( 'There is nothing published yet. Import the demo content to start from a ready-made site for your school, college or organisation, or start by writing your first post.', 'academica' );
 			}
@@ -27,7 +27,7 @@ $academica_is_fresh_site = ( is_home() && ! is_paged() && current_user_can( 'pub
 
 		<p class="no-results__actions">
 			<?php if ( $academica_has_kit ) : ?>
-				<a class="academica-button" href="<?php echo esc_url( function_exists( 'academica_school_kit_setup_url' ) ? academica_school_kit_setup_url() : admin_url( 'admin.php?page=academica-setup' ) ); ?>"><?php esc_html_e( 'Build my site', 'academica' ); ?></a>
+				<a class="academica-button" href="<?php echo esc_url( function_exists( 'academica_school_kit_setup_url' ) ? academica_school_kit_setup_url() : admin_url( 'admin.php?page=academica-setup' ) ); ?>"><?php esc_html_e( 'Import a demo', 'academica' ); ?></a>
 			<?php elseif ( current_user_can( 'edit_theme_options' ) ) : ?>
 				<a class="academica-button" href="<?php echo esc_url( admin_url( 'admin.php?page=academica-demo' ) ); ?>"><?php esc_html_e( 'Import demo content', 'academica' ); ?></a>
 			<?php endif; ?>

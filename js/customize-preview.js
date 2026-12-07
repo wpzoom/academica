@@ -6,6 +6,15 @@
 	'use strict';
 
 	var root = document.documentElement;
+
+	// The button on a widget area: ask the Customizer to open that area's widgets.
+	document.addEventListener( 'click', function ( event ) {
+		var button = event.target.closest ? event.target.closest( '.academica-area-shortcut' ) : null;
+		if ( button ) {
+			event.preventDefault();
+			api.preview.send( 'academica-focus-widget-area', button.getAttribute( 'data-widget-area' ) );
+		}
+	} );
 	var DEFAULT = '#1b4f8f';
 
 	// Same maths as academica_darken_hex() in PHP: mix with black.
@@ -47,10 +56,11 @@
 		} );
 	} );
 
-	// Empty footer colour = follow the header colour (CSS fallback).
+	// Empty footer colour = follow the header colour. Set it here too: removing
+	// the variable would leave a saved footer colour from the page's own CSS.
 	api( 'footer-background-color', function ( setting ) {
 		setting.bind( function ( value ) {
-			setVar( '--ask-footer', value );
+			setVar( '--ask-footer', value || 'var(--ask-header, #1b4f8f)' );
 		} );
 	} );
 

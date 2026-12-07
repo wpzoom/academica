@@ -20,8 +20,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @return void
  */
 function academica_theme_info_page() {
-	// Graduation cap icon (SVG).
-	$icon = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iYmxhY2siIGQ9Ik0xMiAzIDEgOC41IDEyIDE0bDktNC41VjE2aDJWOC41TDEyIDNabS03IDkuMnY0LjNjMCAxLjkgMy4xIDMuNSA3IDMuNXM3LTEuNiA3LTMuNXYtNC4zTDEyIDE1LjcgNSAxMi4yWiIvPjwvc3ZnPg==';
+	// The Academica "A" (SVG), in one colour so WordPress can tint it to the admin colour scheme.
+	$icon = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2Ij48cGF0aCBmaWxsPSJibGFjayIgZD0iTTUxIDE4NkwxMDcuMDU0IDM4SDE0OC40ODVMMjA0Ljc2IDE4NkgxNjMuNTUxTDE1NS4xMzIgMTYwLjc0M0gxMDAuNDA3TDkyLjIwOTYgMTg2SDUxWk0xMTAuMzc3IDEzMC4zODlIMTQ1LjE2MkwxMjcuNjU5IDc4LjEwMThMMTEwLjM3NyAxMzAuMzg5WiIvPjxyZWN0IGZpbGw9ImJsYWNrIiB4PSI1MSIgeT0iMjAwIiB3aWR0aD0iMTU0IiBoZWlnaHQ9IjE4Ii8+PC9zdmc+';
 
 	add_menu_page( // phpcs:ignore WPThemeReview.PluginTerritory.NoAddAdminPages.add_menu_pages_add_menu_page
 		esc_html__( 'Academica Theme Dashboard', 'academica' ),
@@ -189,18 +189,50 @@ function academica_companion_available() {
 	if ( function_exists( 'academica_get_plugin_file' ) && academica_get_plugin_file( 'academica-companion' ) ) {
 		return true;
 	}
-	$listed = get_transient( 'academica_companion_on_wporg' );
-	if ( false === $listed ) {
-		require_once ABSPATH . 'wp-admin/includes/plugin-install.php';
-		$api    = plugins_api( 'plugin_information', array( 'slug' => 'academica-companion', 'fields' => array( 'sections' => false ) ) );
-		$listed = is_wp_error( $api ) ? 'no' : 'yes';
-		set_transient( 'academica_companion_on_wporg', $listed, 12 * HOUR_IN_SECONDS );
-	}
-	return 'yes' === $listed;
+	return '' !== academica_companion_wporg_version();
 }
 
 /**
- * Install and activate Academica Companion from WordPress.org (Quick Start button).
+ * The version of Academica Companion on WordPress.org (checked once every 12 hours), or '' when
+ * it isn't listed or can't be reached.
+ *
+ * @return string
+ */
+function academica_companion_wporg_version() {
+	$version = get_transient( 'academica_companion_wporg_version' );
+	if ( false === $version ) {
+		require_once ABSPATH . 'wp-admin/includes/plugin-install.php';
+		$api     = plugins_api( 'plugin_information', array( 'slug' => 'academica-companion', 'fields' => array( 'sections' => false ) ) );
+		$version = is_wp_error( $api ) || empty( $api->version ) ? '' : (string) $api->version;
+		set_transient( 'academica_companion_wporg_version', $version, 12 * HOUR_IN_SECONDS );
+	}
+	return (string) $version;
+}
+
+/**
+ * Whether Academica Companion can import demos on this site: version 1.1 or later is
+ * installed, or is on WordPress.org to install or update to.
+ *
+ * @return bool
+ */
+function academica_companion_imports_demos() {
+	$file = function_exists( 'academica_get_plugin_file' ) ? academica_get_plugin_file( 'academica-companion' ) : '';
+	if ( $file ) {
+		if ( ! function_exists( 'get_plugin_data' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/plugin.php';
+		}
+		$data = get_plugin_data( WP_PLUGIN_DIR . '/' . $file, false, false );
+		if ( ! empty( $data['Version'] ) && version_compare( $data['Version'], '1.1', '>=' ) ) {
+			return true;
+		}
+	}
+	return version_compare( academica_companion_wporg_version(), '1.1', '>=' );
+}
+
+/**
+ * Install and activate Academica Companion from WordPress.org (buttons on Quick Start and
+ * the Import Demo page). Afterwards the button's page opens again: Import Demo then leads to
+ * Companion's demo importer.
  */
 function academica_install_companion() {
 	check_ajax_referer( 'academica-install-companion', 'security' );
@@ -211,41 +243,78 @@ function academica_install_companion() {
 		wp_send_json_error( array( 'message' => wp_strip_all_tags( $result->get_error_message() ) ) );
 	}
 
-	wp_send_json_success( array( 'redirect' => admin_url( 'admin.php?page=academica' ) . '#academica-setup' ) );
+	$to = isset( $_POST['to'] ) ? sanitize_key( wp_unslash( $_POST['to'] ) ) : '';
+	wp_send_json_success( array( 'redirect' => 'demo' === $to ? admin_url( 'admin.php?page=academica-demo' ) : admin_url( 'admin.php?page=academica' ) . '#academica-setup' ) );
 }
 add_action( 'wp_ajax_academica_install_companion', 'academica_install_companion' );
 
 /**
- * Quick Start: Academica Companion's one-click site builder, or a button that installs it.
+ * Quick Start: the welcome box, with what to do about a demo and a preview of it.
+ *
+ * With Academica Companion 1.1+ it links to Companion's Import Demo screen, or says which demo
+ * is imported. Without Companion it offers to install it (when that can be done here), and
+ * otherwise links to the Import Demo page.
  *
  * @return void
  */
-function academica_dashboard_setup_section() {
-	if ( function_exists( 'academica_school_kit_setup_panel' ) ) {
-		academica_school_kit_setup_panel();
-		return;
+function academica_dashboard_welcome() {
+	$customize = '<a href="' . esc_url( admin_url( 'customize.php' ) ) . '" target="_blank" class="button %s">' . esc_html__( 'Customize Academica &rarr;', 'academica' ) . '</a>';
+	$preview   = get_template_directory_uri() . '/screenshot.png';
+	$text      = '';
+	$actions   = '';
+	$demo_url  = admin_url( 'admin.php?page=academica-demo' );
+
+	if ( function_exists( 'academica_companion_demos' ) && function_exists( 'academica_companion_demo_imported' ) ) {
+		$demos    = academica_companion_demos();
+		$imported = academica_companion_demo_imported();
+		$demo_url = function_exists( 'academica_companion_demos_url' ) ? academica_companion_demos_url() : $demo_url;
+		if ( $imported && isset( $demos[ $imported ] ) ) {
+			/* translators: %s: demo name. */
+			$text    = sprintf( esc_html__( 'The %s demo is imported. Replace its text and images with your own, or remove it on the Import Demo screen.', 'academica' ), '<strong>' . esc_html( $demos[ $imported ]['name'] ) . '</strong>' );
+			$actions = sprintf( $customize, 'button-primary' ) . '<a href="' . esc_url( $demo_url ) . '" class="button button-secondary">' . esc_html__( 'Open Import Demo', 'academica' ) . '</a>';
+			if ( ! empty( $demos[ $imported ]['preview'] ) ) {
+				$preview = $demos[ $imported ]['preview'];
+			}
+		} else {
+			$text    = esc_html__( 'Start from a demo: import a complete site with its pages, news, menus and widgets, then replace the text and images with your own. You can remove it again.', 'academica' );
+			$actions = '<a href="' . esc_url( $demo_url ) . '" class="button button-primary">' . esc_html__( 'Import a demo &rarr;', 'academica' ) . '</a>' . sprintf( $customize, 'button-secondary' );
+			if ( ! empty( $demos['college']['preview'] ) ) {
+				$preview = $demos['college']['preview'];
+			}
+		}
+	} elseif ( ! academica_is_plugin_active( 'academica-companion' ) && current_user_can( 'install_plugins' ) && current_user_can( 'activate_plugins' ) && academica_companion_available() ) {
+		$installed = (bool) academica_get_plugin_file( 'academica-companion' );
+		$text      = esc_html__( 'Start from a demo: the free Academica Companion plugin imports a complete site for you to edit, and adds an events calendar, a people directory and an alert banner.', 'academica' );
+		$actions   = '<button type="button" class="button button-primary academica-install-plugin" data-action="academica_install_companion" data-to="demo"'
+			. ' data-failed="' . esc_attr__( 'Something went wrong. Please install Academica Companion from Plugins > Add New.', 'academica' ) . '"'
+			. ' data-nonce="' . esc_attr( wp_create_nonce( 'academica-install-companion' ) ) . '"'
+			. ' data-installing="' . ( $installed ? esc_attr__( 'Activating Academica Companion...', 'academica' ) : esc_attr__( 'Installing Academica Companion...', 'academica' ) ) . '">'
+			. ( $installed ? esc_html__( 'Activate Academica Companion', 'academica' ) : esc_html__( 'Install & activate Academica Companion', 'academica' ) )
+			. '</button>' . sprintf( $customize, 'button-secondary' );
+	} else {
+		$text    = esc_html__( 'Start from a demo: import a complete site with its pages, news, menus and widgets, then replace the text and images with your own.', 'academica' );
+		$actions = '<a href="' . esc_url( $demo_url ) . '" class="button button-primary">' . esc_html__( 'Import Demo &rarr;', 'academica' ) . '</a>' . sprintf( $customize, 'button-secondary' );
 	}
-	if ( ! current_user_can( 'install_plugins' ) || ! current_user_can( 'activate_plugins' ) || ! academica_companion_available() ) {
-		return;
-	}
-	$installed = function_exists( 'academica_get_plugin_file' ) && academica_get_plugin_file( 'academica-companion' );
 	?>
-	<div id="academica-setup" class="theme-info-wrap academica-companion-offer">
-		<h3 class="wpz-onboard_content-main-title"><?php esc_html_e( 'Build your site in one click', 'academica' ); ?></h3>
-		<p class="wpz-onboard_content-main-intro"><?php esc_html_e( 'The free Academica Companion plugin adds an events calendar, a people directory and an alert banner, and builds a ready-to-edit site for you: a home page, About, Admissions, Academics, People, News and Contact pages, and the main menu.', 'academica' ); ?></p>
-		<p class="section_footer">
-			<button type="button" class="button button-primary academica-install-plugin" data-action="academica_install_companion" data-failed="<?php esc_attr_e( 'Something went wrong. Please install Academica Companion from Plugins > Add New.', 'academica' ); ?>" data-nonce="<?php echo esc_attr( wp_create_nonce( 'academica-install-companion' ) ); ?>" data-installing="<?php echo $installed ? esc_attr__( 'Activating Academica Companion...', 'academica' ) : esc_attr__( 'Installing Academica Companion...', 'academica' ); ?>">
-				<?php echo $installed ? esc_html__( 'Activate Academica Companion', 'academica' ) : esc_html__( 'Install & activate Academica Companion', 'academica' ); ?>
-			</button>
-		</p>
-		<p class="academica-install-plugin-error" role="alert" hidden></p>
+	<div id="academica-setup" class="theme-info-wrap welcome-section academica-welcome">
+		<div class="academica-welcome__text">
+			<h3 class="wpz-onboard_content-main-title"><?php esc_html_e( 'Welcome to Academica!', 'academica' ); ?></h3>
+			<p class="wpz-onboard_content-main-intro"><?php esc_html_e( 'A free theme for schools, colleges, universities and public-sector websites. Its clear, accessible design is inspired by GOV.UK and uses system fonts only, so your pages load fast and no fonts are loaded from third-party servers.', 'academica' ); ?></p>
+			<p class="academica-welcome__demo"><?php echo $text; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?></p>
+			<p class="section_footer"><?php echo $actions; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?></p>
+			<p class="academica-install-plugin-error" role="alert" hidden></p>
+		</div>
+		<a class="academica-welcome__preview" href="<?php echo esc_url( $demo_url ); ?>">
+			<img src="<?php echo esc_url( $preview ); ?>" width="640" height="480" alt="" />
+			<span class="screen-reader-text"><?php esc_html_e( 'Import Demo', 'academica' ); ?></span>
+		</a>
 	</div>
 	<?php
 }
 
 /**
- * Slug of the Academica admin page being viewed ('academica', 'academica-demo' or 'academica-plugins'),
- * or '' on any other admin page.
+ * Slug of the Academica admin page being viewed ('academica', 'academica-demo', 'academica-plugins'
+ * or a plugin page added through the academica_admin_page_slugs filter), or '' on any other admin page.
  *
  * Compares the page hook with the hooks WordPress builds for these pages, so it keeps working
  * when the "Academica" menu title is translated.
@@ -258,7 +327,19 @@ function academica_current_admin_page( $hook ) {
 		return 'academica';
 	}
 
-	foreach ( array( 'academica-demo', 'academica-plugins' ) as $slug ) {
+	/**
+	 * Filters the submenu pages under the Academica menu that use the theme
+	 * dashboard's layout. The theme loads its admin styles and scripts on
+	 * them. A plugin page in this list prints academica_admin_page_header()
+	 * and academica_admin_page_footer() around its content.
+	 *
+	 * @since 3.1.0
+	 *
+	 * @param string[] $slugs Submenu page slugs. Default 'academica-demo', 'academica-plugins'.
+	 */
+	$slugs = (array) apply_filters( 'academica_admin_page_slugs', array( 'academica-demo', 'academica-plugins' ) );
+
+	foreach ( $slugs as $slug ) {
 		if ( get_plugin_page_hookname( $slug, 'academica' ) === $hook ) {
 			return $slug;
 		}
@@ -307,26 +388,66 @@ add_action( 'admin_enqueue_scripts', 'academica_admin_page_scripts' );
 /**
  * Header of the Academica admin pages: title, version and tabs.
  *
- * @param string $current Current page: 'dashboard', 'demo' or 'plugins'.
+ * @param string $current Current page: 'dashboard', 'demo', 'plugins' or a plugin's own value.
  * @return void
  */
 function academica_admin_page_header( $current = 'dashboard' ) {
 	// On the dashboard the Quick Start / Free vs. PRO tabs switch in place; elsewhere they link back to it.
 	$academica_base = 'dashboard' === $current ? '' : admin_url( 'admin.php?page=academica' );
+
+	/**
+	 * Filters the label beside the theme name at the top of the admin pages.
+	 * Academica PRO changes it to "PRO".
+	 *
+	 * @since 3.1.0
+	 *
+	 * @param string $edition Label. Default "Lite".
+	 */
+	$academica_edition = (string) apply_filters( 'academica_admin_page_edition', __( 'Lite', 'academica' ) );
 	?>
 				<div class="wpz-onboard_header">
 					<div class="wpz-onboard_title-wrapper">
-						<h1 class="wpz-onboard_title"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 3 1 8.5 12 14l9-4.5V16h2V8.5L12 3Zm-7 9.2v4.3c0 1.9 3.1 3.5 7 3.5s7-1.6 7-3.5v-4.3L12 15.7 5 12.2Z" fill="#1b4f8f"/></svg> <?php esc_html_e( 'Academica', 'academica' ); ?> <span><?php esc_html_e( 'Lite', 'academica' ); ?></span></h1>
+						<h1 class="wpz-onboard_title"><svg class="academica-logo" width="32" height="32" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><rect width="256" height="256" fill="#FFDD00"/><path d="M51 186L107.054 38H148.485L204.76 186H163.551L155.132 160.743H100.407L92.2096 186H51ZM110.377 130.389H145.162L127.659 78.1018L110.377 130.389Z" fill="#0B0C0C"/><rect x="51" y="200" width="154" height="18" fill="#0B0C0C"/></svg> <?php esc_html_e( 'Academica', 'academica' ); ?> <span><?php echo esc_html( $academica_edition ); ?></span></h1>
 						<h2 class="wpz-onboard_framework-version">v <?php echo esc_html( wp_get_theme( get_template() )->get( 'Version' ) ); ?></h2>
 					</div>
 
 					<ul class="wpz-onboard_tabs">
-                        <li class="wpz-onboard_tab wpz-onboard_tab-quick-start"><a href="<?php echo esc_url( $academica_base ); ?>#quick-start" title="<?php esc_attr_e( 'Quick Start', 'academica' ); ?>"><svg width="18" height="18" viewBox="0 0 13 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0.166992 14.5V0.333332H7.66699L8.00033 2H12.667V10.3333H6.83366L6.50033 8.66667H1.83366V14.5H0.166992ZM8.20866 8.66667H11.0003V3.66667H6.62533L6.29199 2H1.83366V7H7.87533L8.20866 8.66667Z" fill="#000"></path></svg> <?php esc_html_e( 'Quick Start', 'academica' ); ?></a></li>
+                        <li class="wpz-onboard_tab wpz-onboard_tab-quick-start"><a href="<?php echo esc_url( $academica_base ); ?>#quick-start" title="<?php esc_attr_e( 'Quick Start', 'academica' ); ?>"><svg class="academica-tab-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2.5 4.5 13.5h6.5l-1 8 8.5-11h-6.5l1-8Z"/></svg> <?php esc_html_e( 'Quick Start', 'academica' ); ?></a></li>
 
-                        <li class="wpz-onboard_tab wpz-onboard_tab-theme-child"><a href="<?php echo esc_url( $academica_base ); ?>#vs-pro" title="<?php esc_attr_e( 'Free vs. PRO', 'academica' ); ?>"><svg fill="none" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path clip-rule="evenodd" d="M15 5.75C11.5482 5.75 8.75 8.54822 8.75 12C8.75 15.4518 11.5482 18.25 15 18.25C15.9599 18.25 16.8674 18.0341 17.6782 17.6489C18.0523 17.4712 18.4997 17.6304 18.6774 18.0045C18.8552 18.3787 18.696 18.8261 18.3218 19.0038C17.3141 19.4825 16.1873 19.75 15 19.75C10.7198 19.75 7.25 16.2802 7.25 12C7.25 7.71979 10.7198 4.25 15 4.25C19.2802 4.25 22.75 7.71979 22.75 12C22.75 12.7682 22.638 13.5115 22.429 14.2139C22.3108 14.6109 21.8932 14.837 21.4962 14.7188C21.0992 14.6007 20.8731 14.1831 20.9913 13.7861C21.1594 13.221 21.25 12.6218 21.25 12C21.25 8.54822 18.4518 5.75 15 5.75Z" fill="black" fill-rule="evenodd"/><path clip-rule="evenodd" d="M5.25 5C5.25 4.58579 5.58579 4.25 6 4.25H15C15.4142 4.25 15.75 4.58579 15.75 5C15.75 5.41421 15.4142 5.75 15 5.75H6C5.58579 5.75 5.25 5.41421 5.25 5Z" fill="black" fill-rule="evenodd"/><path clip-rule="evenodd" d="M4.75 8.5C4.75 8.08579 5.08579 7.75 5.5 7.75H8.5C8.91421 7.75 9.25 8.08579 9.25 8.5C9.25 8.91421 8.91421 9.25 8.5 9.25H5.5C5.08579 9.25 4.75 8.91421 4.75 8.5Z" fill="black" fill-rule="evenodd"/><path clip-rule="evenodd" d="M1.25 8.5C1.25 8.08579 1.58579 7.75 2 7.75H3.5C3.91421 7.75 4.25 8.08579 4.25 8.5C4.25 8.91421 3.91421 9.25 3.5 9.25H2C1.58579 9.25 1.25 8.91421 1.25 8.5Z" fill="black" fill-rule="evenodd"/><path clip-rule="evenodd" d="M3.25 12.5C3.25 12.0858 3.58579 11.75 4 11.75H8C8.41421 11.75 8.75 12.0858 8.75 12.5C8.75 12.9142 8.41421 13.25 8 13.25H4C3.58579 13.25 3.25 12.9142 3.25 12.5Z" fill="black" fill-rule="evenodd"/><path clip-rule="evenodd" d="M12.376 8.58397C12.5151 8.37533 12.7492 8.25 13 8.25H17C17.2508 8.25 17.4849 8.37533 17.624 8.58397L19.624 11.584C19.792 11.8359 19.792 12.1641 19.624 12.416L17.624 15.416C17.4849 15.6247 17.2508 15.75 17 15.75H13C12.7492 15.75 12.5151 15.6247 12.376 15.416L10.376 12.416C10.208 12.1641 10.208 11.8359 10.376 11.584L12.376 8.58397ZM13.4014 9.75L11.9014 12L13.4014 14.25H16.5986L18.0986 12L16.5986 9.75H13.4014Z" fill="black" fill-rule="evenodd"/></svg> <?php esc_html_e( 'Free vs. PRO', 'academica' ); ?></a></li>
+						<?php if ( academica_show_pro_upsells() ) : ?>
+                        <li class="wpz-onboard_tab wpz-onboard_tab-theme-child"><a href="<?php echo esc_url( $academica_base ); ?>#vs-pro" title="<?php esc_attr_e( 'Free vs. PRO', 'academica' ); ?>"><svg class="academica-tab-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.6l-5.3 2.9 1.1-6-4.4-4.2 6-.8L12 3Z"/></svg> <?php esc_html_e( 'Free vs. PRO', 'academica' ); ?></a></li>
+<?php // phpcs:ignore Generic.WhiteSpace.ScopeIndent.Incorrect -- at the line start, so the markup is unchanged.
+	endif;
 
-                        <li class="wpz-onboard_tab wpz-onboard_tab-demo<?php echo 'demo' === $current ? ' ui-tabs-active ui-state-active' : ''; ?>"><a href="<?php echo esc_url( admin_url( 'admin.php?page=academica-demo' ) ); ?>" title="<?php esc_attr_e( 'Import Demo', 'academica' ); ?>"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> <?php esc_html_e( 'Import Demo', 'academica' ); ?></a></li>
-                        <li class="wpz-onboard_tab wpz-onboard_tab-plugins<?php echo 'plugins' === $current ? ' ui-tabs-active ui-state-active' : ''; ?>"><a href="<?php echo esc_url( admin_url( 'admin.php?page=academica-plugins' ) ); ?>" title="<?php esc_attr_e( 'Recommended Plugins', 'academica' ); ?>"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0V7Zm6 10v5" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> <?php esc_html_e( 'Recommended Plugins', 'academica' ); ?></a></li>
+	/**
+	 * Fires after the Quick Start tab of the Academica admin pages, before the
+	 * other tabs, so a plugin can put the tab for its own page second.
+	 *
+	 * Print an <li class="wpz-onboard_tab"> with a link, as for
+	 * academica_admin_page_tabs.
+	 *
+	 * @since 3.1.0
+	 *
+	 * @param string $current Page being viewed.
+	 */
+	do_action( 'academica_admin_page_tabs_primary', $current ); // phpcs:ignore Squiz.PHP.EmbeddedPhp.ContentBeforeEnd -- closes on this line, so the markup is unchanged. ?>
+
+                        <li class="wpz-onboard_tab wpz-onboard_tab-demo<?php echo 'demo' === $current ? ' ui-tabs-active ui-state-active' : ''; ?>"><a href="<?php echo esc_url( admin_url( 'admin.php?page=academica-demo' ) ); ?>" title="<?php esc_attr_e( 'Import Demo', 'academica' ); ?>"><svg class="academica-tab-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3.5" width="18" height="13.5" rx="2"/><path d="M12 6.5v6.5m0 0-2.75-2.75M12 13l2.75-2.75M8 21h8M12 17v4"/></svg> <?php esc_html_e( 'Import Demo', 'academica' ); ?></a></li>
+                        <li class="wpz-onboard_tab wpz-onboard_tab-plugins<?php echo 'plugins' === $current ? ' ui-tabs-active ui-state-active' : ''; ?>"><a href="<?php echo esc_url( admin_url( 'admin.php?page=academica-plugins' ) ); ?>" title="<?php esc_attr_e( 'Recommended Plugins', 'academica' ); ?>"><svg class="academica-tab-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 2.5v4.5M15 2.5v4.5"/><path d="M6 7h12v3.5a6 6 0 0 1-12 0V7Z"/><path d="M12 16.5v5"/></svg> <?php esc_html_e( 'Recommended Plugins', 'academica' ); ?></a></li>
+<?php // phpcs:ignore Generic.WhiteSpace.ScopeIndent.Incorrect -- at the line start, so the markup is unchanged.
+	/**
+	 * Fires after the tabs of the Academica admin pages, so a plugin can add a
+	 * tab for its own page.
+	 *
+	 * Print an <li class="wpz-onboard_tab"> with a link. Add the classes
+	 * "ui-tabs-active ui-state-active" when $current is your page.
+	 *
+	 * @since 3.1.0
+	 *
+	 * @param string $current Page being viewed, as passed to academica_admin_page_header():
+	 *                        'dashboard', 'demo', 'plugins' or a value a plugin passes.
+	 */
+	do_action( 'academica_admin_page_tabs', $current ); // phpcs:ignore Squiz.PHP.EmbeddedPhp.ContentBeforeEnd -- closes on this line, so the markup is unchanged. ?>
 
 					</ul>
 				</div>
@@ -376,8 +497,42 @@ function academica_display_demo_page() {
 								<?php do_action( 'inspiro_starter_sites_admin_page' ); ?>
 							</div>
 
+						<?php elseif ( defined( 'ACADEMICA_COMPANION_VERSION' ) && academica_companion_imports_demos() ) : ?>
+
+							<?php // Academica Companion 1.1 and later show their own importer at this address; this is an older version with a newer one available. ?>
+							<div class="theme-info-wrap welcome-section">
+								<h3 class="wpz-onboard_content-main-title"><?php esc_html_e( 'Import a demo', 'academica' ); ?></h3>
+								<p class="wpz-onboard_content-main-intro"><?php esc_html_e( 'Your version of Academica Companion can\'t import demos yet. Update it to the latest version, then come back to this page.', 'academica' ); ?></p>
+								<?php if ( current_user_can( 'update_plugins' ) ) : ?>
+									<p class="section_footer">
+										<a href="<?php echo esc_url( admin_url( 'update-core.php' ) ); ?>" class="button button-primary"><?php esc_html_e( 'Go to Updates', 'academica' ); ?></a>
+									</p>
+								<?php endif; ?>
+							</div>
+
+						<?php elseif ( ! defined( 'ACADEMICA_COMPANION_VERSION' ) && academica_companion_imports_demos() ) : ?>
+
+							<?php $academica_companion_installed = (bool) academica_get_plugin_file( 'academica-companion' ); ?>
+							<div class="theme-info-wrap welcome-section">
+								<h3 class="wpz-onboard_content-main-title"><?php esc_html_e( 'Import a demo', 'academica' ); ?></h3>
+								<p class="wpz-onboard_content-main-intro"><?php esc_html_e( 'Start from a complete demo site, with its pages, news, menus and widgets, then replace the text and images with your own. The import is done by the free Academica Companion plugin, which also adds an events calendar, a people directory and an alert banner.', 'academica' ); ?></p>
+
+								<?php if ( current_user_can( 'install_plugins' ) && current_user_can( 'activate_plugins' ) ) : ?>
+									<p class="section_footer">
+										<button type="button" class="button button-primary academica-install-plugin" data-action="academica_install_companion" data-to="demo" data-failed="<?php esc_attr_e( 'Something went wrong. Please install Academica Companion from Plugins > Add New.', 'academica' ); ?>" data-nonce="<?php echo esc_attr( wp_create_nonce( 'academica-install-companion' ) ); ?>" data-installing="<?php echo $academica_companion_installed ? esc_attr__( 'Activating Academica Companion...', 'academica' ) : esc_attr__( 'Installing Academica Companion...', 'academica' ); ?>">
+											<?php echo $academica_companion_installed ? esc_html__( 'Activate Academica Companion', 'academica' ) : esc_html__( 'Install & activate Academica Companion', 'academica' ); ?>
+										</button>
+										<a href="<?php echo esc_url( 'https://demo.wpzoom.com/academica/' ); ?>" target="_blank" rel="noopener" class="button button-secondary"><?php esc_html_e( 'View the demo &rarr;', 'academica' ); ?></a>
+									</p>
+									<p class="academica-install-plugin-error" role="alert" hidden></p>
+								<?php else : ?>
+									<p><?php esc_html_e( 'Ask a site administrator to install the Academica Companion plugin.', 'academica' ); ?></p>
+								<?php endif; ?>
+							</div>
+
 						<?php else : ?>
 
+							<?php // Until Academica Companion 1.1 is on WordPress.org: Inspiro Starter Sites imports the demo. ?>
 							<div class="theme-info-wrap welcome-section">
 								<h3 class="wpz-onboard_content-main-title"><?php esc_html_e( 'Import the Academica demo', 'academica' ); ?></h3>
 								<p class="wpz-onboard_content-main-intro"><?php esc_html_e( 'Importing the demo is the fastest way to set up your site: the pages, posts, menus and widgets of a school website, like on the Academica Lite demo, ready for you to replace with your own content. The import is done by the free Inspiro Starter Sites plugin.', 'academica' ); ?></p>
@@ -409,12 +564,100 @@ function academica_display_demo_page() {
 }
 
 /**
+ * Whether the admin pages show what Academica PRO adds and links to buy it:
+ * the "Free vs. PRO" tab, the PRO section and button on Quick Start, and the
+ * Academica PRO box at the side.
+ *
+ * @since 3.1.0
+ *
+ * @return bool
+ */
+function academica_show_pro_upsells() {
+	/**
+	 * Filters whether the admin pages show the Academica PRO sections and links.
+	 * Academica PRO returns false, since the site already has it.
+	 *
+	 * @since 3.1.0
+	 *
+	 * @param bool $show Whether to show them. Default true.
+	 */
+	return (bool) apply_filters( 'academica_show_pro_upsells', true );
+}
+
+/**
+ * Quick Start: what the new Academica PRO adds, as cards like the ones on its own Features screen,
+ * each marked as coming in PRO.
+ *
+ * @return void
+ */
+function academica_pro_teaser_list() {
+	$icons = array(
+		'demos'     => '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M3 8h18"/><path d="M8 21h8M12 17v4"/>',
+		'slideshow' => '<rect x="5" y="4.5" width="14" height="11" rx="2"/><path d="M2 7.5v5M22 7.5v5"/><path d="M9 19.5h.01M12 19.5h.01M15 19.5h.01"/>',
+		'courses'   => '<path d="m2.5 9 9.5-4.5L21.5 9 12 13.5 2.5 9Z"/><path d="M6.5 11v4.5c0 1.4 2.5 2.5 5.5 2.5s5.5-1.1 5.5-2.5V11"/><path d="M21.5 9v5.5"/>',
+		'documents' => '<path d="M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/>',
+		'notices'   => '<path d="M4 10v4a1 1 0 0 0 1 1h2l8 4V5L7 9H5a1 1 0 0 0-1 1Z"/><path d="M18 9.5a3.5 3.5 0 0 1 0 5"/><path d="M8 15.5v3a1.5 1.5 0 0 0 3 0v-1.6"/>',
+		'members'   => '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4"/><path d="M18.5 14.6c1.9.9 3 2.8 3 5.4"/>',
+		'header'    => '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><rect x="6.5" y="12" width="8" height="5" rx="1"/>',
+		'design'    => '<path d="M12 3.5s6 6.2 6 10.5a6 6 0 0 1-12 0c0-4.3 6-10.5 6-10.5Z"/><path d="M9 14.5a3 3 0 0 0 3 3"/>',
+		'search'    => '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>',
+	);
+	$cards = array(
+		'demos'     => array( __( '9 more demos', 'academica' ), __( 'Universities, colleges, primary and secondary schools, adult learning, a council and an education authority.', 'academica' ) ),
+		'slideshow' => array( __( 'Hero slideshow', 'academica' ), __( 'A slideshow at the top of the front page and a Slideshow block, with pause and keyboard controls.', 'academica' ) ),
+		'courses'   => array( __( 'Courses', 'academica' ), __( 'Course pages with levels and departments, and a filterable course list.', 'academica' ) ),
+		'documents' => array( __( 'Documents and policies', 'academica' ), __( 'A library of policies, forms and reading lists, with review dates and search.', 'academica' ) ),
+		'notices'   => array( __( 'Noticeboard', 'academica' ), __( 'Short dated notices for a class, year or course, which drop off after their end date.', 'academica' ) ),
+		'members'   => array( __( 'Members', 'academica' ), __( 'Student, Parent and Staff roles, private pages and a My area page.', 'academica' ) ),
+		'header'    => array( __( 'Header add-ons', 'academica' ), __( 'A top bar, a sticky header and mega menus.', 'academica' ) ),
+		'design'    => array( __( 'Design options', 'academica' ), __( 'A light header and footer, larger text, rounded corners and a high visibility focus style.', 'academica' ) ),
+		'search'    => array( __( 'Better search', 'academica' ), __( 'Results from pages, news, courses, events, people and documents, with a filter by type.', 'academica' ) ),
+	);
+
+	echo '<ul class="academica-pro-cards" role="list">';
+	foreach ( $cards as $key => $card ) {
+		echo '<li class="academica-pro-card">';
+		echo '<svg class="academica-pro-card__icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $icons[ $key ] . '</svg>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG shapes.
+		echo '<h4 class="academica-pro-card__title">' . esc_html( $card[0] ) . '</h4>';
+		echo '<p class="academica-pro-card__text">' . esc_html( $card[1] ) . '</p>';
+		echo '<span class="academica-pro-card__status"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>' . esc_html__( 'Coming in PRO', 'academica' ) . '</span>';
+		echo '</li>';
+	}
+	echo '</ul>';
+}
+
+/**
+ * The Academica PRO waiting list form: the user's email, filled in and editable. A plain HTML
+ * form that posts to wpzoom.com in a new tab, so nothing is sent until the user clicks the
+ * button, and wpzoom.com asks them to confirm by email.
+ *
+ * @param string $context Where it is shown ('quick-start', 'vs-pro' or 'sidebar'), for the field's id.
+ * @return void
+ */
+function academica_pro_notify_form( $context ) {
+	$id   = 'academica-pro-notify-' . sanitize_key( $context );
+	$user = wp_get_current_user();
+	?>
+	<form class="academica-pro-notify" action="<?php echo esc_url( 'https://www.wpzoom.com/wp-json/wpzoom/v1/subscribe/product' ); ?>" method="post" target="_blank">
+		<label for="<?php echo esc_attr( $id ); ?>"><?php esc_html_e( 'Email me when Academica PRO launches', 'academica' ); ?></label>
+		<span class="academica-pro-notify__row">
+			<input type="email" id="<?php echo esc_attr( $id ); ?>" name="email" value="<?php echo esc_attr( $user->user_email ); ?>" autocomplete="email" required />
+			<input type="hidden" name="form" value="product-academica-theme" />
+			<input type="text" name="website" value="" tabindex="-1" autocomplete="off" aria-hidden="true" class="academica-pro-notify__trap" />
+			<button type="submit" class="button button-primary"><?php esc_html_e( 'Notify me', 'academica' ); ?></button>
+		</span>
+		<span class="academica-pro-notify__note"><?php esc_html_e( 'One email at launch, nothing else. Opens wpzoom.com in a new tab to confirm.', 'academica' ); ?></span>
+	</form>
+	<?php
+}
+
+/**
  * Theme dashboard page.
  *
  * @return void
  */
 function academica_display_theme_page() {
-	$academica_pro_url = 'https://www.wpzoom.com/themes/academica/?utm_source=wpadmin&utm_medium=academica-lite&utm_campaign=theme-page';
+	$academica_pro_url    = 'https://www.wpzoom.com/themes/academica-pro-3/?utm_source=wpadmin&utm_medium=academica-lite&utm_campaign=theme-page';
 	$academica_check   = '<span class="dashicons dashicons-saved" aria-hidden="true"></span><span class="screen-reader-text">' . esc_html__( 'Yes', 'academica' ) . '</span>';
 	$academica_cross   = '<span class="dashicons dashicons-no-alt" aria-hidden="true"></span><span class="screen-reader-text">' . esc_html__( 'No', 'academica' ) . '</span>';
 	?>
@@ -430,28 +673,7 @@ function academica_display_theme_page() {
 						<div class="wpz-onboard_content-main">
 							<div id="quick-start" class="wpz-onboard_content-main-tab">
 
-								<div class="theme-info-wrap welcome-section">
-
-									<h3 class="wpz-onboard_content-main-title"><?php esc_html_e( 'Welcome to Academica!', 'academica' ); ?></h3>
-									<p class="wpz-onboard_content-main-intro"><?php esc_html_e( 'Thank you for choosing Academica, a free theme for schools, colleges, universities and government or public-sector websites. Its clear, accessible design is inspired by GOV.UK and uses system fonts only, so your pages load fast and no fonts are loaded from third-party servers. Below you can find quick links to set up and customize your site.', 'academica' ); ?></p>
-
-									<p class="section_footer">
-										<a href="<?php echo esc_url( admin_url( 'admin.php?page=academica-demo' ) ); ?>" class="button button-primary">
-											<?php esc_html_e( 'Import Demo &rarr;', 'academica' ); ?>
-										</a>
-
-										<a href="<?php echo esc_url( admin_url( 'customize.php' ) ); ?>" target="_blank" class="button button-secondary">
-											<?php esc_html_e( 'Customize Academica &rarr;', 'academica' ); ?>
-										</a>
-
-										<a href="<?php echo esc_url( $academica_pro_url ); ?>" target="_blank" class="button button-secondary">
-											<?php esc_html_e( 'Get the PRO version &rarr;', 'academica' ); ?>
-										</a>
-									</p>
-
-								</div>
-
-								<?php academica_dashboard_setup_section(); ?>
+								<?php academica_dashboard_welcome(); ?>
 
 								<div class="theme-info-wrap">
 
@@ -526,202 +748,113 @@ function academica_display_theme_page() {
 
 								</div><!-- /.theme-info-wrap -->
 
-								<div class="theme-info-wrap">
+								<?php if ( academica_show_pro_upsells() ) : ?>
+								<div class="theme-info-wrap academica-pro-teaser">
+									<h3 class="wpz-onboard_content-main-title"><?php esc_html_e( 'Coming soon: the new Academica PRO', 'academica' ); ?> <span class="academica-pro-badge"><?php esc_html_e( 'Sneak peek', 'academica' ); ?></span></h3>
+									<p class="wpz-onboard_content-main-intro"><?php esc_html_e( 'We are rebuilding Academica PRO as an add-on for this theme. You keep your design, settings and content, and add:', 'academica' ); ?></p>
 
-                                        <h3 class="wpz-onboard_content-main-title"><svg fill="none" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path clip-rule="evenodd" d="M15 5.75C11.5482 5.75 8.75 8.54822 8.75 12C8.75 15.4518 11.5482 18.25 15 18.25C15.9599 18.25 16.8674 18.0341 17.6782 17.6489C18.0523 17.4712 18.4997 17.6304 18.6774 18.0045C18.8552 18.3787 18.696 18.8261 18.3218 19.0038C17.3141 19.4825 16.1873 19.75 15 19.75C10.7198 19.75 7.25 16.2802 7.25 12C7.25 7.71979 10.7198 4.25 15 4.25C19.2802 4.25 22.75 7.71979 22.75 12C22.75 12.7682 22.638 13.5115 22.429 14.2139C22.3108 14.6109 21.8932 14.837 21.4962 14.7188C21.0992 14.6007 20.8731 14.1831 20.9913 13.7861C21.1594 13.221 21.25 12.6218 21.25 12C21.25 8.54822 18.4518 5.75 15 5.75Z" fill="black" fill-rule="evenodd"/><path clip-rule="evenodd" d="M5.25 5C5.25 4.58579 5.58579 4.25 6 4.25H15C15.4142 4.25 15.75 4.58579 15.75 5C15.75 5.41421 15.4142 5.75 15 5.75H6C5.58579 5.75 5.25 5.41421 5.25 5Z" fill="black" fill-rule="evenodd"/><path clip-rule="evenodd" d="M4.75 8.5C4.75 8.08579 5.08579 7.75 5.5 7.75H8.5C8.91421 7.75 9.25 8.08579 9.25 8.5C9.25 8.91421 8.91421 9.25 8.5 9.25H5.5C5.08579 9.25 4.75 8.91421 4.75 8.5Z" fill="black" fill-rule="evenodd"/><path clip-rule="evenodd" d="M1.25 8.5C1.25 8.08579 1.58579 7.75 2 7.75H3.5C3.91421 7.75 4.25 8.08579 4.25 8.5C4.25 8.91421 3.91421 9.25 3.5 9.25H2C1.58579 9.25 1.25 8.91421 1.25 8.5Z" fill="black" fill-rule="evenodd"/><path clip-rule="evenodd" d="M3.25 12.5C3.25 12.0858 3.58579 11.75 4 11.75H8C8.41421 11.75 8.75 12.0858 8.75 12.5C8.75 12.9142 8.41421 13.25 8 13.25H4C3.58579 13.25 3.25 12.9142 3.25 12.5Z" fill="black" fill-rule="evenodd"/><path clip-rule="evenodd" d="M12.376 8.58397C12.5151 8.37533 12.7492 8.25 13 8.25H17C17.2508 8.25 17.4849 8.37533 17.624 8.58397L19.624 11.584C19.792 11.8359 19.792 12.1641 19.624 12.416L17.624 15.416C17.4849 15.6247 17.2508 15.75 17 15.75H13C12.7492 15.75 12.5151 15.6247 12.376 15.416L10.376 12.416C10.208 12.1641 10.208 11.8359 10.376 11.584L12.376 8.58397ZM13.4014 9.75L11.9014 12L13.4014 14.25H16.5986L18.0986 12L16.5986 9.75H13.4014Z" fill="black" fill-rule="evenodd"/></svg>  <?php esc_html_e( 'Premium Features', 'academica' ); ?></h3>
+									<?php academica_pro_teaser_list(); ?>
 
-									<div class="wpz-grid-wrap">
-
-										<div class="section premium-feature">
-											<h4><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" stroke="#000" stroke-width="1.6"/><path d="M3 9h18M8 13h8M8 16h5" stroke="#000" stroke-width="1.6" stroke-linecap="round"/></svg> <?php esc_html_e( '3 Premium Demos', 'academica' ); ?></h4>
-											<p class="about">
-												<?php esc_html_e( 'Academica PRO comes with three demos you can import: the classic widgetized demo, a demo built with blocks and an Elementor demo.', 'academica' ); ?>
-											</p>
-										</div>
-
-										<div class="section premium-feature">
-											<h4><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2" stroke="#000" stroke-width="1.6"/><path d="M8 12h8M6 9.5 4.5 12 6 14.5M18 9.5l1.5 2.5-1.5 2.5" stroke="#000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> <?php esc_html_e( 'Homepage Slideshow', 'academica' ); ?></h4>
-											<p class="about">
-												<?php esc_html_e( 'Feature your news, events or key pages in a slideshow, with four homepage templates that place it at the top, in the middle or full width.', 'academica' ); ?>
-											</p>
-										</div>
-
-										<div class="section premium-feature">
-											<h4><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" stroke="#000" stroke-width="1.6"/><path d="M3 10h18M8 3v4M16 3v4" stroke="#000" stroke-width="1.6" stroke-linecap="round"/></svg> <?php esc_html_e( 'Events Calendar Integration', 'academica' ); ?></h4>
-											<p class="about">
-												<?php esc_html_e( 'Academica PRO includes templates styled for The Events Calendar plugin, so term dates, open days and school events match the rest of your site.', 'academica' ); ?>
-											</p>
-										</div>
-
-										<div class="section premium-feature">
-											<h4><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 4h16v16H4z" stroke="#000" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 4v16M9 9h11M9 15h11" stroke="#000" stroke-width="1.6"/></svg> <?php esc_html_e( 'Elementor Integration', 'academica' ); ?></h4>
-											<p class="about">
-												<?php esc_html_e( 'Design pages visually with Elementor: Academica PRO has an Elementor demo and a Page Builder template, and works with the WPZOOM Elementor Addons.', 'academica' ); ?>
-											</p>
-										</div>
-
-										<div class="section premium-feature">
-											<h4><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5Z" stroke="#000" stroke-width="1.6" stroke-linejoin="round"/></svg> <?php esc_html_e( 'Testimonials & Custom Widgets', 'academica' ); ?></h4>
-											<p class="about">
-												<?php esc_html_e( 'Share what students and parents say with the Testimonials section and widget, and use the Featured Category, Recent Posts, Image Box and Custom Menu widgets in 11 widget areas.', 'academica' ); ?>
-											</p>
-										</div>
-
-										<div class="section premium-feature">
-											<h4><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 7h10M4 17h6M18 7h2M14 17h6" stroke="#000" stroke-width="1.6" stroke-linecap="round"/><circle cx="16" cy="7" r="2" stroke="#000" stroke-width="1.6"/><circle cx="12" cy="17" r="2" stroke="#000" stroke-width="1.6"/></svg> <?php esc_html_e( 'Theme Options & Typography', 'academica' ); ?></h4>
-											<p class="about">
-												<?php esc_html_e( 'A Theme Options panel, more than 50 colour settings and typography controls for each part of the site, with a choice of Google Fonts.', 'academica' ); ?>
-											</p>
-										</div>
-
-										<div class="section premium-feature">
-											<h4><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 4h2l2.4 11h11L21 8H7" stroke="#000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="19" r="1.5" fill="#000"/><circle cx="17" cy="19" r="1.5" fill="#000"/></svg> <?php esc_html_e( 'WooCommerce Support', 'academica' ); ?></h4>
-											<p class="about">
-												<?php esc_html_e( 'Sell uniforms, books or event tickets: Academica PRO supports WooCommerce, with product gallery zoom, lightbox and slider.', 'academica' ); ?>
-											</p>
-										</div>
-
-									</div><!-- /.wpz-grid-wrap -->
-
-									<a href="<?php echo esc_url( $academica_pro_url ); ?>" target="_blank" class="button button-large button-primary get-pro-button">
-										<?php esc_html_e( 'Get Academica PRO &rarr;', 'academica' ); ?>
-									</a>
-
+									<?php academica_pro_notify_form( 'quick-start' ); ?>
+									<p class="academica-pro-classic">
+										<?php
+										printf(
+											/* translators: %s: link to the Academica PRO 3 theme. */
+											esc_html__( 'Looking for the classic Academica PRO theme? %s', 'academica' ),
+											'<a href="' . esc_url( $academica_pro_url ) . '" target="_blank">' . esc_html__( 'Academica PRO 3 is still available &rarr;', 'academica' ) . '</a>'
+										);
+										?>
+									</p>
 								</div><!-- /.theme-info-wrap -->
+								<?php endif; ?>
 
 							</div>
 
+							<?php if ( academica_show_pro_upsells() ) : ?>
 							<div id="vs-pro" class="wpz-onboard_content-main-tab">
 
 								<div class="theme-info-wrap">
-									<h3 class="wpz-onboard_content-main-title"><?php esc_html_e( 'Academica Lite vs. Academica PRO', 'academica' ); ?></h3>
-									<p class="wpz-onboard_content-main-intro"><?php esc_html_e( 'Below is a comparison chart of the free and the premium versions.', 'academica' ); ?></p>
+									<h3 class="wpz-onboard_content-main-title"><?php esc_html_e( 'Academica vs. the new Academica PRO', 'academica' ); ?> <span class="academica-pro-badge"><?php esc_html_e( 'Coming soon', 'academica' ); ?></span></h3>
+									<p class="wpz-onboard_content-main-intro"><?php esc_html_e( 'Academica PRO is an add-on for this theme, so you can upgrade without changing your design or content. Here is what it will add.', 'academica' ); ?></p>
 
 									<div class="theme-comparison">
 										<table>
 											<thead class="theme-comparison-header">
 												<tr>
 													<th class="table-feature-title"><h3><?php esc_html_e( 'Feature', 'academica' ); ?></h3></th>
-													<th><h3><?php esc_html_e( 'Academica Lite', 'academica' ); ?></h3></th>
+													<th><h3><?php esc_html_e( 'Academica', 'academica' ); ?></h3></th>
 													<th><h3><?php esc_html_e( 'Academica PRO', 'academica' ); ?></h3></th>
 												</tr>
 											</thead>
 											<tbody>
+												<?php
+												$academica_rows = array(
+													array( __( 'Accessible design, colour schemes and bundled fonts', 'academica' ), true, true ),
+													array( __( 'Events calendar, people directory and alert banner (with the free Academica Companion plugin)', 'academica' ), true, true ),
+													array( __( 'Demos to import', 'academica' ), __( '1 college demo', 'academica' ), __( '10 demos, from primary schools to universities', 'academica' ) ),
+													array( __( 'Hero slideshow', 'academica' ), false, true ),
+													array( __( 'Courses with levels, departments and a filterable course list', 'academica' ), false, true ),
+													array( __( 'Documents, policies and reading lists', 'academica' ), false, true ),
+													array( __( 'Noticeboard for classes, years and courses', 'academica' ), false, true ),
+													array( __( 'Members: Student, Parent and Staff roles, private pages and a My area page', 'academica' ), false, true ),
+													array( __( 'Header add-ons: top bar, sticky header and mega menus', 'academica' ), false, true ),
+													array( __( 'Search across courses, events, people and documents', 'academica' ), false, true ),
+													array( __( 'Design options and presets', 'academica' ), false, true ),
+													array( __( 'Support', 'academica' ), __( 'Support forum', 'academica' ), __( 'Email support', 'academica' ) ),
+												);
+												foreach ( $academica_rows as $academica_row ) :
+													?>
 												<tr>
-													<td><h3><?php esc_html_e( 'Responsive Layout', 'academica' ); ?></h3></td>
-													<td><?php echo $academica_check; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above. ?></td>
-													<td><?php echo $academica_check; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above. ?></td>
-												</tr>
-												<tr>
-													<td><h3><?php esc_html_e( 'Live Customizer', 'academica' ); ?></h3></td>
-													<td><?php echo $academica_check; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above. ?></td>
-													<td><?php echo $academica_check; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above. ?></td>
-												</tr>
-												<tr>
-													<td><h3><strong><?php esc_html_e( 'One-Click Demo Import', 'academica' ); ?></strong></h3></td>
-													<td><?php esc_html_e( '1 demo', 'academica' ); ?></td>
-													<td><?php esc_html_e( '3 demos (Widgetized, Blocks, Elementor)', 'academica' ); ?></td>
-												</tr>
-												<tr>
-													<td><h3><strong><?php esc_html_e( 'Homepage Slideshow', 'academica' ); ?></strong></h3></td>
-													<td><?php echo $academica_cross; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above. ?></td>
-													<td><?php echo $academica_check; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above. ?></td>
-												</tr>
-												<tr>
-													<td><h3><?php esc_html_e( 'Homepage Templates', 'academica' ); ?></h3></td>
-													<td><?php echo $academica_cross; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above. ?></td>
-													<td>4</td>
-												</tr>
-												<tr>
-													<td><h3><?php esc_html_e( 'Widget Areas', 'academica' ); ?></h3></td>
-													<td><?php esc_html_e( '6 (2 sidebars, 4 footer columns)', 'academica' ); ?></td>
-													<td>11</td>
-												</tr>
-												<tr>
-													<td><h3><?php esc_html_e( 'Testimonials', 'academica' ); ?></h3></td>
-													<td><?php echo $academica_cross; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above. ?></td>
-													<td><?php echo $academica_check; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above. ?></td>
-												</tr>
-												<tr>
-													<td><h3><?php esc_html_e( 'Featured Category, Recent Posts, Image Box & Custom Menu Widgets', 'academica' ); ?></h3></td>
-													<td><?php echo $academica_cross; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above. ?></td>
-													<td><?php echo $academica_check; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above. ?></td>
-												</tr>
-												<tr>
-													<td><h3><strong><?php esc_html_e( 'Elementor Integration', 'academica' ); ?></strong></h3></td>
-													<td><?php echo $academica_cross; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above. ?></td>
-													<td><?php echo $academica_check; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above. ?></td>
-												</tr>
-												<tr>
-													<td><h3><?php esc_html_e( 'The Events Calendar Integration', 'academica' ); ?></h3></td>
-													<td><?php echo $academica_cross; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above. ?></td>
-													<td><?php echo $academica_check; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above. ?></td>
-												</tr>
-												<tr>
-													<td><h3><?php esc_html_e( 'WooCommerce Support', 'academica' ); ?></h3></td>
-													<td><?php echo $academica_cross; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above. ?></td>
-													<td><?php echo $academica_check; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above. ?></td>
-												</tr>
-												<tr>
-													<td><h3><?php esc_html_e( 'Theme Options Panel', 'academica' ); ?></h3></td>
-													<td><?php echo $academica_cross; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above. ?></td>
-													<td><?php echo $academica_check; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above. ?></td>
-												</tr>
-												<tr>
-													<td><h3><?php esc_html_e( 'Colour Options', 'academica' ); ?></h3></td>
-													<td><?php esc_html_e( 'Colour schemes and main colours', 'academica' ); ?></td>
-													<td><?php esc_html_e( '50+ colour settings', 'academica' ); ?></td>
-												</tr>
-												<tr>
-													<td><h3><?php esc_html_e( 'Typography Options', 'academica' ); ?></h3></td>
-													<td><?php esc_html_e( 'System font stacks', 'academica' ); ?></td>
-													<td><?php esc_html_e( 'Per element, with Google Fonts', 'academica' ); ?></td>
-												</tr>
-												<tr>
-													<td><h3><?php esc_html_e( 'Support', 'academica' ); ?></h3></td>
-													<td><?php esc_html_e( 'Support Forum', 'academica' ); ?></td>
-													<td><?php esc_html_e( 'Fast Email Support', 'academica' ); ?></td>
-												</tr>
-												<tr>
-													<td></td>
-													<td></td>
+													<td><h3><?php echo esc_html( $academica_row[0] ); ?></h3></td>
+													<?php foreach ( array( $academica_row[1], $academica_row[2] ) as $academica_cell ) : ?>
 													<td>
-														<a href="<?php echo esc_url( $academica_pro_url ); ?>" target="_blank" class="button button-primary">
-															<?php esc_html_e( 'Get Academica PRO Today!', 'academica' ); ?>
-														</a>
+														<?php
+														if ( true === $academica_cell ) {
+															echo $academica_check; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above.
+														} elseif ( false === $academica_cell ) {
+															echo $academica_cross; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above.
+														} else {
+															echo esc_html( $academica_cell );
+														}
+														?>
 													</td>
+													<?php endforeach; ?>
 												</tr>
+												<?php endforeach; ?>
 											</tbody>
 										</table>
 									</div>
 
+									<?php academica_pro_notify_form( 'vs-pro' ); ?>
+
+									<p class="academica-pro-classic">
+										<?php
+										printf(
+											/* translators: %s: link to the Academica PRO 3 theme. */
+											esc_html__( 'Looking for the classic Academica PRO theme, with the widgetized and Elementor demos? %s', 'academica' ),
+											'<a href="' . esc_url( $academica_pro_url ) . '" target="_blank">' . esc_html__( 'Academica PRO 3 is still available &rarr;', 'academica' ) . '</a>'
+										);
+										?>
+									</p>
+
 								</div>
 							</div>
+							<?php endif; ?>
 
 						</div>
 
 						<div class="wpz-onboard_content-side">
 
-                            <div class="wpz-onboard_content-side-section discover-premium">
-                                <h3 class="wpz-onboard_content-side-section-title icon-docs">
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <mask id="mask0_3409_3568" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-                                    <rect width="24" height="24" fill="#222"/>
-                                    </mask>
-                                    <g mask="url(#mask0_3409_3568)">
-                                    <path d="M19 9L17.75 6.25L15 5L17.75 3.75L19 1L20.25 3.75L23 5L20.25 6.25L19 9ZM19 23L17.75 20.25L15 19L17.75 17.75L19 15L20.25 17.75L23 19L20.25 20.25L19 23ZM9 20L6.5 14.5L1 12L6.5 9.5L9 4L11.5 9.5L17 12L11.5 14.5L9 20ZM9 15.15L10 13L12.15 12L10 11L9 8.85L8 11L5.85 12L8 13L9 15.15Z" fill="#1b4f8f"/>
-                                    </g>
-                                    </svg> <?php esc_html_e( 'Academica PRO', 'academica' ); ?></h3>
-								<a class="discover-premium__shot" href="<?php echo esc_url( $academica_pro_url ); ?>" target="_blank">
-									<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/admin/images/academica-pro.jpg' ); ?>" srcset="<?php echo esc_url( get_template_directory_uri() . '/assets/admin/images/academica-pro.jpg' ); ?> 700w, <?php echo esc_url( get_template_directory_uri() . '/assets/admin/images/academica-pro@2x.jpg' ); ?> 1400w" sizes="(max-width: 782px) 100vw, 360px" width="700" height="500" loading="lazy" alt="<?php esc_attr_e( 'Academica PRO demo homepage', 'academica' ); ?>" />
-								</a>
-								<p class="wpz-onboard_content-side-section-content"><?php esc_html_e( 'Upgrade to Academica PRO for 3 premium demos, a homepage slideshow, Events Calendar and Elementor integration, and many more options.', 'academica' ); ?></p>
+							<?php if ( academica_show_pro_upsells() ) : ?>
+							<div class="wpz-onboard_content-side-section discover-premium">
+								<h3 class="wpz-onboard_content-side-section-title"><?php esc_html_e( 'Academica PRO', 'academica' ); ?> <span class="academica-pro-badge"><?php esc_html_e( 'Coming soon', 'academica' ); ?></span></h3>
+								<img class="discover-premium__shot" src="<?php echo esc_url( get_template_directory_uri() . '/assets/admin/images/academica-pro.jpg' ); ?>" srcset="<?php echo esc_url( get_template_directory_uri() . '/assets/admin/images/academica-pro.jpg' ); ?> 700w, <?php echo esc_url( get_template_directory_uri() . '/assets/admin/images/academica-pro@2x.jpg' ); ?> 1400w" sizes="(max-width: 782px) 100vw, 360px" width="700" height="500" loading="lazy" alt="<?php esc_attr_e( 'A university homepage from one of the new Academica PRO demos', 'academica' ); ?>" />
+								<p class="wpz-onboard_content-side-section-content"><?php esc_html_e( 'The new Academica PRO adds 9 more demos, a hero slideshow, courses, a documents library, a noticeboard and member areas to this theme.', 'academica' ); ?></p>
 
-								<div class="wpz-onboard_content-side-section-button">
-									<a href="<?php echo esc_url( $academica_pro_url ); ?>" title="<?php esc_attr_e( 'Academica PRO', 'academica' ); ?>" target="_blank" class="button"><?php esc_html_e( 'Discover the PRO Version &rarr;', 'academica' ); ?></a>
-								</div>
-
+								<?php academica_pro_notify_form( 'sidebar' ); ?>
+								<p class="academica-pro-classic"><a href="<?php echo esc_url( $academica_pro_url ); ?>" target="_blank"><?php esc_html_e( 'Looking for the classic Academica PRO 3?', 'academica' ); ?></a></p>
 							</div>
+							<?php endif; ?>
 
                             <div class="wpz-onboard_content-side-section">
                                 <h3 class="wpz-onboard_content-side-section-title icon-docs">

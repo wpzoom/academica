@@ -159,11 +159,7 @@ function academica_customizer_add_sections_and_options( $wp_customize ) {
         'label'       => __( 'Blog Style', 'academica' ),
         'description' => __( 'Modern shows the blog and archives as a grid of cards (with the left sidebar when it has widgets), and single posts as a centred article without sidebars. Classic shows a list of posts with large images, and Compact list a tighter list with small images; both show single posts with the sidebars.', 'academica' ),
         'section'     => 'academica_blog_options',
-        'choices'     => array(
-            'classic' => __( 'Classic: list with sidebars', 'academica' ),
-            'compact' => __( 'Compact list: small image on the left, with sidebars', 'academica' ),
-            'modern'  => __( 'Modern: card grid and centred articles', 'academica' ),
-        ),
+        'choices'     => academica_blog_styles(),
     ) );
 
     $wp_customize->add_setting( 'academica_article_sidebars', array(
@@ -190,7 +186,7 @@ add_action( 'customize_register', 'academica_customizer_add_sections_and_options
  * @return string
  */
 function academica_sanitize_blog_style( $value ) {
-    return in_array( $value, array( 'classic', 'compact', 'modern' ), true ) ? $value : 'modern';
+    return array_key_exists( (string) $value, academica_blog_styles() ) ? (string) $value : 'modern';
 }
 
 /**

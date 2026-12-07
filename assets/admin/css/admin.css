@@ -1206,3 +1206,262 @@ body.wp-admin.academica_page_academica-demo #wpcontent {
 .theme-info-wrap.academica-demo-importer img {
     border: 0;
 }
+
+/* Academica PRO sneak peek */
+.academica-pro-badge {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 2px 8px;
+    background: #e3f4f1;
+    color: #0b7a6f;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.6;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.discover-premium .wpz-onboard_content-side-section-title {
+    flex-wrap: wrap;
+    gap: 6px 0;
+}
+
+
+.academica-pro-classic {
+    margin: 12px 0 0;
+    font-size: 13px;
+    color: #50575e;
+}
+
+.discover-premium .discover-premium__shot {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 12px;
+}
+
+.wpz-onboard_wrapper .wpz-onboard_content-side .discover-premium .academica-pro-classic a {
+    color: inherit;
+}
+
+@media (max-width: 782px) {
+}
+
+/* Academica PRO waiting list form */
+.academica-pro-notify {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 560px;
+    margin: 20px 0 0;
+}
+
+.academica-pro-notify label {
+    font-weight: 600;
+    color: #1d2327;
+}
+
+.academica-pro-notify__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.academica-pro-notify input[type="email"] {
+    flex: 1 1 220px;
+    min-width: 0;
+    min-height: 40px;
+    margin: 0;
+    padding: 0 10px;
+    border-radius: 0;
+}
+
+.academica-pro-notify .button {
+    min-height: 40px;
+}
+
+.academica-pro-notify__note {
+    font-size: 13px;
+    color: #50575e;
+}
+
+.academica-pro-notify .academica-pro-notify__trap {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.discover-premium .academica-pro-notify {
+    margin-top: 0;
+}
+
+.discover-premium .academica-pro-notify .button {
+    flex: 1 1 100%;
+    justify-content: center;
+}
+
+/* Quick Start: the PRO features as cards */
+.academica-pro-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.academica-pro-card {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 20px;
+    border: 1px solid #dcdcde;
+    background: #fff;
+}
+
+.academica-pro-card__icon {
+    display: block;
+    margin-bottom: 12px;
+    color: #0b7a6f;
+}
+
+.wpz-onboard_wrapper .academica-pro-card__title {
+    margin: 0 0 6px;
+    padding: 0;
+    font-size: 15px;
+    line-height: 1.4;
+    color: #1d2327;
+}
+
+.academica-pro-card__text {
+    flex: 1;
+    margin: 0 0 14px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: #50575e;
+}
+
+.academica-pro-card__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #0b7a6f;
+}
+
+@media (max-width: 1100px) {
+    .academica-pro-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .academica-pro-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* The waiting list field and button share one height. */
+.academica-pro-notify__row {
+    align-items: stretch;
+}
+
+.wpz-onboard_wrapper .academica-pro-notify input[type="email"],
+.wpz-onboard_wrapper .academica-pro-notify .button {
+    box-sizing: border-box;
+    height: 44px;
+    min-height: 44px;
+    margin: 0;
+    border-radius: 0;
+}
+
+.wpz-onboard_wrapper .academica-pro-notify .button {
+    display: inline-flex;
+    align-items: center;
+    padding: 0 18px;
+    line-height: 1;
+}
+
+/* Quick Start: welcome and demo in one box, with the demo's preview */
+.wpz-onboard_wrapper .theme-info-wrap.academica-welcome {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 340px);
+    gap: 32px;
+    align-items: center;
+}
+
+.academica-welcome__demo {
+    max-width: 40em;
+    margin: 0 0 4px;
+    padding: 12px 16px;
+    background: #f6f7f7;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.academica-welcome__preview {
+    display: block;
+    border: 1px solid #dcdcde;
+}
+
+.academica-welcome__preview img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.academica-welcome__preview:focus {
+    outline: 2px solid var(--academica-accent);
+    outline-offset: 2px;
+    box-shadow: none;
+}
+
+@media (max-width: 960px) {
+    .wpz-onboard_wrapper .theme-info-wrap.academica-welcome {
+        grid-template-columns: 1fr;
+    }
+
+    .academica-welcome__preview {
+        max-width: 420px;
+    }
+}
+
+/* The Academica logo keeps its own colours. */
+.wpz-onboard_wrapper .wpz-onboard_header .wpz-onboard_title svg.academica-logo path,
+.wpz-onboard_wrapper .wpz-onboard_header .wpz-onboard_title svg.academica-logo rect:not(:first-child) {
+    fill: #0b0c0c;
+}
+
+.wpz-onboard_wrapper .wpz-onboard_header .wpz-onboard_title svg.academica-logo {
+    margin-right: 10px;
+}
+
+/* Tab icons: line icons in the text colour, the accent colour on the open tab. */
+.wpz-onboard_wrapper .wpz-onboard_header .wpz-onboard_tabs li a svg.academica-tab-icon {
+    margin-right: 8px;
+    margin-top: -2px;
+    color: #50575e;
+}
+
+.wpz-onboard_wrapper .wpz-onboard_header .wpz-onboard_tabs li a:hover svg.academica-tab-icon,
+.wpz-onboard_wrapper .wpz-onboard_header .wpz-onboard_tabs li.ui-tabs-active a svg.academica-tab-icon,
+.wpz-onboard_wrapper .wpz-onboard_header .wpz-onboard_tabs li.ui-state-active a svg.academica-tab-icon {
+    color: var(--academica-accent);
+}
+
+.wpz-onboard_wrapper .academica-welcome .section_footer {
+    display: flex;
+    width: auto;
+    max-width: none;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.wpz-onboard_wrapper .academica-welcome .section_footer .button {
+    margin: 0;
+}

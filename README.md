@@ -9,7 +9,7 @@
 **Requires at least:** 6.6  
 **Tested up to:** 7.2  
 **Requires PHP:** 7.4  
-**Version:** 3.0.2  
+**Version:** 3.1.0  
 **License:** GPLv2 or later  
 **License URI:** http://www.gnu.org/licenses/gpl-2.0.html  
 **Tags:** education, blog, news, two-columns, three-columns, left-sidebar, right-sidebar, accessibility-ready, block-patterns, wide-blocks, custom-logo, custom-header, custom-menu, custom-background, custom-colors, editor-style, featured-images, footer-widgets, full-width-template, sticky-post, threaded-comments, translation-ready, rtl-language-support  
@@ -74,7 +74,68 @@ Copyright 2020-2024 The Atkinson Hyperlegible Next Project Authors
 License: SIL Open Font License 1.1, https://openfontlicense.org
 Source: https://github.com/googlefonts/atkinson-hyperlegible-next
 
+## Hooks ##
+
+Plugins can extend Academica through these hooks instead of overriding templates. Without a plugin they print nothing and change nothing. All names use the `academica_` prefix.
+
+### Actions ###
+
+| Hook | Where | Since |
+|---|---|---|
+| `academica_before_header` | After the skip link, before `<header>`. For a top bar or alert; give the output its own labelled landmark. | 3.1.0 |
+| `academica_header_inner_start` | Inside `<header>` (and the header image overlay), before the branding. | 3.1.0 |
+| `academica_header_inner_end` | Inside `<header>`, after the navigation. | 3.1.0 |
+| `academica_after_header` | After `</header>`, before `#wrap`. | 3.1.0 |
+| `academica_before_content` | First thing inside `<main id="main">`, on every template. For a hero or slideshow (check `is_front_page()`). | 3.1.0 |
+| `academica_after_content` | Last thing inside `<main>`. | 3.1.0 |
+| `academica_before_footer` | After `#wrap`, before `<footer>`. For a call-to-action band. | 3.1.0 |
+| `academica_after_footer` | After `</footer>`, before `wp_footer()`. | 3.1.0 |
+| `academica_admin_page_tabs` | In the tab list of the Academica admin pages, after the last tab. Gets `$current`, the page being viewed. For a plugin's own tab: print `<li class="wpz-onboard_tab">` with a link, and add `ui-tabs-active ui-state-active` when it's the current page. | 3.1.0 |
+
+### Filters ###
+
+| Filter | Value | Since |
+|---|---|---|
+| `academica_primary_menu_args` | `wp_nav_menu()` arguments for the primary menu, e.g. a custom `walker` for a mega menu. Keep `menu_id` (`primary-menu`), which the mobile toggle uses. Not applied to the page-list fallback shown before a menu is assigned. | 3.1.0 |
+| `academica_header_variants` | Array of header variant slugs, default empty. Each adds an `academica-header-{slug}` body class (e.g. `sticky`, `over-hero`). | 3.1.0 |
+| `academica_header_classes` | Array of classes on the `<header>` element, default `clearfix`. | 3.1.0 |
+| `academica_admin_page_slugs` | Submenu page slugs under the Academica menu that use the theme dashboard's layout and get its admin styles and scripts, default `academica-demo`, `academica-plugins`. The page prints `academica_admin_page_header()` and `academica_admin_page_footer()` around its content. | 3.1.0 |
+| `academica_footer_columns` | Widget area IDs shown as footer columns 3 onwards, default `sidebar-3`, `footer-4`. Columns 1 and 2 are fixed. | 3.1.0 |
+| `academica_blog_styles` | Blog style slug => label (Customize > Blog Options). The theme lays out `classic`, `compact` and `modern`; an added style shows the Classic list unless its plugin styles it. Keep `modern`, the fallback. | 3.1.0 |
+| `academica_blog_style` | The blog style used for the current request (must be a key of `academica_blog_styles`). | 3.1.0 |
+| `academica_post_layout_choices` | Post Layout value => label (block editor panel and Classic Editor box). An added value shows like Default unless its plugin handles it. | 3.1.0 |
+| `academica_color_schemes` | Colour schemes in Customize > Colors: slug => `label`, `header`, `footer`, `accent`, `text`. Check WCAG AA contrast. | 3.0.0 |
+| `academica_footer_copyright` | The copyright line HTML, after the tags are replaced. | 3.0.0 |
+| `academica_the_footer_text` | The theme credit HTML in the footer bar. | 2.1.0 |
+| `academica_breadcrumbs` | The breadcrumb items, each `label` and `url`. | 2.1.0 |
+| `academica_custom_header_args` | `add_theme_support( 'custom-header' )` arguments. | 2.1.0 |
+
+Example, a sticky header variant and a top bar:
+
+```php
+add_filter( 'academica_header_variants', function ( $variants ) {
+	$variants[] = 'sticky';
+	return $variants;
+} );
+
+add_action( 'academica_before_header', function () {
+	echo '<aside class="my-top-bar" aria-label="' . esc_attr__( 'Contact', 'my-plugin' ) . '">…</aside>';
+} );
+```
+
 ## Changelog ##
+
+### 3.1.0 ###
+* New: a sneak peek of the new Academica PRO on the theme dashboard, with a waiting list form
+* New: action hooks and filters for plugins (see Hooks in README.md)
+* New: in the Customizer preview, each widget area has a button with its name that opens that area's widgets
+* Improved: Import Demo offers Academica Companion once it can import demos
+* Improved: the welcome notice offers to install the free Academica Companion plugin
+* Improved: the theme dashboard has the new Academica logo and icons, and one welcome box with a demo preview
+* Improved: one top-level heading on the front page, and a name for each search form
+* Improved: the starter content puts "Contact us" in footer column 3, so the opening hours no longer show twice
+* Fixed: the Post Excerpt block no longer adds "Continue reading" to manual excerpts
+* Fixed: choosing a colour scheme in the Customizer also changes the footer when a footer colour was saved before, and clicking the chosen scheme again puts all of its colours back
 
 ### 3.0.2 ###
 * New: accessibility.txt with the theme's accessibility statement, testing method and where to get help (required for accessibility-ready themes)

@@ -2,25 +2,26 @@
 # This file is distributed under the GNU General Public License v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Academica 3.0.1\n"
+"Project-Id-Version: Academica 3.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/academica\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-29T12:25:06+00:00\n"
+"POT-Creation-Date: 2026-12-07T15:03:17+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: academica\n"
 
 #. Theme Name of the theme
 #: style.css
-#: functions.php:125
-#: inc/admin-notice.php:101
+#: functions.php:126
+#: inc/admin-notice.php:128
 #: inc/admin/notice-review.php:91
 #: inc/theme-info-page.php:28
-#: inc/theme-info-page.php:319
+#: inc/theme-info-page.php:410
+#: inc/theme-info-page.php:785
 msgid "Academica"
 msgstr ""
 
@@ -36,7 +37,7 @@ msgstr ""
 
 #. Author of the theme
 #: style.css
-#: inc/theme-info-page.php:345
+#: inc/theme-info-page.php:466
 msgid "WPZOOM"
 msgstr ""
 
@@ -46,7 +47,7 @@ msgid "https://www.wpzoom.com/"
 msgstr ""
 
 #: 404.php:24
-#: functions.php:1251
+#: functions.php:1352
 msgid "Page not found"
 msgstr ""
 
@@ -75,7 +76,7 @@ msgstr ""
 
 #: comments.php:15
 #: content.php:28
-#: functions.php:646
+#: functions.php:647
 msgid "Leave a comment"
 msgstr ""
 
@@ -96,7 +97,7 @@ msgid "Comments are closed."
 msgstr ""
 
 #: content-none.php:15
-#: inc/admin-notice.php:106
+#: inc/admin-notice.php:133
 msgid "Welcome to Academica"
 msgstr ""
 
@@ -105,7 +106,7 @@ msgid "Your website starts here"
 msgstr ""
 
 #: content-none.php:21
-msgid "There is nothing published yet. Build a ready-made site for your school, college or organisation in one click, with a home page, events calendar and people directory, or start by writing your first post."
+msgid "There is nothing published yet. Import a complete demo site for your school, college or organisation and replace its text with your own, or start by writing your first post."
 msgstr ""
 
 #: content-none.php:23
@@ -113,7 +114,9 @@ msgid "There is nothing published yet. Import the demo content to start from a r
 msgstr ""
 
 #: content-none.php:30
-msgid "Build my site"
+#: inc/theme-info-page.php:504
+#: inc/theme-info-page.php:517
+msgid "Import a demo"
 msgstr ""
 
 #: content-none.php:32
@@ -164,7 +167,7 @@ msgstr ""
 msgid "searching for something less specific"
 msgstr ""
 
-#: content-page.php:19
+#: content-page.php:22
 #: content-single.php:48
 #: image.php:64
 msgid "Pages:"
@@ -176,7 +179,7 @@ msgid "News"
 msgstr ""
 
 #: content-search.php:12
-#: functions.php:907
+#: functions.php:994
 msgid "Page"
 msgstr ""
 
@@ -196,270 +199,283 @@ msgstr ""
 msgid "Continue Reading"
 msgstr ""
 
-#: footer.php:38
-#: footer.php:39
-#: functions.php:457
+#: footer.php:73
+#: footer.php:74
+#: functions.php:458
 msgid "Quick links"
 msgstr ""
 
-#: footer.php:78
-#: functions.php:269
+#: footer.php:113
+#: functions.php:270
 msgid "Legal and site information"
 msgstr ""
 
-#: functions.php:45
-#: inc/starter-content.php:184
+#: functions.php:46
+#: inc/starter-content.php:187
 msgid "Main Menu"
 msgstr ""
 
-#: functions.php:46
+#: functions.php:47
 msgid "Footer Menu (copyright bar)"
 msgstr ""
 
-#: functions.php:101
+#: functions.php:102
 #: inc/customizer/controls/class-academica-palette-control.php:51
 msgid "Accent"
 msgstr ""
 
-#: functions.php:102
+#: functions.php:103
 #: inc/customizer/controls/class-academica-palette-control.php:50
-#: inc/customizer/header.php:187
+#: inc/customizer/header.php:253
 msgid "Header"
 msgstr ""
 
-#: functions.php:103
+#: functions.php:104
 #: inc/customizer/controls/class-academica-palette-control.php:52
 msgid "Text"
 msgstr ""
 
-#: functions.php:104
+#: functions.php:105
 msgid "Grey"
 msgstr ""
 
-#: functions.php:105
+#: functions.php:106
 msgid "Light grey panel"
 msgstr ""
 
-#: functions.php:106
+#: functions.php:107
 msgid "White"
 msgstr ""
 
-#: functions.php:126
+#: functions.php:127
 msgid "Sections designed for the Academica theme."
 msgstr ""
 
-#: functions.php:148
-#: functions.php:1158
+#: functions.php:149
+#: functions.php:1259
 msgid "Home"
 msgstr ""
 
-#: functions.php:192
+#: functions.php:193
 #: patterns/contact-details.php:16
 msgid "Contact us"
 msgstr ""
 
-#: functions.php:193
+#: functions.php:194
+#: inc/starter-content.php:177
 #: patterns/contact-details.php:20
 msgid "1 College Road, Northfield, NF1 2AB"
 msgstr ""
 
-#: functions.php:194
+#: functions.php:195
+#: inc/starter-content.php:178
 #: patterns/contact-details.php:24
 msgid "Phone:"
 msgstr ""
 
-#: functions.php:195
+#: functions.php:196
+#: inc/starter-content.php:179
 #: patterns/contact-details.php:24
 msgid "Email:"
 msgstr ""
 
-#: functions.php:207
+#: functions.php:208
 #: patterns/contact-details.php:30
 msgid "Opening hours"
 msgstr ""
 
-#: functions.php:208
-#: inc/starter-content.php:176
+#: functions.php:209
 msgid "Monday to Friday"
 msgstr ""
 
-#: functions.php:209
-#: inc/starter-content.php:176
+#: functions.php:210
 msgid "8:30 am to 6:00 pm"
 msgstr ""
 
-#: functions.php:420
-#: functions.php:914
+#: functions.php:421
+#: functions.php:1001
 msgid "Pages"
 msgstr ""
 
 #. translators: %s: parent menu item label.
-#: functions.php:499
+#: functions.php:500
 #, php-format
 msgid "Show submenu for %s"
 msgstr ""
 
-#: functions.php:526
+#: functions.php:527
 msgid "Sidebar: Left"
 msgstr ""
 
-#: functions.php:535
+#: functions.php:536
 msgid "Sidebar: Right"
 msgstr ""
 
-#: functions.php:544
+#: functions.php:545
 msgid "Footer: Column 1"
 msgstr ""
 
-#: functions.php:546
+#: functions.php:547
 msgid "First, wider footer column: for example Site Logo, Site Title, Site Tagline, Paragraph or Social Icons blocks."
 msgstr ""
 
-#: functions.php:554
+#: functions.php:555
 msgid "Footer: Column 2"
 msgstr ""
 
-#: functions.php:556
+#: functions.php:557
 msgid "For example a Heading with a Page List or Navigation block."
 msgstr ""
 
-#: functions.php:564
+#: functions.php:565
 msgid "Footer: Column 3"
 msgstr ""
 
-#: functions.php:566
+#: functions.php:567
 msgid "For example contact details or opening hours."
 msgstr ""
 
-#: functions.php:574
+#: functions.php:575
 msgid "Footer: Column 4"
 msgstr ""
 
 #. translators: %s: name of the person being replied to.
-#: functions.php:651
+#: functions.php:652
 #, php-format
 msgid "Reply to %s"
 msgstr ""
 
-#: functions.php:661
+#: functions.php:662
 msgid "Continue reading <span class=\"meta-nav\">&rarr;</span>"
 msgstr ""
 
+#: functions.php:786
+msgid "Classic: list with sidebars"
+msgstr ""
+
+#: functions.php:787
+msgid "Compact list: small image on the left, with sidebars"
+msgstr ""
+
+#: functions.php:788
+msgid "Modern: card grid and centred articles"
+msgstr ""
+
 #. Translators: used between list items, there is a space after the comma.
-#: functions.php:853
+#: functions.php:940
 msgid ", "
 msgstr ""
 
-#: functions.php:864
+#: functions.php:951
 #, php-format
 msgid "View all posts by %s"
 msgstr ""
 
-#: functions.php:870
+#: functions.php:957
 #, php-format
 msgid "<span class=\"by-author\">By %1$s </span>in <span class=\"category\">%2$s</span> on <span class=\"datetime\">%3$s</span>"
 msgstr ""
 
-#: functions.php:872
+#: functions.php:959
 #, php-format
 msgid "<span class=\"by-author\">By %1$s </span>on <span class=\"datetime\">%3$s</span>."
 msgstr ""
 
-#: functions.php:917
+#: functions.php:1004
 #: single.php:34
 msgid "Previous"
 msgstr ""
 
-#: functions.php:917
-#: functions.php:927
+#: functions.php:1004
+#: functions.php:1014
 msgid "page"
 msgstr ""
 
-#: functions.php:927
+#: functions.php:1014
 #: single.php:38
 msgid "Next"
 msgstr ""
 
-#: functions.php:944
+#: functions.php:1031
 msgid "Category"
 msgstr ""
 
-#: functions.php:947
+#: functions.php:1034
 msgid "Tag"
 msgstr ""
 
-#: functions.php:954
+#: functions.php:1041
 msgid "Author"
 msgstr ""
 
-#: functions.php:957
-#: functions.php:960
-#: functions.php:963
+#: functions.php:1044
+#: functions.php:1047
+#: functions.php:1050
 msgid "Archive"
 msgstr ""
 
-#: functions.php:968
+#: functions.php:1055
 msgid "Archives"
 msgstr ""
 
-#: functions.php:1005
+#: functions.php:1105
 msgid "Default"
 msgstr ""
 
-#: functions.php:1006
+#: functions.php:1106
 msgid "Both sidebars"
 msgstr ""
 
-#: functions.php:1007
+#: functions.php:1107
 msgid "Left sidebar only"
 msgstr ""
 
-#: functions.php:1008
+#: functions.php:1108
 msgid "No sidebars"
 msgstr ""
 
-#: functions.php:1050
+#: functions.php:1151
 msgid "Default follows Customize > Blog Options. Right now posts show no sidebars."
 msgstr ""
 
-#: functions.php:1052
+#: functions.php:1153
 msgid "Default follows Customize > Blog Options. Right now posts show the sidebars that have widgets."
 msgstr ""
 
-#: functions.php:1078
-#: functions.php:1094
-#: functions.php:1114
+#: functions.php:1179
+#: functions.php:1195
+#: functions.php:1215
 msgid "Post Layout"
 msgstr ""
 
-#: functions.php:1178
+#: functions.php:1279
 #: index.php:15
 #: patterns/latest-news.php:17
 msgid "Latest news"
 msgstr ""
 
-#: functions.php:1248
+#: functions.php:1349
 #: search.php:12
 msgid "Search results"
 msgstr ""
 
 #. translators: %d: page number.
-#: functions.php:1257
+#: functions.php:1358
 #, php-format
 msgid "(page %d)"
 msgstr ""
 
-#: functions.php:1274
+#: functions.php:1382
 msgid "Breadcrumb"
 msgstr ""
 
 #. translators: 1: link to the Academica theme page, 2: link to WPZOOM.
-#: functions.php:1299
+#: functions.php:1407
 #, php-format
 msgid "%1$s by %2$s"
 msgstr ""
 
-#: functions.php:1300
+#: functions.php:1408
 msgid "Academica Theme"
 msgstr ""
 
@@ -467,11 +483,11 @@ msgstr ""
 msgid "Skip to main content"
 msgstr ""
 
-#: header.php:48
+#: header.php:68
 msgid "Menu"
 msgstr ""
 
-#: header.php:51
+#: header.php:71
 msgid "Primary Navigation"
 msgstr ""
 
@@ -519,25 +535,39 @@ msgstr ""
 msgid "You do not have the necessary permission to perform this action."
 msgstr ""
 
-#: inc/admin-notice.php:96
+#: inc/admin-notice.php:123
 #: inc/admin/notice-review.php:87
 msgid "Dismiss this notice."
 msgstr ""
 
 #. translators: %1$s: Academica theme, %2$s: anchor tag open, %3$s: anchor tag close
-#: inc/admin-notice.php:111
+#: inc/admin-notice.php:138
 #, php-format
 msgid "Thank you for installing the %1$s theme! To get started, visit the %2$stheme dashboard%3$s, or import the demo to set up a complete website for your school, college or organisation in a few clicks."
 msgstr ""
 
+#: inc/admin-notice.php:146
+msgid "The free Academica Companion plugin adds events, a people directory and an alert banner. The theme works without it."
+msgstr ""
+
+#: inc/admin-notice.php:151
+#: inc/theme-info-page.php:292
+#: inc/theme-info-page.php:523
+msgid "Activate Academica Companion"
+msgstr ""
+
+#: inc/admin-notice.php:151
+msgid "Install Academica Companion"
+msgstr ""
+
 #. translators: %s: Academica theme
-#: inc/admin-notice.php:122
+#: inc/admin-notice.php:157
 #, php-format
 msgid "%s Dashboard &rarr;"
 msgstr ""
 
-#: inc/admin-notice.php:127
-#: inc/theme-info-page.php:440
+#: inc/admin-notice.php:162
+#: inc/theme-info-page.php:296
 msgid "Import Demo &rarr;"
 msgstr ""
 
@@ -715,23 +745,11 @@ msgstr ""
 msgid "Modern shows the blog and archives as a grid of cards (with the left sidebar when it has widgets), and single posts as a centred article without sidebars. Classic shows a list of posts with large images, and Compact list a tighter list with small images; both show single posts with the sidebars."
 msgstr ""
 
-#: inc/customizer/bootstrap.php:163
-msgid "Classic: list with sidebars"
-msgstr ""
-
-#: inc/customizer/bootstrap.php:164
-msgid "Compact list: small image on the left, with sidebars"
-msgstr ""
-
-#: inc/customizer/bootstrap.php:165
-msgid "Modern: card grid and centred articles"
-msgstr ""
-
-#: inc/customizer/bootstrap.php:176
+#: inc/customizer/bootstrap.php:172
 msgid "Show sidebars on single posts"
 msgstr ""
 
-#: inc/customizer/bootstrap.php:177
+#: inc/customizer/bootstrap.php:173
 msgid "Modern style only: show the left and right sidebars next to the article, instead of a centred article without sidebars."
 msgstr ""
 
@@ -771,11 +789,11 @@ msgstr ""
 msgid "Charcoal"
 msgstr ""
 
-#: inc/customizer/color-schemes.php:147
+#: inc/customizer/color-schemes.php:162
 msgid "Color Scheme"
 msgstr ""
 
-#: inc/customizer/color-schemes.php:148
+#: inc/customizer/color-schemes.php:163
 msgid "Fills in the colours below. Every scheme meets WCAG AA contrast. You can still adjust each colour; the scheme then switches to Custom."
 msgstr ""
 
@@ -798,19 +816,19 @@ msgstr ""
 msgid "Copyright {copyright} {current-year} {site-title}"
 msgstr ""
 
-#: inc/customizer/footer.php:60
+#: inc/customizer/footer.php:67
 msgid "Footer"
 msgstr ""
 
-#: inc/customizer/footer.php:82
+#: inc/customizer/footer.php:89
 msgid "Copyright Text"
 msgstr ""
 
-#: inc/customizer/header.php:205
+#: inc/customizer/header.php:271
 msgid "Show the search form"
 msgstr ""
 
-#: inc/customizer/header.php:206
+#: inc/customizer/header.php:272
 msgid "The search box on the right of the main menu."
 msgstr ""
 
@@ -840,6 +858,11 @@ msgstr ""
 
 #: inc/customizer/logo.php:420
 msgid "Logo and title position"
+msgstr ""
+
+#. translators: Hidden text before a widget area's name, on its button in the Customizer preview.
+#: inc/customizer/widget-shortcuts.php:32
+msgid "Edit widgets:"
 msgstr ""
 
 #: inc/recommended-plugins.php:26
@@ -952,8 +975,8 @@ msgstr ""
 
 #: inc/recommended-plugins.php:348
 #: inc/theme-info-page.php:59
-#: inc/theme-info-page.php:329
-#: inc/theme-info-page.php:516
+#: inc/theme-info-page.php:436
+#: inc/theme-info-page.php:738
 msgid "Recommended Plugins"
 msgstr ""
 
@@ -1075,12 +1098,12 @@ msgctxt "Theme starter content"
 msgid "Start here"
 msgstr ""
 
-#: inc/starter-content.php:175
+#: inc/starter-content.php:176
 msgctxt "Theme starter content"
-msgid "Opening hours"
+msgid "Contact us"
 msgstr ""
 
-#: inc/starter-content.php:210
+#: inc/starter-content.php:213
 msgid "Footer Menu"
 msgstr ""
 
@@ -1097,7 +1120,8 @@ msgstr ""
 #: inc/theme-info-page.php:50
 #: inc/theme-info-page.php:145
 #: inc/theme-info-page.php:146
-#: inc/theme-info-page.php:328
+#: inc/theme-info-page.php:309
+#: inc/theme-info-page.php:435
 msgid "Import Demo"
 msgstr ""
 
@@ -1110,425 +1134,483 @@ msgstr ""
 msgid "Customize"
 msgstr ""
 
-#: inc/theme-info-page.php:234
-msgid "Build your site in one click"
-msgstr ""
-
-#: inc/theme-info-page.php:235
-msgid "The free Academica Companion plugin adds an events calendar, a people directory and an alert banner, and builds a ready-to-edit site for you: a home page, About, Admissions, Academics, People, News and Contact pages, and the main menu."
-msgstr ""
-
-#: inc/theme-info-page.php:237
-msgid "Something went wrong. Please install Academica Companion from Plugins > Add New."
-msgstr ""
-
-#: inc/theme-info-page.php:237
-msgid "Activating Academica Companion..."
-msgstr ""
-
-#: inc/theme-info-page.php:237
-msgid "Installing Academica Companion..."
-msgstr ""
-
-#: inc/theme-info-page.php:238
-msgid "Activate Academica Companion"
-msgstr ""
-
-#: inc/theme-info-page.php:238
-msgid "Install & activate Academica Companion"
-msgstr ""
-
-#: inc/theme-info-page.php:301
-msgid "Something went wrong. Please install Inspiro Starter Sites from Plugins > Add New."
-msgstr ""
-
-#: inc/theme-info-page.php:319
-msgid "Lite"
-msgstr ""
-
-#: inc/theme-info-page.php:324
-msgid "Quick Start"
-msgstr ""
-
-#: inc/theme-info-page.php:326
-msgid "Free vs. PRO"
-msgstr ""
-
-#: inc/theme-info-page.php:348
-msgid "Themes"
-msgstr ""
-
-#: inc/theme-info-page.php:348
-msgid "Premium Themes"
-msgstr ""
-
-#: inc/theme-info-page.php:349
-msgid "Plugins"
-msgstr ""
-
-#: inc/theme-info-page.php:350
-msgid "Blog"
-msgstr ""
-
-#: inc/theme-info-page.php:350
-msgid "Our Blog"
-msgstr ""
-
-#: inc/theme-info-page.php:351
-#: inc/theme-info-page.php:681
-msgid "Support"
-msgstr ""
-
-#: inc/theme-info-page.php:382
-msgid "Import the Academica demo"
-msgstr ""
-
-#: inc/theme-info-page.php:383
-msgid "Importing the demo is the fastest way to set up your site: the pages, posts, menus and widgets of a school website, like on the Academica Lite demo, ready for you to replace with your own content. The import is done by the free Inspiro Starter Sites plugin."
-msgstr ""
-
-#: inc/theme-info-page.php:387
-msgid "Installing Inspiro Starter Sites..."
-msgstr ""
-
-#: inc/theme-info-page.php:388
-msgid "Install Inspiro Starter Sites"
-msgstr ""
-
-#: inc/theme-info-page.php:390
-msgid "View the demo &rarr;"
-msgstr ""
-
-#: inc/theme-info-page.php:394
-msgid "Ask a site administrator to install the Inspiro Starter Sites plugin."
-msgstr ""
-
-#: inc/theme-info-page.php:418
-msgid "Yes"
-msgstr ""
-
-#: inc/theme-info-page.php:419
-msgid "No"
-msgstr ""
-
-#: inc/theme-info-page.php:435
-msgid "Welcome to Academica!"
-msgstr ""
-
-#: inc/theme-info-page.php:436
-msgid "Thank you for choosing Academica, a free theme for schools, colleges, universities and government or public-sector websites. Its clear, accessible design is inspired by GOV.UK and uses system fonts only, so your pages load fast and no fonts are loaded from third-party servers. Below you can find quick links to set up and customize your site."
-msgstr ""
-
-#: inc/theme-info-page.php:444
+#: inc/theme-info-page.php:261
 msgid "Customize Academica &rarr;"
 msgstr ""
 
-#: inc/theme-info-page.php:448
-msgid "Get the PRO version &rarr;"
+#. translators: %s: demo name.
+#: inc/theme-info-page.php:273
+#, php-format
+msgid "The %s demo is imported. Replace its text and images with your own, or remove it on the Import Demo screen."
 msgstr ""
 
-#: inc/theme-info-page.php:458
-msgid "Customize & Configure"
+#: inc/theme-info-page.php:274
+msgid "Open Import Demo"
 msgstr ""
 
-#: inc/theme-info-page.php:463
-msgid "Logo & Site Identity"
+#: inc/theme-info-page.php:279
+msgid "Start from a demo: import a complete site with its pages, news, menus and widgets, then replace the text and images with your own. You can remove it again."
 msgstr ""
 
-#: inc/theme-info-page.php:465
-msgid "Upload your school or organisation logo, and set the site title, tagline and site icon. They appear in the header of every page."
+#: inc/theme-info-page.php:280
+msgid "Import a demo &rarr;"
 msgstr ""
 
-#: inc/theme-info-page.php:468
-msgid "Logo &rarr;"
+#: inc/theme-info-page.php:287
+msgid "Start from a demo: the free Academica Companion plugin imports a complete site for you to edit, and adds an events calendar, a people directory and an alert banner."
+msgstr ""
+
+#: inc/theme-info-page.php:289
+#: inc/theme-info-page.php:522
+msgid "Something went wrong. Please install Academica Companion from Plugins > Add New."
+msgstr ""
+
+#: inc/theme-info-page.php:291
+#: inc/theme-info-page.php:522
+msgid "Activating Academica Companion..."
+msgstr ""
+
+#: inc/theme-info-page.php:291
+#: inc/theme-info-page.php:522
+msgid "Installing Academica Companion..."
+msgstr ""
+
+#: inc/theme-info-page.php:292
+#: inc/theme-info-page.php:523
+msgid "Install & activate Academica Companion"
+msgstr ""
+
+#: inc/theme-info-page.php:295
+msgid "Start from a demo: import a complete site with its pages, news, menus and widgets, then replace the text and images with your own."
+msgstr ""
+
+#: inc/theme-info-page.php:301
+msgid "Welcome to Academica!"
+msgstr ""
+
+#: inc/theme-info-page.php:302
+msgid "A free theme for schools, colleges, universities and public-sector websites. Its clear, accessible design is inspired by GOV.UK and uses system fonts only, so your pages load fast and no fonts are loaded from third-party servers."
+msgstr ""
+
+#: inc/theme-info-page.php:382
+msgid "Something went wrong. Please install Inspiro Starter Sites from Plugins > Add New."
+msgstr ""
+
+#: inc/theme-info-page.php:406
+msgid "Lite"
+msgstr ""
+
+#: inc/theme-info-page.php:415
+msgid "Quick Start"
+msgstr ""
+
+#: inc/theme-info-page.php:418
+msgid "Free vs. PRO"
 msgstr ""
 
 #: inc/theme-info-page.php:469
-msgid "Site Identity"
+msgid "Themes"
 msgstr ""
 
-#: inc/theme-info-page.php:474
-msgid "Colour Schemes & Fonts"
+#: inc/theme-info-page.php:469
+msgid "Premium Themes"
 msgstr ""
 
-#: inc/theme-info-page.php:476
-msgid "Pick one of the colour schemes (every one passes WCAG AA contrast) or set your own colours, then choose a system font stack for your text."
+#: inc/theme-info-page.php:470
+msgid "Plugins"
 msgstr ""
 
-#: inc/theme-info-page.php:479
-msgid "Colour Schemes &rarr;"
+#: inc/theme-info-page.php:471
+msgid "Blog"
 msgstr ""
 
-#: inc/theme-info-page.php:480
-msgid "Typography &rarr;"
+#: inc/theme-info-page.php:471
+msgid "Our Blog"
 msgstr ""
 
-#: inc/theme-info-page.php:485
-msgid "Block Patterns"
-msgstr ""
-
-#: inc/theme-info-page.php:487
-msgid "Build pages quickly with ready-made sections for school sites: a hero, key figures, quick links, latest news, contact details, text and image, and a call to action. Find them in the Patterns tab of the block inserter."
-msgstr ""
-
-#: inc/theme-info-page.php:490
-msgid "Add a New Page &rarr;"
-msgstr ""
-
-#: inc/theme-info-page.php:495
-msgid "Starter Content"
-msgstr ""
-
-#: inc/theme-info-page.php:497
-msgid "On a new site, the Customizer shows Academica with starter content: Home, About, Admissions, News and Contact pages, menus and footer widgets. Publish it to get a head start, then edit the text."
-msgstr ""
-
-#: inc/theme-info-page.php:500
-msgid "Open the Customizer &rarr;"
+#: inc/theme-info-page.php:472
+#: inc/theme-info-page.php:803
+msgid "Support"
 msgstr ""
 
 #: inc/theme-info-page.php:505
-msgid "Menus & Widgets"
+msgid "Your version of Academica Companion can't import demos yet. Update it to the latest version, then come back to this page."
 msgstr ""
 
-#: inc/theme-info-page.php:507
-msgid "Add your Main Menu and the footer menu. Fill the left and right sidebars and the four footer columns with widgets: for example a Social Icons block for your social profiles."
-msgstr ""
-
-#: inc/theme-info-page.php:510
-msgid "Menus &rarr;"
-msgstr ""
-
-#: inc/theme-info-page.php:511
-msgid "Widgets &rarr;"
+#: inc/theme-info-page.php:508
+msgid "Go to Updates"
 msgstr ""
 
 #: inc/theme-info-page.php:518
-msgid "The demo importer and contact forms: install the free plugins Academica works best with, in one click."
+msgid "Start from a complete demo site, with its pages, news, menus and widgets, then replace the text and images with your own. The import is done by the free Academica Companion plugin, which also adds an events calendar, a people directory and an alert banner."
 msgstr ""
 
-#: inc/theme-info-page.php:521
-msgid "Recommended Plugins &rarr;"
+#: inc/theme-info-page.php:525
+#: inc/theme-info-page.php:545
+msgid "View the demo &rarr;"
 msgstr ""
 
-#: inc/theme-info-page.php:531
-msgid "Premium Features"
+#: inc/theme-info-page.php:529
+msgid "Ask a site administrator to install the Academica Companion plugin."
 msgstr ""
 
-#: inc/theme-info-page.php:536
-msgid "3 Premium Demos"
+#: inc/theme-info-page.php:537
+msgid "Import the Academica demo"
 msgstr ""
 
 #: inc/theme-info-page.php:538
-msgid "Academica PRO comes with three demos you can import: the classic widgetized demo, a demo built with blocks and an Elementor demo."
+msgid "Importing the demo is the fastest way to set up your site: the pages, posts, menus and widgets of a school website, like on the Academica Lite demo, ready for you to replace with your own content. The import is done by the free Inspiro Starter Sites plugin."
+msgstr ""
+
+#: inc/theme-info-page.php:542
+msgid "Installing Inspiro Starter Sites..."
 msgstr ""
 
 #: inc/theme-info-page.php:543
-#: inc/theme-info-page.php:626
-msgid "Homepage Slideshow"
+msgid "Install Inspiro Starter Sites"
 msgstr ""
 
-#: inc/theme-info-page.php:545
-msgid "Feature your news, events or key pages in a slideshow, with four homepage templates that place it at the top, in the middle or full width."
-msgstr ""
-
-#: inc/theme-info-page.php:550
-msgid "Events Calendar Integration"
-msgstr ""
-
-#: inc/theme-info-page.php:552
-msgid "Academica PRO includes templates styled for The Events Calendar plugin, so term dates, open days and school events match the rest of your site."
-msgstr ""
-
-#: inc/theme-info-page.php:557
-#: inc/theme-info-page.php:651
-msgid "Elementor Integration"
-msgstr ""
-
-#: inc/theme-info-page.php:559
-msgid "Design pages visually with Elementor: Academica PRO has an Elementor demo and a Page Builder template, and works with the WPZOOM Elementor Addons."
-msgstr ""
-
-#: inc/theme-info-page.php:564
-msgid "Testimonials & Custom Widgets"
-msgstr ""
-
-#: inc/theme-info-page.php:566
-msgid "Share what students and parents say with the Testimonials section and widget, and use the Featured Category, Recent Posts, Image Box and Custom Menu widgets in 11 widget areas."
-msgstr ""
-
-#: inc/theme-info-page.php:571
-msgid "Theme Options & Typography"
-msgstr ""
-
-#: inc/theme-info-page.php:573
-msgid "A Theme Options panel, more than 50 colour settings and typography controls for each part of the site, with a choice of Google Fonts."
-msgstr ""
-
-#: inc/theme-info-page.php:578
-#: inc/theme-info-page.php:661
-msgid "WooCommerce Support"
-msgstr ""
-
-#: inc/theme-info-page.php:580
-msgid "Sell uniforms, books or event tickets: Academica PRO supports WooCommerce, with product gallery zoom, lightbox and slider."
-msgstr ""
-
-#: inc/theme-info-page.php:587
-msgid "Get Academica PRO &rarr;"
-msgstr ""
-
-#: inc/theme-info-page.php:597
-msgid "Academica Lite vs. Academica PRO"
-msgstr ""
-
-#: inc/theme-info-page.php:598
-msgid "Below is a comparison chart of the free and the premium versions."
-msgstr ""
-
-#: inc/theme-info-page.php:604
-msgid "Feature"
-msgstr ""
-
-#: inc/theme-info-page.php:605
-msgid "Academica Lite"
+#: inc/theme-info-page.php:549
+msgid "Ask a site administrator to install the Inspiro Starter Sites plugin."
 msgstr ""
 
 #: inc/theme-info-page.php:606
-#: inc/theme-info-page.php:714
-#: inc/theme-info-page.php:721
-msgid "Academica PRO"
+msgid "9 more demos"
+msgstr ""
+
+#: inc/theme-info-page.php:606
+msgid "Universities, colleges, primary and secondary schools, adult learning, a council and an education authority."
+msgstr ""
+
+#: inc/theme-info-page.php:607
+#: inc/theme-info-page.php:795
+msgid "Hero slideshow"
+msgstr ""
+
+#: inc/theme-info-page.php:607
+msgid "A slideshow at the top of the front page and a Slideshow block, with pause and keyboard controls."
+msgstr ""
+
+#: inc/theme-info-page.php:608
+msgid "Courses"
+msgstr ""
+
+#: inc/theme-info-page.php:608
+msgid "Course pages with levels and departments, and a filterable course list."
+msgstr ""
+
+#: inc/theme-info-page.php:609
+msgid "Documents and policies"
+msgstr ""
+
+#: inc/theme-info-page.php:609
+msgid "A library of policies, forms and reading lists, with review dates and search."
+msgstr ""
+
+#: inc/theme-info-page.php:610
+msgid "Noticeboard"
+msgstr ""
+
+#: inc/theme-info-page.php:610
+msgid "Short dated notices for a class, year or course, which drop off after their end date."
 msgstr ""
 
 #: inc/theme-info-page.php:611
-msgid "Responsive Layout"
+msgid "Members"
 msgstr ""
 
-#: inc/theme-info-page.php:616
-msgid "Live Customizer"
+#: inc/theme-info-page.php:611
+msgid "Student, Parent and Staff roles, private pages and a My area page."
 msgstr ""
 
-#: inc/theme-info-page.php:621
-msgid "One-Click Demo Import"
+#: inc/theme-info-page.php:612
+msgid "Header add-ons"
 msgstr ""
 
-#: inc/theme-info-page.php:622
-msgid "1 demo"
+#: inc/theme-info-page.php:612
+msgid "A top bar, a sticky header and mega menus."
+msgstr ""
+
+#: inc/theme-info-page.php:613
+msgid "Design options"
+msgstr ""
+
+#: inc/theme-info-page.php:613
+msgid "A light header and footer, larger text, rounded corners and a high visibility focus style."
+msgstr ""
+
+#: inc/theme-info-page.php:614
+msgid "Better search"
+msgstr ""
+
+#: inc/theme-info-page.php:614
+msgid "Results from pages, news, courses, events, people and documents, with a filter by type."
 msgstr ""
 
 #: inc/theme-info-page.php:623
-msgid "3 demos (Widgetized, Blocks, Elementor)"
+msgid "Coming in PRO"
 msgstr ""
 
-#: inc/theme-info-page.php:631
-msgid "Homepage Templates"
+#: inc/theme-info-page.php:642
+msgid "Email me when Academica PRO launches"
 msgstr ""
 
-#: inc/theme-info-page.php:636
-msgid "Widget Areas"
+#: inc/theme-info-page.php:647
+msgid "Notify me"
 msgstr ""
 
-#: inc/theme-info-page.php:641
-msgid "Testimonials"
+#: inc/theme-info-page.php:649
+msgid "One email at launch, nothing else. Opens wpzoom.com in a new tab to confirm."
 msgstr ""
 
-#: inc/theme-info-page.php:646
-msgid "Featured Category, Recent Posts, Image Box & Custom Menu Widgets"
+#: inc/theme-info-page.php:661
+msgid "Yes"
 msgstr ""
 
-#: inc/theme-info-page.php:656
-msgid "The Events Calendar Integration"
+#: inc/theme-info-page.php:662
+msgid "No"
 msgstr ""
 
-#: inc/theme-info-page.php:666
-msgid "Theme Options Panel"
+#: inc/theme-info-page.php:680
+msgid "Customize & Configure"
 msgstr ""
 
-#: inc/theme-info-page.php:671
-msgid "Colour Options"
+#: inc/theme-info-page.php:685
+msgid "Logo & Site Identity"
 msgstr ""
 
-#: inc/theme-info-page.php:672
-msgid "Colour schemes and main colours"
-msgstr ""
-
-#: inc/theme-info-page.php:673
-msgid "50+ colour settings"
-msgstr ""
-
-#: inc/theme-info-page.php:676
-msgid "Typography Options"
-msgstr ""
-
-#: inc/theme-info-page.php:677
-msgid "System font stacks"
-msgstr ""
-
-#: inc/theme-info-page.php:678
-msgid "Per element, with Google Fonts"
-msgstr ""
-
-#: inc/theme-info-page.php:682
-msgid "Support Forum"
-msgstr ""
-
-#: inc/theme-info-page.php:683
-msgid "Fast Email Support"
+#: inc/theme-info-page.php:687
+msgid "Upload your school or organisation logo, and set the site title, tagline and site icon. They appear in the header of every page."
 msgstr ""
 
 #: inc/theme-info-page.php:690
-msgid "Get Academica PRO Today!"
+msgid "Logo &rarr;"
 msgstr ""
 
-#: inc/theme-info-page.php:716
-msgid "Academica PRO demo homepage"
+#: inc/theme-info-page.php:691
+msgid "Site Identity"
 msgstr ""
 
-#: inc/theme-info-page.php:718
-msgid "Upgrade to Academica PRO for 3 premium demos, a homepage slideshow, Events Calendar and Elementor integration, and many more options."
+#: inc/theme-info-page.php:696
+msgid "Colour Schemes & Fonts"
 msgstr ""
 
-#: inc/theme-info-page.php:721
-msgid "Discover the PRO Version &rarr;"
+#: inc/theme-info-page.php:698
+msgid "Pick one of the colour schemes (every one passes WCAG AA contrast) or set your own colours, then choose a system font stack for your text."
 msgstr ""
 
-#: inc/theme-info-page.php:730
-msgid "Need help?"
+#: inc/theme-info-page.php:701
+msgid "Colour Schemes &rarr;"
 msgstr ""
 
-#: inc/theme-info-page.php:731
-msgid "Documentation is the place where you’ll find the information needed to set up the theme quickly, and other details about theme-specific features. You can also ask questions in the Support Forum on WordPress.org."
+#: inc/theme-info-page.php:702
+msgid "Typography &rarr;"
+msgstr ""
+
+#: inc/theme-info-page.php:707
+msgid "Block Patterns"
+msgstr ""
+
+#: inc/theme-info-page.php:709
+msgid "Build pages quickly with ready-made sections for school sites: a hero, key figures, quick links, latest news, contact details, text and image, and a call to action. Find them in the Patterns tab of the block inserter."
+msgstr ""
+
+#: inc/theme-info-page.php:712
+msgid "Add a New Page &rarr;"
+msgstr ""
+
+#: inc/theme-info-page.php:717
+msgid "Starter Content"
+msgstr ""
+
+#: inc/theme-info-page.php:719
+msgid "On a new site, the Customizer shows Academica with starter content: Home, About, Admissions, News and Contact pages, menus and footer widgets. Publish it to get a head start, then edit the text."
+msgstr ""
+
+#: inc/theme-info-page.php:722
+msgid "Open the Customizer &rarr;"
+msgstr ""
+
+#: inc/theme-info-page.php:727
+msgid "Menus & Widgets"
+msgstr ""
+
+#: inc/theme-info-page.php:729
+msgid "Add your Main Menu and the footer menu. Fill the left and right sidebars and the four footer columns with widgets: for example a Social Icons block for your social profiles."
+msgstr ""
+
+#: inc/theme-info-page.php:732
+msgid "Menus &rarr;"
 msgstr ""
 
 #: inc/theme-info-page.php:733
-msgid "Read documentation"
+msgid "Widgets &rarr;"
 msgstr ""
 
-#: inc/theme-info-page.php:733
-msgid "Documentation"
-msgstr ""
-
-#: inc/theme-info-page.php:733
-msgid "Open Support Desk"
-msgstr ""
-
-#: inc/theme-info-page.php:733
-msgid "Support Forums"
-msgstr ""
-
-#: inc/theme-info-page.php:741
-msgid "Follow WPZOOM"
+#: inc/theme-info-page.php:740
+msgid "The demo importer and contact forms: install the free plugins Academica works best with, in one click."
 msgstr ""
 
 #: inc/theme-info-page.php:743
-msgid "Follow us on social media for news and updates on all your theme needs."
-msgstr ""
-
-#: inc/theme-info-page.php:751
-msgid "Join our Facebook group to ask questions and share your site:"
+msgid "Recommended Plugins &rarr;"
 msgstr ""
 
 #: inc/theme-info-page.php:753
+msgid "Coming soon: the new Academica PRO"
+msgstr ""
+
+#: inc/theme-info-page.php:753
+msgid "Sneak peek"
+msgstr ""
+
+#: inc/theme-info-page.php:754
+msgid "We are rebuilding Academica PRO as an add-on for this theme. You keep your design, settings and content, and add:"
+msgstr ""
+
+#. translators: %s: link to the Academica PRO 3 theme.
+#: inc/theme-info-page.php:763
+#, php-format
+msgid "Looking for the classic Academica PRO theme? %s"
+msgstr ""
+
+#: inc/theme-info-page.php:764
+#: inc/theme-info-page.php:835
+msgid "Academica PRO 3 is still available &rarr;"
+msgstr ""
+
+#: inc/theme-info-page.php:777
+msgid "Academica vs. the new Academica PRO"
+msgstr ""
+
+#: inc/theme-info-page.php:777
+#: inc/theme-info-page.php:850
+msgid "Coming soon"
+msgstr ""
+
+#: inc/theme-info-page.php:778
+msgid "Academica PRO is an add-on for this theme, so you can upgrade without changing your design or content. Here is what it will add."
+msgstr ""
+
+#: inc/theme-info-page.php:784
+msgid "Feature"
+msgstr ""
+
+#: inc/theme-info-page.php:786
+#: inc/theme-info-page.php:850
+msgid "Academica PRO"
+msgstr ""
+
+#: inc/theme-info-page.php:792
+msgid "Accessible design, colour schemes and bundled fonts"
+msgstr ""
+
+#: inc/theme-info-page.php:793
+msgid "Events calendar, people directory and alert banner (with the free Academica Companion plugin)"
+msgstr ""
+
+#: inc/theme-info-page.php:794
+msgid "Demos to import"
+msgstr ""
+
+#: inc/theme-info-page.php:794
+msgid "1 college demo"
+msgstr ""
+
+#: inc/theme-info-page.php:794
+msgid "10 demos, from primary schools to universities"
+msgstr ""
+
+#: inc/theme-info-page.php:796
+msgid "Courses with levels, departments and a filterable course list"
+msgstr ""
+
+#: inc/theme-info-page.php:797
+msgid "Documents, policies and reading lists"
+msgstr ""
+
+#: inc/theme-info-page.php:798
+msgid "Noticeboard for classes, years and courses"
+msgstr ""
+
+#: inc/theme-info-page.php:799
+msgid "Members: Student, Parent and Staff roles, private pages and a My area page"
+msgstr ""
+
+#: inc/theme-info-page.php:800
+msgid "Header add-ons: top bar, sticky header and mega menus"
+msgstr ""
+
+#: inc/theme-info-page.php:801
+msgid "Search across courses, events, people and documents"
+msgstr ""
+
+#: inc/theme-info-page.php:802
+msgid "Design options and presets"
+msgstr ""
+
+#: inc/theme-info-page.php:803
+msgid "Support forum"
+msgstr ""
+
+#: inc/theme-info-page.php:803
+msgid "Email support"
+msgstr ""
+
+#. translators: %s: link to the Academica PRO 3 theme.
+#: inc/theme-info-page.php:834
+#, php-format
+msgid "Looking for the classic Academica PRO theme, with the widgetized and Elementor demos? %s"
+msgstr ""
+
+#: inc/theme-info-page.php:851
+msgid "A university homepage from one of the new Academica PRO demos"
+msgstr ""
+
+#: inc/theme-info-page.php:852
+msgid "The new Academica PRO adds 9 more demos, a hero slideshow, courses, a documents library, a noticeboard and member areas to this theme."
+msgstr ""
+
+#: inc/theme-info-page.php:855
+msgid "Looking for the classic Academica PRO 3?"
+msgstr ""
+
+#: inc/theme-info-page.php:863
+msgid "Need help?"
+msgstr ""
+
+#: inc/theme-info-page.php:864
+msgid "Documentation is the place where you’ll find the information needed to set up the theme quickly, and other details about theme-specific features. You can also ask questions in the Support Forum on WordPress.org."
+msgstr ""
+
+#: inc/theme-info-page.php:866
+msgid "Read documentation"
+msgstr ""
+
+#: inc/theme-info-page.php:866
+msgid "Documentation"
+msgstr ""
+
+#: inc/theme-info-page.php:866
+msgid "Open Support Desk"
+msgstr ""
+
+#: inc/theme-info-page.php:866
+msgid "Support Forums"
+msgstr ""
+
+#: inc/theme-info-page.php:874
+msgid "Follow WPZOOM"
+msgstr ""
+
+#: inc/theme-info-page.php:876
+msgid "Follow us on social media for news and updates on all your theme needs."
+msgstr ""
+
+#: inc/theme-info-page.php:884
+msgid "Join our Facebook group to ask questions and share your site:"
+msgstr ""
+
+#: inc/theme-info-page.php:886
 msgid "WPZOOM Community"
 msgstr ""
 
@@ -1765,16 +1847,30 @@ msgid_plural "%1$s results for ‘%2$s’"
 msgstr[0] ""
 msgstr[1] ""
 
-#: searchform.php:8
+#: searchform.php:12
+msgid "Site search"
+msgstr ""
+
+#: searchform.php:14
+msgid "Search again"
+msgstr ""
+
+#. translators: %d: number of the search form on the page, from 3.
+#: searchform.php:17
+#, php-format
+msgid "Search form %d"
+msgstr ""
+
+#: searchform.php:21
 msgid "Search for:"
 msgstr ""
 
-#: searchform.php:9
-#: searchform.php:10
+#: searchform.php:22
+#: searchform.php:23
 msgid "Search"
 msgstr ""
 
-#: searchform.php:10
+#: searchform.php:23
 msgid "Submit search"
 msgstr ""
 

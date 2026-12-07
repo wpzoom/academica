@@ -81,6 +81,21 @@ function academica_color_schemes() {
 		),
 	);
 
+	/**
+	 * Filters the colour schemes in Customize > Colors > Color Scheme.
+	 *
+	 * Each scheme needs a label and the four colours as hex values: header
+	 * (header background), footer (footer background, '' to use the header
+	 * colour), accent (links and buttons) and text (body text). Check that
+	 * white on the header and footer, the accent on white and on #f3f2f1, and
+	 * the text colour meet WCAG AA. A scheme that needs more than these four
+	 * colours, such as a dark scheme, can print extra CSS when the
+	 * `academica_color_scheme` theme mod is set to its slug.
+	 *
+	 * @since 3.0.0
+	 *
+	 * @param array $schemes Slug => array( 'label', 'header', 'footer', 'accent', 'text' ).
+	 */
 	return apply_filters( 'academica_color_schemes', $schemes );
 }
 
@@ -109,7 +124,7 @@ function academica_detect_color_scheme() {
 	foreach ( academica_color_schemes() as $slug => $scheme ) {
 		$match = true;
 		foreach ( $current as $key => $value ) {
-			if ( strtolower( $scheme[ $key ] ) !== $value ) {
+			if ( strtolower( isset( $scheme[ $key ] ) ? (string) $scheme[ $key ] : '' ) !== $value ) {
 				$match = false;
 				break;
 			}
@@ -162,7 +177,7 @@ function academica_color_scheme_controls_js() {
 		'academica-customize-controls',
 		get_template_directory_uri() . '/js/customize-controls.js',
 		array( 'customize-controls' ),
-		wp_get_theme()->get( 'Version' ),
+		wp_get_theme( get_template() )->get( 'Version' ) . '.' . filemtime( get_template_directory() . '/js/customize-controls.js' ),
 		true
 	);
 	wp_localize_script( 'academica-customize-controls', 'academicaColorSchemes', academica_color_schemes() );

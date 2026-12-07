@@ -13,9 +13,35 @@
 	};
 	var applying = false;
 
+	// Copy a scheme's colours into the individual settings.
+	function applyScheme( slug ) {
+		var preset = schemes[ slug ];
+		if ( ! preset ) {
+			return;
+		}
+		applying = true;
+		Object.keys( fields ).forEach( function ( key ) {
+			var setting = api( fields[ key ] );
+			if ( setting ) {
+				setting.set( preset[ key ] );
+			}
+		} );
+		applying = false;
+	}
+
 	function normalise( value ) {
 		return String( value || '' ).toLowerCase();
 	}
+
+	// A widget area's button in the preview: open that area's widgets.
+	api.bind( 'ready', function () {
+		api.previewer.bind( 'academica-focus-widget-area', function ( sidebarId ) {
+			var section = api.section( 'sidebar-widgets-' + sidebarId );
+			if ( section ) {
+				section.focus();
+			}
+		} );
+	} );
 
 	api.bind( 'ready', function () {
 		var scheme = api( 'academica_color_scheme' );
@@ -24,20 +50,7 @@
 		}
 
 		// Choosing a scheme: copy its colours into the individual settings.
-		scheme.bind( function ( slug ) {
-			var preset = schemes[ slug ];
-			if ( ! preset ) {
-				return;
-			}
-			applying = true;
-			Object.keys( fields ).forEach( function ( key ) {
-				var setting = api( fields[ key ] );
-				if ( setting ) {
-					setting.set( preset[ key ] );
-				}
-			} );
-			applying = false;
-		} );
+		scheme.bind( applyScheme );
 
 		// Editing a colour by hand: mark the scheme as Custom when it no longer matches.
 		Object.keys( fields ).forEach( function ( key ) {
@@ -77,7 +90,14 @@
 			container.addEventListener( 'click', function ( event ) {
 				var option = event.target.closest( '.academica-palette-option' );
 				if ( option ) {
-					control.setting.set( option.getAttribute( 'data-palette' ) );
+					var slug = option.getAttribute( 'data-palette' );
+					if ( control.setting.get() === slug ) {
+						// Already chosen, but a colour may have been saved that
+						// isn't the scheme's: put all of its colours back.
+						applyScheme( slug );
+					} else {
+						control.setting.set( slug );
+					}
 				}
 			} );
 

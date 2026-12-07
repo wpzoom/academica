@@ -21,13 +21,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 function academica_recommended_plugins() {
 	$plugins = array(
 		array(
-			'name'            => 'Inspiro Starter Sites',
-			'slug'            => 'inspiro-starter-sites',
-			'description'     => __( 'Imports the Academica Lite demo (the pages, posts, menus and widgets of a school website) so you can start from a finished site.', 'academica' ),
-			'thumbnail'       => 'https://ps.w.org/inspiro-starter-sites/assets/icon-256x256.png?rev=3243832',
-			'category'        => __( 'Demo Import', 'academica' ),
-			'rating'          => 100,
-			'active_installs' => 10000,
+			'name'            => 'Academica Companion',
+			'slug'            => 'academica-companion',
+			'description'     => __( 'Imports a complete demo site, and adds an events calendar, a people directory and an alert banner.', 'academica' ),
+			'thumbnail'       => 'https://ps.w.org/academica-companion/assets/icon.svg',
+			'category'        => __( 'Demo Import & School Features', 'academica' ),
+			'rating'          => 0,
+			'active_installs' => 0,
 		),
 		array(
 			'name'            => 'WPZOOM Forms',

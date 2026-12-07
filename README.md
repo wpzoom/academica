@@ -91,6 +91,7 @@ Plugins can extend Academica through these hooks instead of overriding templates
 | `academica_before_footer` | After `#wrap`, before `<footer>`. For a call-to-action band. | 3.1.0 |
 | `academica_after_footer` | After `</footer>`, before `wp_footer()`. | 3.1.0 |
 | `academica_admin_page_tabs` | In the tab list of the Academica admin pages, after the last tab. Gets `$current`, the page being viewed. For a plugin's own tab: print `<li class="wpz-onboard_tab">` with a link, and add `ui-tabs-active ui-state-active` when it's the current page. | 3.1.0 |
+| `academica_admin_quick_start` | On the Quick Start tab of the theme dashboard, after the welcome box and before Customize & Configure. Print a `<div class="theme-info-wrap">` box. | 3.1.1 |
 
 ### Filters ###
 
@@ -124,6 +125,10 @@ add_action( 'academica_before_header', function () {
 ```
 
 ## Changelog ##
+
+### 3.1.1 ###
+* New: a hook on the Quick Start tab for plugins (see Hooks in README.md)
+* Improved: Recommended Plugins lists Academica Companion in place of Inspiro Starter Sites
 
 ### 3.1.0 ###
 * New: a sneak peek of the new Academica PRO on the theme dashboard, with a waiting list form

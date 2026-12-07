@@ -675,6 +675,16 @@ function academica_display_theme_page() {
 
 								<?php academica_dashboard_welcome(); ?>
 
+								<?php
+								/**
+								 * Fires on the Quick Start tab of the theme dashboard, after the welcome box and before
+								 * Customize & Configure. Academica PRO shows its feature switches here.
+								 *
+								 * @since 3.1.1
+								 */
+								do_action( 'academica_admin_quick_start' );
+								?>
+
 								<div class="theme-info-wrap">
 
 									<h3 class="wpz-onboard_content-main-title"><?php esc_html_e( 'Customize & Configure', 'academica' ); ?></h3>

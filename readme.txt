@@ -56,7 +56,7 @@ Source: https://github.com/googlefonts/atkinson-hyperlegible-next
 
 = 3.1.0 =
 * New: a sneak peek of the new Academica PRO on the theme dashboard, with a waiting list form
-* New: action hooks and filters for plugins: before/after the header, footer and main content, inside the header, the primary menu arguments (for a mega menu), header variant body classes, footer columns, blog styles, Post Layout choices, and tabs, PRO sections and the dashboard layout for plugin pages in the admin. They change nothing on their own; see Hooks in README.md
+* New: action hooks and filters for plugins (see Hooks in README.md)
 * New: in the Customizer preview, each widget area has a button with its name that opens that area's widgets
 * Improved: Import Demo offers Academica Companion once it can import demos
 * Improved: the welcome notice offers to install the free Academica Companion plugin

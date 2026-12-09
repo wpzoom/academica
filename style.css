@@ -2903,6 +2903,61 @@ body.academica-article-view:not(.academica-article-sidebars) #content .column-co
 	padding-left: 32px;
 }
 
+/* Sub-pages show and hide with a button beside their parent (js/section-nav.js);
+   only the branch with the current page starts open. */
+#content .column-narrow .academica-subnav-parent {
+	position: relative;
+}
+
+#content .column-narrow .academica-subnav-parent > a {
+	padding-right: 48px;
+}
+
+#content .column-narrow .academica-subnav-toggle {
+	position: absolute;
+	top: 0;
+	right: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	color: var(--ask-text, #0b0c0c);
+	cursor: pointer;
+}
+
+#content .column-narrow .academica-subnav-toggle:hover {
+	background: rgba(11, 12, 12, .07);
+	color: var(--ask-accent, #1b4f8f);
+}
+
+#content .column-narrow .academica-subnav-toggle:focus-visible {
+	outline-offset: -3px;
+}
+
+#content .column-narrow .academica-subnav-toggle svg {
+	transition: transform .15s ease;
+}
+
+#content .column-narrow .academica-subnav-toggle[aria-expanded="true"] svg {
+	transform: rotate(180deg);
+}
+
+#content .column-narrow .academica-subnav-parent > ul[hidden] {
+	display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	#content .column-narrow .academica-subnav-toggle svg {
+		transition: none;
+	}
+}
+
 /* =Form controls: larger checkboxes and radios (WCAG 2.2 target size)
 -------------------------------------------------------------- */
 

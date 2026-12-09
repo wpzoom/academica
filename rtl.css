@@ -187,3 +187,13 @@ select[size="1"] {
 	padding-left: 44px;
 	background-position: left 14px center;
 }
+
+/* Sidebar sub-page buttons on the left. */
+#content .column-narrow .academica-subnav-parent > a {
+	padding-left: 48px;
+}
+
+#content .column-narrow .academica-subnav-toggle {
+	right: auto;
+	left: 0;
+}

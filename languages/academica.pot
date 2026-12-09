@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-09T09:43:32+00:00\n"
+"POT-Creation-Date: 2026-12-09T10:25:18+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: academica\n"
@@ -47,7 +47,7 @@ msgid "https://www.wpzoom.com/"
 msgstr ""
 
 #: 404.php:24
-#: functions.php:1352
+#: functions.php:1365
 msgid "Page not found"
 msgstr ""
 
@@ -76,7 +76,7 @@ msgstr ""
 
 #: comments.php:15
 #: content.php:28
-#: functions.php:647
+#: functions.php:660
 msgid "Leave a comment"
 msgstr ""
 
@@ -179,7 +179,7 @@ msgid "News"
 msgstr ""
 
 #: content-search.php:12
-#: functions.php:994
+#: functions.php:1007
 msgid "Page"
 msgstr ""
 
@@ -252,7 +252,7 @@ msgid "Sections designed for the Academica theme."
 msgstr ""
 
 #: functions.php:149
-#: functions.php:1259
+#: functions.php:1272
 msgid "Home"
 msgstr ""
 
@@ -293,189 +293,195 @@ msgid "8:30 am to 6:00 pm"
 msgstr ""
 
 #: functions.php:421
-#: functions.php:1001
+#: functions.php:1014
 msgid "Pages"
 msgstr ""
 
+#. translators: %s: page title. Label of the button that shows or hides the pages under it.
+#: functions.php:504
+#, php-format
+msgid "Pages under %s"
+msgstr ""
+
 #. translators: %s: parent menu item label.
-#: functions.php:500
+#: functions.php:513
 #, php-format
 msgid "Show submenu for %s"
 msgstr ""
 
-#: functions.php:527
+#: functions.php:540
 msgid "Sidebar: Left"
 msgstr ""
 
-#: functions.php:536
+#: functions.php:549
 msgid "Sidebar: Right"
 msgstr ""
 
-#: functions.php:545
+#: functions.php:558
 msgid "Footer: Column 1"
 msgstr ""
 
-#: functions.php:547
+#: functions.php:560
 msgid "First, wider footer column: for example Site Logo, Site Title, Site Tagline, Paragraph or Social Icons blocks."
 msgstr ""
 
-#: functions.php:555
+#: functions.php:568
 msgid "Footer: Column 2"
 msgstr ""
 
-#: functions.php:557
+#: functions.php:570
 msgid "For example a Heading with a Page List or Navigation block."
 msgstr ""
 
-#: functions.php:565
+#: functions.php:578
 msgid "Footer: Column 3"
 msgstr ""
 
-#: functions.php:567
+#: functions.php:580
 msgid "For example contact details or opening hours."
 msgstr ""
 
-#: functions.php:575
+#: functions.php:588
 msgid "Footer: Column 4"
 msgstr ""
 
 #. translators: %s: name of the person being replied to.
-#: functions.php:652
+#: functions.php:665
 #, php-format
 msgid "Reply to %s"
 msgstr ""
 
-#: functions.php:662
+#: functions.php:675
 msgid "Continue reading <span class=\"meta-nav\">&rarr;</span>"
 msgstr ""
 
-#: functions.php:786
+#: functions.php:799
 msgid "Classic: list with sidebars"
 msgstr ""
 
-#: functions.php:787
+#: functions.php:800
 msgid "Compact list: small image on the left, with sidebars"
 msgstr ""
 
-#: functions.php:788
+#: functions.php:801
 msgid "Modern: card grid and centred articles"
 msgstr ""
 
 #. Translators: used between list items, there is a space after the comma.
-#: functions.php:940
+#: functions.php:953
 msgid ", "
 msgstr ""
 
-#: functions.php:951
+#: functions.php:964
 #, php-format
 msgid "View all posts by %s"
 msgstr ""
 
-#: functions.php:957
+#: functions.php:970
 #, php-format
 msgid "<span class=\"by-author\">By %1$s </span>in <span class=\"category\">%2$s</span> on <span class=\"datetime\">%3$s</span>"
 msgstr ""
 
-#: functions.php:959
+#: functions.php:972
 #, php-format
 msgid "<span class=\"by-author\">By %1$s </span>on <span class=\"datetime\">%3$s</span>."
 msgstr ""
 
-#: functions.php:1004
+#: functions.php:1017
 #: single.php:34
 msgid "Previous"
 msgstr ""
 
-#: functions.php:1004
-#: functions.php:1014
+#: functions.php:1017
+#: functions.php:1027
 msgid "page"
 msgstr ""
 
-#: functions.php:1014
+#: functions.php:1027
 #: single.php:38
 msgid "Next"
 msgstr ""
 
-#: functions.php:1031
+#: functions.php:1044
 msgid "Category"
 msgstr ""
 
-#: functions.php:1034
+#: functions.php:1047
 msgid "Tag"
 msgstr ""
 
-#: functions.php:1041
+#: functions.php:1054
 msgid "Author"
 msgstr ""
 
-#: functions.php:1044
-#: functions.php:1047
-#: functions.php:1050
+#: functions.php:1057
+#: functions.php:1060
+#: functions.php:1063
 msgid "Archive"
 msgstr ""
 
-#: functions.php:1055
+#: functions.php:1068
 msgid "Archives"
 msgstr ""
 
-#: functions.php:1105
+#: functions.php:1118
 msgid "Default"
 msgstr ""
 
-#: functions.php:1106
+#: functions.php:1119
 msgid "Both sidebars"
 msgstr ""
 
-#: functions.php:1107
+#: functions.php:1120
 msgid "Left sidebar only"
 msgstr ""
 
-#: functions.php:1108
+#: functions.php:1121
 msgid "No sidebars"
 msgstr ""
 
-#: functions.php:1151
+#: functions.php:1164
 msgid "Default follows Customize > Blog Options. Right now posts show no sidebars."
 msgstr ""
 
-#: functions.php:1153
+#: functions.php:1166
 msgid "Default follows Customize > Blog Options. Right now posts show the sidebars that have widgets."
 msgstr ""
 
-#: functions.php:1179
-#: functions.php:1195
-#: functions.php:1215
+#: functions.php:1192
+#: functions.php:1208
+#: functions.php:1228
 msgid "Post Layout"
 msgstr ""
 
-#: functions.php:1279
+#: functions.php:1292
 #: index.php:15
 #: patterns/latest-news.php:17
 msgid "Latest news"
 msgstr ""
 
-#: functions.php:1349
+#: functions.php:1362
 #: search.php:12
 msgid "Search results"
 msgstr ""
 
 #. translators: %d: page number.
-#: functions.php:1358
+#: functions.php:1371
 #, php-format
 msgid "(page %d)"
 msgstr ""
 
-#: functions.php:1382
+#: functions.php:1395
 msgid "Breadcrumb"
 msgstr ""
 
 #. translators: 1: link to the Academica theme page, 2: link to WPZOOM.
-#: functions.php:1407
+#: functions.php:1420
 #, php-format
 msgid "%1$s by %2$s"
 msgstr ""
 
-#: functions.php:1408
+#: functions.php:1421
 msgid "Academica Theme"
 msgstr ""
 

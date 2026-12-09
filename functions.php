@@ -492,6 +492,19 @@ function academica_enqueue_scripts() {
 
 
 	wp_enqueue_script( 'academica-navigation', get_template_directory_uri() . '/js/navigation.js', array(), academica_asset_version( 'js/navigation.js' ), true );
+
+	// Show and hide sub-pages in sidebar page lists; only the current branch starts open.
+	if ( is_active_sidebar( 'sidebar-1' ) || is_active_sidebar( 'sidebar-2' ) ) {
+		wp_enqueue_script( 'academica-section-nav', get_template_directory_uri() . '/js/section-nav.js', array(), academica_asset_version( 'js/section-nav.js' ), true );
+		wp_localize_script(
+			'academica-section-nav',
+			'academicaSectionNav',
+			array(
+				/* translators: %s: page title. Label of the button that shows or hides the pages under it. */
+				'label' => __( 'Pages under %s', 'academica' ),
+			)
+		);
+	}
 	wp_localize_script(
 		'academica-navigation',
 		'academicaNav',

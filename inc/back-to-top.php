@@ -28,7 +28,8 @@ function academica_back_to_top() {
 	$bg    = sanitize_hex_color( get_theme_mod( 'academica_back_to_top_bg', '' ) );
 	$icon  = sanitize_hex_color( get_theme_mod( 'academica_back_to_top_icon', '' ) );
 	if ( $bg ) {
-		$style .= '--ask-btt-bg:' . $bg . ';';
+		// The hover is a darker shade of the chosen colour, as the default one is of the accent.
+		$style .= '--ask-btt-bg:' . $bg . ';--ask-btt-hover:color-mix(in srgb,' . $bg . ' 78%,#000);';
 	}
 	if ( $icon ) {
 		$style .= '--ask-btt-icon:' . $icon . ';';

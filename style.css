@@ -3316,8 +3316,8 @@ a.academica-back-to-top[hidden] {
 }
 
 a.academica-back-to-top:hover {
-	background-color: var(--ask-btt-icon, #fff);
-	color: var(--ask-btt-bg, var(--ask-accent, #1b4f8f));
+	background-color: var(--ask-btt-hover, var(--ask-accent-dark, #133a6b));
+	color: var(--ask-btt-icon, #fff);
 }
 
 a.academica-back-to-top:focus-visible {

@@ -1,7 +1,7 @@
 # Academica #
 ### A free, accessible WordPress theme for schools, colleges, universities and organisations. Its clear design is inspired by the GOV.UK Design System, it loads no fonts from outside services, and it builds a complete school or college website in a few clicks.
 
-[View Demo](https://demo.wpzoom.com/academica/) &nbsp;·&nbsp; [Documentation](https://www.wpzoom.com/documentation/academica/) &nbsp;·&nbsp; [Download for Free](https://downloads.wordpress.org/theme/academica.latest-stable.zip) &nbsp;·&nbsp; [View PRO Version](https://www.wpzoom.com/themes/academica-pro-3/)
+[View Demo](https://demo.wpzoom.com/academica/) &nbsp;·&nbsp; [Documentation](https://www.wpzoom.com/documentation/academica/) &nbsp;·&nbsp; [Download for Free](https://downloads.wordpress.org/theme/academica.latest-stable.zip) &nbsp;·&nbsp; [Academica PRO](https://www.wpzoom.com/themes/academica/)
 
 [![Academica theme: a college homepage with a hero photo, quick links and the latest news](https://raw.githubusercontent.com/wpzoom/academica/main/screenshot.png)](https://demo.wpzoom.com/academica/)
 
@@ -33,7 +33,7 @@ Academica is a lightweight, accessible and privacy-friendly theme for schools, c
 For more information about Academica, please go to https://wordpress.org/themes/academica/.
 
 Please note:
-More customization options & features are available in [Academica PRO](https://www.wpzoom.com/themes/academica-pro-3/).
+Courses, a documents library, a noticeboard, member areas and nine more demos are in [Academica PRO](https://www.wpzoom.com/themes/academica/).
 
 ## Installation ##
 

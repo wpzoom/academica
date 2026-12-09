@@ -2,7 +2,7 @@
 Contributors: WPZOOM
 Requires at least: 6.6
 Tested up to: 7.2
-Version: 3.2.0
+Version: 3.2.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Tags: education, blog, news, two-columns, three-columns, left-sidebar, right-sidebar, accessibility-ready, block-patterns, wide-blocks, custom-logo, custom-header, custom-menu, custom-background, custom-colors, editor-style, featured-images, footer-widgets, full-width-template, sticky-post, threaded-comments, translation-ready, rtl-language-support
@@ -53,6 +53,12 @@ License: SIL Open Font License 1.1, https://openfontlicense.org
 Source: https://github.com/googlefonts/atkinson-hyperlegible-next
 
 == Changelog ==
+
+= 3.2.1 =
+* New: Crimson, Meadow and Cobalt colour schemes (Customize > Colors)
+* New: sidebar page lists open only the current section, with buttons for the rest
+* Improved: the back-to-top button darkens on hover
+* Fixed: the arrow in dropdown fields sat too close to the edge
 
 = 3.2.0 =
 * New: Academica PRO is available, with an Upgrade button on the theme dashboard

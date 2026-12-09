@@ -2,16 +2,16 @@
 Contributors: WPZOOM
 Requires at least: 6.6
 Tested up to: 7.2
-Version: 3.1.1
+Version: 3.2.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Tags: education, blog, news, two-columns, three-columns, left-sidebar, right-sidebar, accessibility-ready, block-patterns, wide-blocks, custom-logo, custom-header, custom-menu, custom-background, custom-colors, editor-style, featured-images, footer-widgets, full-width-template, sticky-post, threaded-comments, translation-ready, rtl-language-support
 
 == Description ==
 
-Academica is a lightweight, accessible and privacy-friendly WordPress theme designed for schools, universities, and educational institutions. With a clean three-column layout and modern design, it’s perfect for presenting academic programs, events, and news. The theme is fully customizable, GDPR-compliant, and optimized for fast performance. It loads no fonts from Google or other outside services: choose system fonts or the bundled Inter and Atkinson Hyperlegible Next fonts. Looking for more features? Upgrade to Academica PRO 3.0 to unlock advanced customization options, Elementor integration, additional layouts, and premium support - ideal for creating a professional education website.
+Academica is a lightweight, accessible and privacy-friendly WordPress theme designed for schools, universities, and educational institutions. With a clean three-column layout and modern design, it’s perfect for presenting academic programs, events, and news. The theme is fully customizable, GDPR-compliant, and optimized for fast performance. It loads no fonts from Google or other outside services: choose system fonts or the bundled Inter and Atkinson Hyperlegible Next fonts. Need more? Academica PRO adds courses, a documents library, a noticeboard, member areas and nine more demos.
 
-More customization options & features are available in the PRO version. https://www.wpzoom.com/themes/academica-pro-3/
+Academica PRO, the premium add-on for this theme: https://www.wpzoom.com/themes/academica/
 
 == Installation ==
 
@@ -53,6 +53,10 @@ License: SIL Open Font License 1.1, https://openfontlicense.org
 Source: https://github.com/googlefonts/atkinson-hyperlegible-next
 
 == Changelog ==
+
+= 3.2.0 =
+* New: Academica PRO is available, with an Upgrade button on the theme dashboard
+* Improved: the dashboard's sign-up form is now the WPZOOM newsletter
 
 = 3.1.1 =
 * New: a hook on the Quick Start tab for plugins (see Hooks in README.md)

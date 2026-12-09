@@ -1207,7 +1207,7 @@ body.wp-admin.academica_page_academica-demo #wpcontent {
     border: 0;
 }
 
-/* Academica PRO sneak peek */
+/* Academica PRO */
 .academica-pro-badge {
     display: inline-block;
     margin-left: 8px;
@@ -1228,13 +1228,6 @@ body.wp-admin.academica_page_academica-demo #wpcontent {
     gap: 6px 0;
 }
 
-
-.academica-pro-classic {
-    margin: 12px 0 0;
-    font-size: 13px;
-    color: #50575e;
-}
-
 .discover-premium .discover-premium__shot {
     display: block;
     width: 100%;
@@ -1242,34 +1235,34 @@ body.wp-admin.academica_page_academica-demo #wpcontent {
     margin-bottom: 12px;
 }
 
-.wpz-onboard_wrapper .wpz-onboard_content-side .discover-premium .academica-pro-classic a {
-    color: inherit;
-}
-
 @media (max-width: 782px) {
 }
 
-/* Academica PRO waiting list form */
-.academica-pro-notify {
+/* WPZOOM newsletter form */
+.academica-pro-actions {
+    margin: 24px 0 0;
+}
+
+.academica-newsletter {
     display: flex;
     flex-direction: column;
     gap: 8px;
     max-width: 560px;
-    margin: 20px 0 0;
+    margin: 12px 0 0;
 }
 
-.academica-pro-notify label {
+.academica-newsletter label {
     font-weight: 600;
     color: #1d2327;
 }
 
-.academica-pro-notify__row {
+.academica-newsletter__row {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
 }
 
-.academica-pro-notify input[type="email"] {
+.academica-newsletter input[type="email"] {
     flex: 1 1 220px;
     min-width: 0;
     min-height: 40px;
@@ -1278,16 +1271,16 @@ body.wp-admin.academica_page_academica-demo #wpcontent {
     border-radius: 0;
 }
 
-.academica-pro-notify .button {
+.academica-newsletter .button {
     min-height: 40px;
 }
 
-.academica-pro-notify__note {
+.academica-newsletter__note {
     font-size: 13px;
     color: #50575e;
 }
 
-.academica-pro-notify .academica-pro-notify__trap {
+.academica-newsletter .academica-newsletter__trap {
     position: absolute;
     left: -9999px;
     width: 1px;
@@ -1295,11 +1288,7 @@ body.wp-admin.academica_page_academica-demo #wpcontent {
     opacity: 0;
 }
 
-.discover-premium .academica-pro-notify {
-    margin-top: 0;
-}
-
-.discover-premium .academica-pro-notify .button {
+.discover-premium .academica-newsletter .button {
     flex: 1 1 100%;
     justify-content: center;
 }
@@ -1367,12 +1356,12 @@ body.wp-admin.academica_page_academica-demo #wpcontent {
 }
 
 /* The waiting list field and button share one height. */
-.academica-pro-notify__row {
+.academica-newsletter__row {
     align-items: stretch;
 }
 
-.wpz-onboard_wrapper .academica-pro-notify input[type="email"],
-.wpz-onboard_wrapper .academica-pro-notify .button {
+.wpz-onboard_wrapper .academica-newsletter input[type="email"],
+.wpz-onboard_wrapper .academica-newsletter .button {
     box-sizing: border-box;
     height: 44px;
     min-height: 44px;
@@ -1380,7 +1369,7 @@ body.wp-admin.academica_page_academica-demo #wpcontent {
     border-radius: 0;
 }
 
-.wpz-onboard_wrapper .academica-pro-notify .button {
+.wpz-onboard_wrapper .academica-newsletter .button {
     display: inline-flex;
     align-items: center;
     padding: 0 18px;

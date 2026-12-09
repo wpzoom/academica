@@ -620,33 +620,51 @@ function academica_pro_teaser_list() {
 		echo '<svg class="academica-pro-card__icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $icons[ $key ] . '</svg>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG shapes.
 		echo '<h4 class="academica-pro-card__title">' . esc_html( $card[0] ) . '</h4>';
 		echo '<p class="academica-pro-card__text">' . esc_html( $card[1] ) . '</p>';
-		echo '<span class="academica-pro-card__status"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>' . esc_html__( 'Coming in PRO', 'academica' ) . '</span>';
+		echo '<span class="academica-pro-card__status"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>' . esc_html__( 'In Academica PRO', 'academica' ) . '</span>';
 		echo '</li>';
 	}
 	echo '</ul>';
 }
 
 /**
- * The Academica PRO waiting list form: the user's email, filled in and editable. A plain HTML
- * form that posts to wpzoom.com in a new tab, so nothing is sent until the user clicks the
- * button, and wpzoom.com asks them to confirm by email.
+ * The Academica PRO upgrade page on wpzoom.com, tagged with where on the dashboard the link sits.
  *
- * @param string $context Where it is shown ('quick-start', 'vs-pro' or 'sidebar'), for the field's id.
+ * @param string $content Where the link is ('quick-start', 'vs-pro' or 'sidebar').
+ * @return string
+ */
+function academica_pro_upgrade_url( $content ) {
+	return add_query_arg(
+		array(
+			'utm_source'   => 'wpadmin',
+			'utm_medium'   => 'academica-lite',
+			'utm_campaign' => 'theme-page',
+			'utm_content'  => sanitize_key( $content ),
+		),
+		'https://www.wpzoom.com/themes/academica/upgrade/'
+	);
+}
+
+/**
+ * The WPZOOM newsletter form: the user's email, filled in and editable. A plain HTML form that
+ * posts to wpzoom.com in a new tab, so nothing is sent until the user clicks the button, and
+ * wpzoom.com asks them to confirm by email.
+ *
+ * @param string $context Where it is shown, for the field's id.
  * @return void
  */
-function academica_pro_notify_form( $context ) {
-	$id   = 'academica-pro-notify-' . sanitize_key( $context );
+function academica_newsletter_form( $context ) {
+	$id   = 'academica-newsletter-' . sanitize_key( $context );
 	$user = wp_get_current_user();
 	?>
-	<form class="academica-pro-notify" action="<?php echo esc_url( 'https://www.wpzoom.com/wp-json/wpzoom/v1/subscribe/product' ); ?>" method="post" target="_blank">
-		<label for="<?php echo esc_attr( $id ); ?>"><?php esc_html_e( 'Email me when Academica PRO launches', 'academica' ); ?></label>
-		<span class="academica-pro-notify__row">
+	<form class="academica-newsletter" action="<?php echo esc_url( 'https://www.wpzoom.com/wp-json/wpzoom/v1/subscribe/product' ); ?>" method="post" target="_blank">
+		<label class="screen-reader-text" for="<?php echo esc_attr( $id ); ?>"><?php esc_html_e( 'Your email address', 'academica' ); ?></label>
+		<span class="academica-newsletter__row">
 			<input type="email" id="<?php echo esc_attr( $id ); ?>" name="email" value="<?php echo esc_attr( $user->user_email ); ?>" autocomplete="email" required />
-			<input type="hidden" name="form" value="product-academica-theme" />
-			<input type="text" name="website" value="" tabindex="-1" autocomplete="off" aria-hidden="true" class="academica-pro-notify__trap" />
-			<button type="submit" class="button button-primary"><?php esc_html_e( 'Notify me', 'academica' ); ?></button>
+			<input type="hidden" name="form" value="product-academica-newsletter" />
+			<input type="text" name="website" value="" tabindex="-1" autocomplete="off" aria-hidden="true" class="academica-newsletter__trap" />
+			<button type="submit" class="button button-primary"><?php esc_html_e( 'Subscribe', 'academica' ); ?></button>
 		</span>
-		<span class="academica-pro-notify__note"><?php esc_html_e( 'One email at launch, nothing else. Opens wpzoom.com in a new tab to confirm.', 'academica' ); ?></span>
+		<span class="academica-newsletter__note"><?php esc_html_e( 'Opens wpzoom.com in a new tab to confirm. Unsubscribe at any time.', 'academica' ); ?></span>
 	</form>
 	<?php
 }
@@ -657,7 +675,6 @@ function academica_pro_notify_form( $context ) {
  * @return void
  */
 function academica_display_theme_page() {
-	$academica_pro_url    = 'https://www.wpzoom.com/themes/academica-pro-3/?utm_source=wpadmin&utm_medium=academica-lite&utm_campaign=theme-page';
 	$academica_check   = '<span class="dashicons dashicons-saved" aria-hidden="true"></span><span class="screen-reader-text">' . esc_html__( 'Yes', 'academica' ) . '</span>';
 	$academica_cross   = '<span class="dashicons dashicons-no-alt" aria-hidden="true"></span><span class="screen-reader-text">' . esc_html__( 'No', 'academica' ) . '</span>';
 	?>
@@ -760,20 +777,13 @@ function academica_display_theme_page() {
 
 								<?php if ( academica_show_pro_upsells() ) : ?>
 								<div class="theme-info-wrap academica-pro-teaser">
-									<h3 class="wpz-onboard_content-main-title"><?php esc_html_e( 'Coming soon: the new Academica PRO', 'academica' ); ?> <span class="academica-pro-badge"><?php esc_html_e( 'Sneak peek', 'academica' ); ?></span></h3>
-									<p class="wpz-onboard_content-main-intro"><?php esc_html_e( 'We are rebuilding Academica PRO as an add-on for this theme. You keep your design, settings and content, and add:', 'academica' ); ?></p>
+									<h3 class="wpz-onboard_content-main-title"><?php esc_html_e( 'Academica PRO', 'academica' ); ?> <span class="academica-pro-badge"><?php esc_html_e( 'Now available', 'academica' ); ?></span></h3>
+									<p class="wpz-onboard_content-main-intro"><?php esc_html_e( 'Academica PRO is an add-on for this theme. You keep your design, settings and content, and add:', 'academica' ); ?></p>
 
 									<?php academica_pro_teaser_list(); ?>
 
-									<?php academica_pro_notify_form( 'quick-start' ); ?>
-									<p class="academica-pro-classic">
-										<?php
-										printf(
-											/* translators: %s: link to the Academica PRO 3 theme. */
-											esc_html__( 'Looking for the classic Academica PRO theme? %s', 'academica' ),
-											'<a href="' . esc_url( $academica_pro_url ) . '" target="_blank">' . esc_html__( 'Academica PRO 3 is still available &rarr;', 'academica' ) . '</a>'
-										);
-										?>
+									<p class="academica-pro-actions">
+										<a href="<?php echo esc_url( academica_pro_upgrade_url( 'quick-start' ) ); ?>" target="_blank" class="button button-primary"><?php esc_html_e( 'Upgrade to Academica PRO &rarr;', 'academica' ); ?></a>
 									</p>
 								</div><!-- /.theme-info-wrap -->
 								<?php endif; ?>
@@ -784,8 +794,8 @@ function academica_display_theme_page() {
 							<div id="vs-pro" class="wpz-onboard_content-main-tab">
 
 								<div class="theme-info-wrap">
-									<h3 class="wpz-onboard_content-main-title"><?php esc_html_e( 'Academica vs. the new Academica PRO', 'academica' ); ?> <span class="academica-pro-badge"><?php esc_html_e( 'Coming soon', 'academica' ); ?></span></h3>
-									<p class="wpz-onboard_content-main-intro"><?php esc_html_e( 'Academica PRO is an add-on for this theme, so you can upgrade without changing your design or content. Here is what it will add.', 'academica' ); ?></p>
+									<h3 class="wpz-onboard_content-main-title"><?php esc_html_e( 'Academica vs. Academica PRO', 'academica' ); ?></h3>
+									<p class="wpz-onboard_content-main-intro"><?php esc_html_e( 'Academica PRO is an add-on for this theme, so you can upgrade without changing your design or content. Here is what it adds.', 'academica' ); ?></p>
 
 									<div class="theme-comparison">
 										<table>
@@ -835,16 +845,8 @@ function academica_display_theme_page() {
 										</table>
 									</div>
 
-									<?php academica_pro_notify_form( 'vs-pro' ); ?>
-
-									<p class="academica-pro-classic">
-										<?php
-										printf(
-											/* translators: %s: link to the Academica PRO 3 theme. */
-											esc_html__( 'Looking for the classic Academica PRO theme, with the widgetized and Elementor demos? %s', 'academica' ),
-											'<a href="' . esc_url( $academica_pro_url ) . '" target="_blank">' . esc_html__( 'Academica PRO 3 is still available &rarr;', 'academica' ) . '</a>'
-										);
-										?>
+									<p class="academica-pro-actions">
+										<a href="<?php echo esc_url( academica_pro_upgrade_url( 'vs-pro' ) ); ?>" target="_blank" class="button button-primary"><?php esc_html_e( 'Upgrade to Academica PRO &rarr;', 'academica' ); ?></a>
 									</p>
 
 								</div>
@@ -857,12 +859,13 @@ function academica_display_theme_page() {
 
 							<?php if ( academica_show_pro_upsells() ) : ?>
 							<div class="wpz-onboard_content-side-section discover-premium">
-								<h3 class="wpz-onboard_content-side-section-title"><?php esc_html_e( 'Academica PRO', 'academica' ); ?> <span class="academica-pro-badge"><?php esc_html_e( 'Coming soon', 'academica' ); ?></span></h3>
+								<h3 class="wpz-onboard_content-side-section-title"><?php esc_html_e( 'Academica PRO', 'academica' ); ?> <span class="academica-pro-badge"><?php esc_html_e( 'Now available', 'academica' ); ?></span></h3>
 								<img class="discover-premium__shot" src="<?php echo esc_url( get_template_directory_uri() . '/assets/admin/images/academica-pro.jpg' ); ?>" srcset="<?php echo esc_url( get_template_directory_uri() . '/assets/admin/images/academica-pro.jpg' ); ?> 700w, <?php echo esc_url( get_template_directory_uri() . '/assets/admin/images/academica-pro@2x.jpg' ); ?> 1400w" sizes="(max-width: 782px) 100vw, 360px" width="700" height="500" loading="lazy" alt="<?php esc_attr_e( 'A university homepage from one of the new Academica PRO demos', 'academica' ); ?>" />
-								<p class="wpz-onboard_content-side-section-content"><?php esc_html_e( 'The new Academica PRO adds 9 more demos, a hero slideshow, courses, a documents library, a noticeboard and member areas to this theme.', 'academica' ); ?></p>
+								<p class="wpz-onboard_content-side-section-content"><?php esc_html_e( 'Academica PRO adds 9 more demos, a hero slideshow, courses, a documents library, a noticeboard and member areas to this theme.', 'academica' ); ?></p>
 
-								<?php academica_pro_notify_form( 'sidebar' ); ?>
-								<p class="academica-pro-classic"><a href="<?php echo esc_url( $academica_pro_url ); ?>" target="_blank"><?php esc_html_e( 'Looking for the classic Academica PRO 3?', 'academica' ); ?></a></p>
+								<div class="wpz-onboard_content-side-section-button">
+									<a href="<?php echo esc_url( academica_pro_upgrade_url( 'sidebar' ) ); ?>" target="_blank" class="button button-primary"><?php esc_html_e( 'Upgrade to Academica PRO', 'academica' ); ?></a>
+								</div>
 							</div>
 							<?php endif; ?>
 
@@ -875,6 +878,12 @@ function academica_display_theme_page() {
 								<div class="wpz-onboard_content-side-section-button">
 									<a href="<?php echo esc_url( 'https://www.wpzoom.com/documentation/academica/?utm_source=wpadmin&utm_medium=academica-lite&utm_campaign=theme-page' ); ?>" title="<?php esc_attr_e( 'Read documentation', 'academica' ); ?>" target="_blank" class="button"><?php esc_html_e( 'Documentation', 'academica' ); ?></a> <a href="<?php echo esc_url( 'https://wordpress.org/support/theme/academica/' ); ?>" title="<?php esc_attr_e( 'Open Support Desk', 'academica' ); ?>" target="_blank" class="button"><?php esc_html_e( 'Support Forums', 'academica' ); ?></a>
 								</div>
+							</div>
+
+							<div class="wpz-onboard_content-side-section academica-newsletter-section">
+								<h3 class="wpz-onboard_content-side-section-title"><?php esc_html_e( 'WPZOOM newsletter', 'academica' ); ?></h3>
+								<p class="wpz-onboard_content-side-section-content"><?php esc_html_e( 'Theme updates, guides and offers from WPZOOM, the makers of Academica.', 'academica' ); ?></p>
+								<?php academica_newsletter_form( 'sidebar' ); ?>
 							</div>
 
                             <div class="wpz-onboard_content-side-section">

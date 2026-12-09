@@ -180,3 +180,10 @@ p.pages strong {
 #footer p.copy a {
 	display: inline-block;
 }
+/* One-line selects: the chevron on the left. */
+select:not([multiple]):not([size]),
+select[size="1"] {
+	padding-right: 12px;
+	padding-left: 44px;
+	background-position: left 14px center;
+}

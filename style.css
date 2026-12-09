@@ -309,6 +309,23 @@ textarea {
 	resize: vertical;
 }
 
+/* One-line selects: a drawn chevron 14px in from the edge, with room for it, instead of the
+   browser's arrow pressed against the border. Lists (multiple, size) keep the browser's look. */
+select:not([multiple]):not([size]),
+select[size="1"] {
+	padding-right: 44px;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1.5 1.5 7 7l5.5-5.5' fill='none' stroke='%230b0c0c' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+	background-position: right 14px center;
+	background-repeat: no-repeat;
+	background-size: 14px 9px;
+	-webkit-appearance: none;
+	appearance: none;
+}
+
+select::-ms-expand {
+	display: none;
+}
+
 /* Space between one field and the next label */
 .entry-content .wp-block-wpzoom-forms-form input:not([type="submit"], [type="button"], [type="checkbox"], [type="radio"], [type="hidden"]),
 .entry-content .wp-block-wpzoom-forms-form textarea,

@@ -79,6 +79,29 @@ function academica_color_schemes() {
 			'accent' => '#2f5d8a',
 			'text'   => '#0b0c0c',
 		),
+		// Three brighter schemes. Each colour is the header and the accent: white on it is 5.2:1 or
+		// more, and it is 4.6:1 or more on white and on #f3f2f1.
+		'crimson'       => array(
+			'label'  => __( 'Crimson', 'academica' ),
+			'header' => '#c8102e',
+			'footer' => '',
+			'accent' => '#c8102e',
+			'text'   => '#0b0c0c',
+		),
+		'meadow'        => array(
+			'label'  => __( 'Meadow', 'academica' ),
+			'header' => '#00703c',
+			'footer' => '',
+			'accent' => '#00703c',
+			'text'   => '#0b0c0c',
+		),
+		'cobalt'        => array(
+			'label'  => __( 'Cobalt', 'academica' ),
+			'header' => '#1d70b8',
+			'footer' => '',
+			'accent' => '#1d70b8',
+			'text'   => '#0b0c0c',
+		),
 	);
 
 	/**

@@ -16,7 +16,7 @@ Every release is tested on the home page, pages, single posts with comments, the
 * Automated checks with axe-core (WCAG 2.0, 2.1 and 2.2 A and AA rules, plus best practices), including with the mobile menu open.
 * Keyboard testing: skip link, the main menu and its dropdowns (open with Enter or Space, close with Escape), the mobile menu, forms and comments. Every focusable element is checked for a visible focus outline with at least 3:1 contrast.
 * Content on hover or focus: dropdown menus open on hover and on keyboard focus, stay open while the pointer is over them, and close with Escape.
-* Colour contrast: text, links, buttons, form fields and focus outlines are checked for all 9 built-in colour schemes (at least 4.5:1 for text and 3:1 for interface elements).
+* Colour contrast: text, links, buttons, form fields and focus outlines are checked for all 12 built-in colour schemes (at least 4.5:1 for text and 3:1 for interface elements).
 * Reflow and resize: no horizontal scrolling at 320px wide or with text at 200%.
 * Heading structure: one H1 per page and no skipped heading levels.
 
@@ -35,7 +35,7 @@ The theme uses the `.screen-reader-text` class to hide text visually while keepi
 * Links in content are underlined.
 * Large buttons, form fields and tap targets (at least 44 by 44 pixels for menu, pagination and navigation links).
 * Labelled form fields: visible labels in the comment form, and a screen-reader label on the search fields; empty searches can't be submitted.
-* 9 colour schemes, all meeting WCAG AA contrast, and the option to choose the highly legible Atkinson Hyperlegible Next font.
+* 12 colour schemes, all meeting WCAG AA contrast, and the option to choose the highly legible Atkinson Hyperlegible Next font.
 * "Read more" and pagination links include hidden text that says which post or page they lead to.
 * Respects the "reduce motion" system setting.
 

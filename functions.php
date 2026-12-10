@@ -15,6 +15,11 @@ require get_template_directory() . '/inc/back-to-top.php';
 require get_template_directory() . '/inc/starter-content.php';
 
 /**
+ * WPZOOM AI Connect installer: one-click install of the recommended AI Connect plugin from the theme dashboard.
+ */
+require_once get_template_directory() . '/inc/class-wpzoom-ai-connect-installer.php';
+
+/**
  * Theme Setup
  */
 function academica_setup() {

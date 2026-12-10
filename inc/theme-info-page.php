@@ -704,6 +704,43 @@ function academica_display_theme_page() {
 
 								<div class="theme-info-wrap">
 
+									<?php
+									// WPZOOM AI Connect: the shared AI card (mark, prompts as chat messages, one-click install or "Open AI Connect").
+									// Only where it can run (WordPress 6.9+, the Abilities API).
+									if ( class_exists( 'WPZOOM_AI_Connect_Installer' ) && 'unsupported' !== WPZOOM_AI_Connect_Installer::state() ) {
+										echo '<style>.theme-info-wrap > .wpzoom-aic-card{max-width:none;margin:0 0 32px}</style>';
+										WPZOOM_AI_Connect_Installer::card(
+											array(
+												'source'  => 'academica-theme-dashboard',
+												'title'   => __( 'Edit your site with AI', 'academica' ),
+												'text'    => __( 'Connect Claude or ChatGPT to your site with the free WPZOOM AI Connect plugin, then just ask. It asks before it changes anything.', 'academica' ),
+												'prompts' => array(
+													__( 'Switch my site to a darker color palette.', 'academica' ),
+													__( 'Replace the demo text on my homepage with copy for my bakery.', 'academica' ),
+													__( 'Add a team section to my About page.', 'academica' ),
+												),
+												'labels'  => array(
+													'install'           => __( 'Install AI Connect', 'academica' ),
+													'activate'          => __( 'Activate AI Connect', 'academica' ),
+													'open'              => __( 'Open AI Connect', 'academica' ),
+													'installing'        => __( 'Installing AI Connect…', 'academica' ),
+													'activating'        => __( 'Activating…', 'academica' ),
+													'done'              => __( 'Done. Opening AI Connect…', 'academica' ),
+													'failed'            => __( 'That did not work:', 'academica' ),
+													'fallback'          => __( 'Install it from WordPress instead', 'academica' ),
+													'error_unsupported' => __( 'WPZOOM AI Connect needs WordPress 6.9 or newer.', 'academica' ),
+													'error_install'     => __( 'You are not allowed to install plugins on this site.', 'academica' ),
+													'error_activate'    => __( 'You are not allowed to activate plugins on this site.', 'academica' ),
+													'error_files'       => __( 'WordPress could not write the plugin files here.', 'academica' ),
+													'works_with'        => __( 'Works with', 'academica' ),
+													'learn_more'        => __( 'Learn more about AI Connect', 'academica' ),
+													'unsupported'       => __( 'AI features need WordPress 6.9 or newer.', 'academica' ),
+												),
+											)
+										);
+									}
+									?>
+
 									<h3 class="wpz-onboard_content-main-title"><?php esc_html_e( 'Customize & Configure', 'academica' ); ?></h3>
 
 									<div class="wpz-grid-wrap">

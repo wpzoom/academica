@@ -79,17 +79,19 @@ function academica_recommended_plugins() {
 		),
 	);
 
-	// WPZOOM AI Connect needs the Abilities API (WordPress 6.9+), so it is only offered where it can run.
+	// WPZOOM AI Connect, first. It needs the Abilities API (WordPress 6.9+), so it is only offered where it can run.
 	if ( function_exists( 'wp_register_ability' ) ) {
-		$plugins[] = array(
-			'name'            => 'WPZOOM AI Connect',
-			'slug'            => 'wpzoom-ai-connect',
-			'description'     => __( 'Edit your site by chatting with Claude or ChatGPT: change pages, colors and layouts, or turn the demo into your own school website.', 'academica' ),
-			'thumbnail'       => 'https://ps.w.org/wpzoom-ai-connect/assets/icon.svg?rev=3787541',
-			'category'        => __( 'AI', 'academica' ),
-			'rating'          => 0,
-			'active_installs' => 0,
-			'optional'        => true,
+		array_unshift(
+			$plugins,
+			array(
+				'name'            => 'WPZOOM AI Connect',
+				'slug'            => 'wpzoom-ai-connect',
+				'description'     => __( 'Edit your site by chatting with Claude or ChatGPT: change pages, colors and layouts, or turn the demo into your own school website.', 'academica' ),
+				'thumbnail'       => 'https://ps.w.org/wpzoom-ai-connect/assets/icon.svg?rev=3787541',
+				'category'        => __( 'AI', 'academica' ),
+				'rating'          => 0,
+				'active_installs' => 0,
+			)
 		);
 	}
 

@@ -54,6 +54,9 @@ Source: https://github.com/googlefonts/atkinson-hyperlegible-next
 
 == Changelog ==
 
+= Unreleased =
+* New: "Edit with AI" on the theme dashboard, and WPZOOM AI Connect first in the recommended plugins
+
 = 3.2.1 =
 * New: Crimson, Meadow and Cobalt colour schemes (Customize > Colors)
 * New: sidebar page lists open only the current section, with buttons for the rest
